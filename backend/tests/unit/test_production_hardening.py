@@ -6,7 +6,7 @@ import pytest
 from pydantic import ValidationError as PydanticValidationError
 from sqlalchemy import select
 
-from app.core.config import Settings
+from app.core.config import Settings, normalize_database_url
 from app.core.exceptions import ConflictError, GateRejectedError
 from app.core.security import hash_password
 from app.models import LearningCycle, StrategyStatistic, User, UserPreference
@@ -146,3 +146,74 @@ def test_duplicate_content_hash_blocked_from_double_publication(db_session):
 
     with pytest.raises(GateRejectedError):
         publish_game_with_gates(db_session, g2.id)
+
+
+def test_normalize_database_url_for_render_postgres():
+    assert (
+        normalize_database_url("postgres://User:SecRetPass@db.render.internal:5432/dubloop?sslmode=require")
+        == "postgresql+psycopg://User:SecRetPass@db.render.internal:5432/dubloop?sslmode=require"
+    )
+    assert (
+        normalize_database_url("postgresql://u:p@host/db")
+        == "postgresql+psycopg://u:p@host/db"
+    )
+    assert (
+        normalize_database_url("POSTGRES://u:CasePass@host/db")
+        == "postgresql+psycopg://u:CasePass@host/db"
+    )
+    assert (
+        normalize_database_url("postgresql+psycopg2://u:p@host/db")
+        == "postgresql+psycopg://u:p@host/db"
+    )
+    assert (
+        normalize_database_url("postgresql+psycopg://u:p@host/db")
+        == "postgresql+psycopg://u:p@host/db"
+    )
+    assert normalize_database_url("sqlite:///./local.db") == "sqlite:///./local.db"
+
+    s = Settings(database_url="postgres://u:p@host:5432/dubloop")
+    assert s.database_url == "postgresql+psycopg://u:p@host:5432/dubloop"
+    assert not s.is_sqlite
+
+
+def test_start_production_runs_steps_without_shell_and_execs_uvicorn(monkeypatch):
+    import subprocess
+    import sys
+
+    from app.scripts import start_production
+
+    calls: list[tuple[list[str], bool]] = []
+    exec_args: list[tuple[str, list[str]]] = []
+
+    def fake_run(args, check=False, **kwargs):
+        assert "shell" not in kwargs or not kwargs["shell"]
+        calls.append((list(args), check))
+
+    def fake_execv(path, argv):
+        exec_args.append((path, list(argv)))
+
+    monkeypatch.delenv("PORT", raising=False)
+    monkeypatch.setattr(subprocess, "run", fake_run)
+    monkeypatch.setattr(start_production.os, "execv", fake_execv)
+    start_production.main()
+
+    assert calls == [
+        ([sys.executable, "-m", "alembic", "upgrade", "head"], True),
+        ([sys.executable, "-m", "app.scripts.seed_on_boot"], True),
+    ]
+    assert exec_args == [
+        (sys.executable, [sys.executable, "-m", "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"])
+    ]
+
+    # Custom PORT and fail-fast on migration error
+    exec_args.clear()
+    monkeypatch.setenv("PORT", "10000")
+
+    def fail_migration(args, check=False, **kwargs):
+        raise subprocess.CalledProcessError(returncode=2, cmd=args)
+
+    monkeypatch.setattr(subprocess, "run", fail_migration)
+    with pytest.raises(SystemExit) as exc_info:
+        start_production.main()
+    assert exc_info.value.code == 2
+    assert exec_args == []

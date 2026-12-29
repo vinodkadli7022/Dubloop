@@ -1,11 +1,13 @@
 # ============================================================
 # DubLoop — Render Deployment Blueprint
-# Includes managed PostgreSQL 16, Redis 7, FastAPI web service,
-# and optional Celery worker & Beat services.
+# Includes managed PostgreSQL 16, Render Key Value (Valkey/Redis-compatible),
+# FastAPI web service, and optional Celery worker & Beat services.
 #
 # For lightweight / low-cost demo hosting:
 #   Deploy only `dubloop-api` + `dubloop-db` and set
-#   TASK_EXECUTION_MODE=local (skipping Redis/worker/beat).
+#   TASK_EXECUTION_MODE=local (skipping Key Value/worker/beat).
+#   `dubloop-api` runs `python -m app.scripts.start_production`, which executes
+#   migrations and idempotent seeding before exec'ing Uvicorn on $PORT (default 8000).
 # ============================================================
 
 databases:
@@ -16,7 +18,7 @@ databases:
     postgresMajorVersion: "16"
 
 services:
-  - type: redis
+  - type: keyvalue
     name: dubloop-redis
     plan: free
     maxmemoryPolicy: noeviction
@@ -29,8 +31,7 @@ services:
     dockerfilePath: ./Dockerfile
     plan: starter
     healthCheckPath: /api/v1/health/live
-    preDeployCommand: alembic upgrade head
-    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    dockerCommand: python -m app.scripts.start_production
     envVars:
       - key: ENVIRONMENT
         value: production
@@ -46,17 +47,17 @@ services:
           property: connectionString
       - key: REDIS_URL
         fromService:
-          type: redis
+          type: keyvalue
           name: dubloop-redis
           property: connectionString
       - key: CELERY_BROKER_URL
         fromService:
-          type: redis
+          type: keyvalue
           name: dubloop-redis
           property: connectionString
       - key: CELERY_RESULT_BACKEND
         fromService:
-          type: redis
+          type: keyvalue
           name: dubloop-redis
           property: connectionString
       - key: TASK_EXECUTION_MODE
@@ -90,7 +91,7 @@ services:
     rootDir: backend
     dockerfilePath: ./Dockerfile
     plan: starter
-    startCommand: celery -A app.workers.celery_app:celery_app worker --loglevel=INFO --concurrency=2 -Q default,ingestion,generation,evaluation,learning
+    dockerCommand: celery -A app.workers.celery_app:celery_app worker --loglevel=INFO --concurrency=2 -Q default,ingestion,generation,evaluation,learning
     envVars:
       - key: ENVIRONMENT
         value: production
@@ -100,17 +101,17 @@ services:
           property: connectionString
       - key: REDIS_URL
         fromService:
-          type: redis
+          type: keyvalue
           name: dubloop-redis
           property: connectionString
       - key: CELERY_BROKER_URL
         fromService:
-          type: redis
+          type: keyvalue
           name: dubloop-redis
           property: connectionString
       - key: CELERY_RESULT_BACKEND
         fromService:
-          type: redis
+          type: keyvalue
           name: dubloop-redis
           property: connectionString
       - key: TASK_EXECUTION_MODE
@@ -129,6 +130,10 @@ services:
         value: "true"
       - key: ENABLE_LIVE_TREND_SOURCES
         value: "true"
+      - key: DAILY_GENERATION_BUDGET
+        value: "100"
+      - key: PER_JOB_MAX_TOKENS
+        value: "16000"
 
   - type: worker
     name: dubloop-beat
@@ -136,7 +141,7 @@ services:
     rootDir: backend
     dockerfilePath: ./Dockerfile
     plan: starter
-    startCommand: celery -A app.workers.celery_app:celery_app beat --loglevel=INFO
+    dockerCommand: celery -A app.workers.celery_app:celery_app beat --loglevel=INFO
     envVars:
       - key: ENVIRONMENT
         value: production
@@ -146,24 +151,24 @@ services:
           property: connectionString
       - key: REDIS_URL
         fromService:
-          type: redis
+          type: keyvalue
           name: dubloop-redis
           property: connectionString
       - key: CELERY_BROKER_URL
         fromService:
-          type: redis
+          type: keyvalue
           name: dubloop-redis
           property: connectionString
       - key: CELERY_RESULT_BACKEND
         fromService:
-          type: redis
+          type: keyvalue
           name: dubloop-redis
           property: connectionString
       - key: TASK_EXECUTION_MODE
         value: celery
       - key: JWT_SECRET_KEY
-        sync: false
+        sync: false # Match dubloop-api secret
       - key: CSRF_SECRET_KEY
-        sync: false
+        sync: false # Match dubloop-api secret
       - key: COOKIE_SECURE
         value: "true"

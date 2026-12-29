@@ -16,6 +16,8 @@ from app.models import User, UserPreference
 
 def main() -> None:
     email = (os.getenv("OPERATOR_EMAIL") or input("Operator email: ")).strip().lower()
+    if not email or "@" not in email:
+        raise SystemExit("A valid operator email address is required.")
     display_name = (os.getenv("OPERATOR_NAME") or "DubLoop Operator").strip()
     password = os.getenv("OPERATOR_PASSWORD") or getpass.getpass("Operator password (min 12 chars): ")
     if len(password) < 12:

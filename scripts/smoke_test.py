@@ -77,8 +77,13 @@ def run_smoke(base_url: str, email: str, password: str) -> None:
         pub_game = feed.json()[0]
         play_game_id = pub_game["id"]
 
-        # Verify cookie-authenticated mutation without CSRF header is blocked (403)
-        csrf_check = client.post(f"{api}/games/{play_game_id}/sessions", json={"impression_id": pub_game["impression_id"]})
+        # Verify cookie-authenticated mutation without CSRF header is blocked (403),
+        # even when COOKIE_SECURE=true prevents httpx from auto-sending cookies over HTTP.
+        csrf_check = client.post(
+            f"{api}/games/{play_game_id}/sessions",
+            headers={"Cookie": f"dubloop_access_token={token}"},
+            json={"impression_id": pub_game["impression_id"]},
+        )
         assert csrf_check.status_code == 403, f"Expected 403 CSRF block, got {csrf_check.status_code}"
 
         sess = client.post(f"{api}/games/{play_game_id}/sessions", headers=headers, json={"impression_id": pub_game["impression_id"]})

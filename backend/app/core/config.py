@@ -11,6 +11,16 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 _INSECURE_SECRET_MARKERS = ("dev-only", "replace-with", "change-in-production", "insecure")
 
 
+def normalize_database_url(url: str) -> str:
+    """Normalize PostgreSQL connection URLs to SQLAlchemy's psycopg v3 dialect."""
+    value = url.strip()
+    lower = value.lower()
+    for prefix in ("postgres://", "postgresql://", "postgresql+psycopg2://"):
+        if lower.startswith(prefix):
+            return "postgresql+psycopg://" + value[len(prefix) :]
+    return value
+
+
 class Settings(BaseSettings):
     """Typed environment configuration for API, workers, and CLI scripts."""
 
@@ -102,6 +112,13 @@ class Settings(BaseSettings):
     seed_operator_password: str = ""
     seed_player_email: str = "player@dubloop.dev"
     seed_player_password: str = ""
+
+    @field_validator("database_url", mode="before")
+    @classmethod
+    def normalize_db_url(cls, v: object) -> object:
+        if isinstance(v, str):
+            return normalize_database_url(v)
+        return v
 
     @field_validator("cors_origins")
     @classmethod

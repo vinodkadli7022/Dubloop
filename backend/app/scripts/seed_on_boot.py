@@ -750,10 +750,11 @@ def _seed_experiments(db: Session) -> None:
 
 
 def seed_all() -> None:
-    Base.metadata.create_all(bind=get_engine())
+    env = os.getenv("ENVIRONMENT", "development").lower()
+    if env != "production":
+        Base.metadata.create_all(bind=get_engine())
     db = get_session_factory()()
     try:
-        env = os.getenv("ENVIRONMENT", "development").lower()
         op_email = os.getenv("SEED_OPERATOR_EMAIL", "operator@dubloop.dev")
         op_pw = os.getenv("SEED_OPERATOR_PASSWORD", "")
         pl_email = os.getenv("SEED_PLAYER_EMAIL", "player@dubloop.dev")
