@@ -4,7 +4,7 @@ All notable changes to DubLoop are documented in this file.
 
 ## [0.1.0] — 2026-12-29
 ### Added
-- Initial DubLoop monorepo with modular FastAPI backend, Celery workers, PostgreSQL/Alembic schema (28 tables), Redis cache/rate limiter, and Next.js App Router frontend (Play & Studio).
+- Initial DubLoop monorepo with modular FastAPI backend, Celery workers, PostgreSQL/Alembic schema (29 tables), Redis cache/rate limiter, and Next.js App Router frontend (Play & Studio).
 - Four structured, server-scored interactive game renderers: Multiple-Choice Trivia, True/False, Word Scramble, and Matching Puzzle.
 - Trend Intelligence Engine with permitted public sources (RSS, Hacker News, Wikimedia), offline fixture mode, clustering, and explainable scoring.
 - Multi-stage AI Content Generation Orchestrator with provider abstraction (`gemini`, `groq`, `fixture`), SSRF-safe evidence retrieval, and bounded retries.

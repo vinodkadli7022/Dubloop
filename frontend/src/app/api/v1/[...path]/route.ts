@@ -20,7 +20,12 @@ function getBackendBase(): string {
     process.env.BACKEND_API_URL ||
     process.env.INTERNAL_API_URL ||
     "http://127.0.0.1:8000/api/v1";
-  return configured.replace(/\/$/, "");
+  const trimmed = configured.trim().replace(/\/+$/, "");
+  // Accept either origin-only (https://api.example.com) or versioned base (https://api.example.com/api/v1).
+  if (trimmed.startsWith("/") || trimmed.endsWith("/api/v1")) {
+    return trimmed;
+  }
+  return `${trimmed}/api/v1`;
 }
 
 async function proxyRequest(

@@ -1,10 +1,13 @@
 # Environment & Secrets
 .env
-.env.local
-.env.*.local
+.env.*
 backend/.env
 frontend/.env.local
 !*.env.example
+*.pem
+*.key
+*credentials*.json
+*secrets*.json
 
 # Python
 __pycache__/
@@ -19,12 +22,19 @@ env/
 .ruff_cache/
 .mypy_cache/
 htmlcov/
+coverage/
 .coverage
+.coverage.*
+coverage.xml
+pytest-report.xml
 *.egg-info/
 dist/
 build/
 *.sqlite
+*.sqlite3
 *.db
+*.db-wal
+*.db-shm
 celerybeat-schedule*
 
 # Node / Next.js
@@ -34,12 +44,18 @@ frontend/out/
 frontend/coverage/
 frontend/playwright-report/
 frontend/test-results/
+*.log
+logs/
 npm-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 *.tsbuildinfo
 
-# OS / IDE
+# Temporary & OS / IDE
+.cache/
+*.tmp
+*.bak
+*.partial.json
 .DS_Store
 Thumbs.db
 .vscode/

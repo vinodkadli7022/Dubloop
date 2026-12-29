@@ -12,4 +12,4 @@ Do not open public issues for suspected security vulnerabilities. Report issues 
 - **Secrets**: Credentials are read exclusively from environment variables and never exposed to frontend bundles or logged.
 
 ## Known Limitations
-See `docs/SECURITY_MODEL.md` for the full threat model and operational assumptions.
+See [docs/security.md](docs/security.md) for the full threat model, production configuration guards, and operational assumptions.

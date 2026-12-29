@@ -16,5 +16,5 @@ Thank you for contributing to DubLoop.
 
 ## Commit & PR Hygiene
 - Write concise, descriptive commits explaining *why* a change was made.
-- Update relevant ADRs in `docs/adr/` for architectural changes.
+- Update relevant ADRs in [docs/architecture.md](docs/architecture.md#architecture-decisions) for architectural changes.
 - Update `CHANGELOG.md` for user-visible additions or breaking API changes.
