@@ -17,7 +17,7 @@ class GroqProvider:
     name = "groq"
     is_fixture = False
 
-    def __init__(self, api_key: str, model_id: str = "llama-3.3-70b-versatile") -> None:
+    def __init__(self, api_key: str, model_id: str = "openai/gpt-oss-120b") -> None:
         self._api_key = api_key
         self.model_id = model_id
 

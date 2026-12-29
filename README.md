@@ -84,7 +84,7 @@ NEXT_PUBLIC_API_URL=http://127.0.0.1:8000/api/v1 npm run dev
 ### Live LLM Provider Configuration
 Set either key in `.env` (`LLM_PROVIDER=auto` detects automatically):
 - `GEMINI_API_KEY=...` (`GEMINI_MODEL=gemini-2.0-flash`)
-- `GROQ_API_KEY=...` (`GROQ_MODEL=llama-3.3-70b-versatile`)
+- `GROQ_API_KEY=...` (`GROQ_MODEL=openai/gpt-oss-120b`)
 
 ---
 
