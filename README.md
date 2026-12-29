@@ -2,7 +2,7 @@
 
 DubLoop is an interactive AI content engine that turns trending topics into playable, verified mini-games and improves what it generates next using player feedback.
 
-## Project overview
+## overview
 
 Most AI content apps wrap an LLM prompt and publish whatever comes back. DubLoop builds the missing engineering loop around generation: it discovers topics, grounds claims in retrieved evidence, validates structure and playability before publication, tracks player behavior without duplicate counting, and shifts generation strategy weights based on observed engagement.
 
