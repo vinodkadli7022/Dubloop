@@ -82,14 +82,6 @@ export default function LandingPage() {
                   </Button>
                 </Link>
               </div>
-
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-3 font-mono text-xs text-[#8A96A1]">
-                <span>4 interactive game formats</span>
-                <span aria-hidden="true">·</span>
-                <span>6-stage evaluation gates</span>
-                <span aria-hidden="true">·</span>
-                <span>Public read-only engine inspector</span>
-              </div>
             </div>
 
             {/* Interactive Trivia Preview */}
