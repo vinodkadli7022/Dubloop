@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { AppProviders } from "@/app/providers";
+import { SITE_URL } from "@/config/env";
 import "./globals.css";
 
 const inter = Inter({
@@ -25,9 +26,27 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "DubLoop — Self-Improving AI Game Engine",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "DubLoop — From Trending Topics to Playable Games",
+    template: "%s · DubLoop",
+  },
   description:
-    "Discover your next favourite game. DubLoop turns emerging topics into evidence-grounded, quality-gated interactive games that learn from player feedback.",
+    "Discover what people care about, generate interactive experiences, verify their quality, and improve content through player feedback. An independent engineering prototype.",
+  openGraph: {
+    type: "website",
+    siteName: "DubLoop",
+    title: "DubLoop — From Trending Topics to Playable Games",
+    description:
+      "Every session makes the next game better. Evidence-grounded AI games evaluated before publication and improved through player feedback.",
+    url: "/",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "DubLoop — From Trending Topics to Playable Games",
+    description:
+      "Discover emerging topics, play verified mini-games, and inspect the closed-loop AI engine powering them.",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

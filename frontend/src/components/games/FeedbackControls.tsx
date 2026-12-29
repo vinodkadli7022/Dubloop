@@ -12,6 +12,7 @@ export function FeedbackControls({
   impressionId,
   initialBookmarked = false,
   onSkip,
+  onFeedbackRecorded,
   compact = false,
 }: {
   gameId: string;
@@ -19,6 +20,7 @@ export function FeedbackControls({
   impressionId?: string | null;
   initialBookmarked?: boolean;
   onSkip?: () => void;
+  onFeedbackRecorded?: () => void;
   compact?: boolean;
 }) {
   const [liked, setLiked] = useState<"up" | "down" | null>(null);
@@ -33,6 +35,7 @@ export function FeedbackControls({
       game_version_id: gameVersionId,
       impression_id: impressionId,
     });
+    onFeedbackRecorded?.();
   };
 
   const handleBookmark = async () => {
@@ -52,7 +55,8 @@ export function FeedbackControls({
   };
 
   const handleShare = async () => {
-    const url = typeof window !== "undefined" ? `${window.location.origin}/play/${gameId}` : `/play/${gameId}`;
+    const url =
+      typeof window !== "undefined" ? `${window.location.origin}/play/${gameId}` : `/play/${gameId}`;
     try {
       if (navigator.clipboard) await navigator.clipboard.writeText(url);
       setCopied(true);
@@ -69,8 +73,8 @@ export function FeedbackControls({
   };
 
   const btnCls = cn(
-    "inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#2C353D] bg-[#161B20] text-[#98A3AD] hover:text-[#F2F5F7] hover:border-[#3D4954] transition-colors",
-    compact ? "h-9 w-9" : "h-9 px-3 text-xs font-medium",
+    "inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#2C353D] bg-[#161B20] text-[#A8B3BD] hover:text-[#F2F5F7] hover:border-[#3D4954] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8FF3E]",
+    compact ? "h-11 w-11 sm:h-9 sm:w-9" : "h-11 sm:h-9 px-3 text-xs font-medium",
   );
 
   return (
@@ -79,6 +83,7 @@ export function FeedbackControls({
         type="button"
         onClick={() => handleLike("up")}
         aria-label="Like game"
+        title="Like this game"
         aria-pressed={liked === "up"}
         className={cn(
           btnCls,
@@ -92,6 +97,7 @@ export function FeedbackControls({
         type="button"
         onClick={() => handleLike("down")}
         aria-label="Dislike game"
+        title="Not for me"
         aria-pressed={liked === "down"}
         className={cn(
           btnCls,
@@ -99,12 +105,13 @@ export function FeedbackControls({
         )}
       >
         <ThumbsDown className="h-4 w-4" />
-        {!compact && <span>Pass</span>}
+        {!compact && <span>Not for me</span>}
       </button>
       <button
         type="button"
         onClick={() => void handleBookmark()}
         aria-label={bookmarked ? "Remove bookmark" : "Bookmark game"}
+        title={bookmarked ? "Remove bookmark" : "Save for later"}
         aria-pressed={bookmarked}
         className={cn(
           btnCls,
@@ -116,7 +123,8 @@ export function FeedbackControls({
       <button
         type="button"
         onClick={() => void handleShare()}
-        aria-label="Share game link"
+        aria-label={copied ? "Link copied" : "Share game link"}
+        title={copied ? "Link copied!" : "Copy share link"}
         className={btnCls}
       >
         {copied ? <Check className="h-4 w-4 text-emerald-300" /> : <Share2 className="h-4 w-4" />}
@@ -125,7 +133,8 @@ export function FeedbackControls({
         <button
           type="button"
           onClick={onSkip}
-          aria-label="Skip game"
+          aria-label="Skip to next game"
+          title="Skip to next game"
           className={cn(btnCls, "hover:border-amber-400/40 hover:text-amber-200")}
         >
           <SkipForward className="h-4 w-4" />

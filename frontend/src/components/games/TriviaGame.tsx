@@ -118,15 +118,23 @@ export function TriviaGame({
                   </span>
                   <span>{opt}</span>
                 </span>
-                {isCorrect && <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-300" />}
-                {isWrongPick && <XCircle className="h-5 w-5 shrink-0 text-rose-300" />}
+                {isCorrect && <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-300" aria-label="Correct answer" />}
+                {isWrongPick && <XCircle className="h-5 w-5 shrink-0 text-rose-300" aria-label="Incorrect selection" />}
               </button>
             );
           })}
         </div>
 
+        {submitting && !feedback && (
+          <p role="status" aria-live="polite" className="font-mono text-xs text-[#A8B3BD]">
+            Checking answer...
+          </p>
+        )}
+
         {feedback && (
           <motion.div
+            role="status"
+            aria-live="polite"
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             className={cn(
@@ -142,7 +150,7 @@ export function TriviaGame({
               </p>
               <p className="text-sm text-[#E2E8ED] leading-relaxed">{feedback.explanation}</p>
             </div>
-            <Button onClick={next} size="md" className="w-full sm:w-auto">
+            <Button onClick={next} size="md" className="w-full sm:w-auto min-h-[44px]">
               {isLast ? "View Results" : "Next Question"}
               <ArrowRight className="h-4 w-4" />
             </Button>

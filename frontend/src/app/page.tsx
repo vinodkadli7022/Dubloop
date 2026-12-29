@@ -11,6 +11,7 @@ import {
   Play,
   ShieldCheck,
   TrendingUp,
+  XCircle,
 } from "lucide-react";
 import { PlayNavbar } from "@/components/navigation/PlayNavbar";
 import { CategoryArt } from "@/components/ui/CategoryArt";
@@ -18,33 +19,28 @@ import { Badge, Button, Card } from "@/components/ui/primitives";
 import { CATEGORY_META } from "@/config/env";
 import { cn } from "@/utils/cn";
 
-const PREVIEW_OPTIONS = [
-  "Ultraviolet",
-  "Infrared",
-  "Gamma rays",
-  "Acoustic waves",
-];
+const PREVIEW_OPTIONS = ["Ultraviolet", "Infrared", "Gamma rays", "Acoustic waves"];
 
 const LOOP_STEPS = [
   {
     icon: TrendingUp,
-    title: "1. Discover Signals",
-    desc: "Normalized trend feeds clustered and scored with explainable recency, diversity, and source weights.",
+    title: "1. Discover signals",
+    desc: "Normalized trend feeds clustered and scored with explainable recency, source diversity, and confidence.",
   },
   {
     icon: ShieldCheck,
-    title: "2. Verify & Gate",
-    desc: "Every generated game passes schema, factuality, playability, duplication, and safety hard gates.",
+    title: "2. Verify before publishing",
+    desc: "Every generated game passes schema, factuality, playability, duplication, and safety gates.",
   },
   {
     icon: Play,
-    title: "3. Play Actively",
-    desc: "Four structured interactive renderers scored server-side with zero AI-generated JavaScript.",
+    title: "3. Play actively",
+    desc: "Four structured interactive formats scored server-side with zero AI-generated JavaScript.",
   },
   {
     icon: Brain,
-    title: "4. Learn & Adapt",
-    desc: "Idempotent engagement events feed a guarded Thompson Sampling bandit to shift generation strategies.",
+    title: "4. Adapt next cycle",
+    desc: "Idempotent gameplay feedback updates a guarded Thompson Sampling bandit across generation strategies.",
   },
 ];
 
@@ -53,65 +49,65 @@ export default function LandingPage() {
   const correctIdx = 1;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#0B0D0E] pb-20 md:pb-0">
+    <div className="min-h-screen flex flex-col bg-[#0B0D0E] pb-24 md:pb-0">
       <PlayNavbar />
 
       <main className="flex-1">
         {/* Hero */}
-        <section className="mx-auto max-w-6xl px-4 sm:px-6 pt-14 pb-16 lg:pt-20 lg:pb-24">
+        <section className="mx-auto max-w-6xl px-4 sm:px-6 pt-12 pb-16 lg:pt-20 lg:pb-24">
           <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7 space-y-6">
-              <Badge tone="lime">Closed-Loop Interactive AI Engine</Badge>
-              <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.06] text-[#F2F5F7]">
-                Discover your next{" "}
-                <span className="text-[#C8FF3E]">favourite game</span>.
+              <h1 className="font-display text-3xl sm:text-5xl lg:text-[3.4rem] font-extrabold tracking-tight leading-[1.08] text-[#F2F5F7]">
+                From trending topics to playable games.
+                <span className="block mt-2 text-[#C8FF3E]">
+                  Every session makes the next game better.
+                </span>
               </h1>
-              <p className="max-w-xl text-base sm:text-lg text-[#98A3AD] leading-relaxed">
-                DubLoop turns emerging topics into bite-sized trivia, fact-checks, word sprints,
-                and matching puzzles — verified against cited evidence before publication and
-                refined continuously from player feedback.
+              <p className="max-w-xl text-base sm:text-lg text-[#A8B3BD] leading-relaxed">
+                Discover what people care about, generate interactive experiences, verify their
+                quality, and improve content through player feedback.
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <Link href="/play">
                   <Button size="lg">
                     <Play className="h-4 w-4 fill-current" />
-                    Start Playing
+                    Play a Game
                   </Button>
                 </Link>
-                <Link href="/studio">
+                <Link href="/engine">
                   <Button size="lg" variant="secondary">
                     <FlaskConical className="h-4 w-4 text-[#C8FF3E]" />
-                    Explore the Engine
+                    Explore the AI Engine
                   </Button>
                 </Link>
               </div>
 
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-4 font-mono text-xs text-[#66717B]">
-                <span>4 structured game types</span>
-                <span>·</span>
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-3 font-mono text-xs text-[#8A96A1]">
+                <span>4 interactive game formats</span>
+                <span aria-hidden="true">·</span>
                 <span>6-stage evaluation gates</span>
-                <span>·</span>
-                <span>Thompson Sampling feedback loop</span>
+                <span aria-hidden="true">·</span>
+                <span>Public read-only engine inspector</span>
               </div>
             </div>
 
-            {/* Live interactive preview card */}
+            {/* Interactive Trivia Preview */}
             <div className="lg:col-span-5">
               <Card className="p-5 sm:p-6 space-y-5 border-[#2C353D] bg-[#121619]">
-                <div className="flex items-center justify-between">
-                  <Badge tone="cyan">Live Preview · Sample</Badge>
-                  <span className="font-mono text-[11px] text-[#66717B]">Science · 45s</span>
+                <div className="flex items-center justify-between gap-2">
+                  <Badge tone="cyan">Interactive Sample</Badge>
+                  <span className="font-mono text-[11px] text-[#A8B3BD]">Science · ~45s</span>
                 </div>
                 <div className="space-y-2">
                   <p className="font-mono text-[11px] uppercase tracking-wider text-[#C8FF3E]">
                     James Webb Space Telescope
                   </p>
-                  <h2 className="font-display text-lg font-bold text-[#F2F5F7]">
+                  <h2 className="font-display text-lg font-bold text-[#F2F5F7] leading-snug">
                     Which region of the electromagnetic spectrum does Webb primarily observe?
                   </h2>
                 </div>
-                <div className="grid gap-2">
+                <div className="grid gap-2.5" role="group" aria-label="Sample trivia options">
                   {PREVIEW_OPTIONS.map((opt, idx) => {
                     const isPicked = picked === idx;
                     const isCorrect = idx === correctIdx;
@@ -120,8 +116,9 @@ export default function LandingPage() {
                         key={opt}
                         type="button"
                         onClick={() => setPicked(idx)}
+                        aria-pressed={isPicked}
                         className={cn(
-                          "flex items-center justify-between rounded-xl border px-3.5 py-2.5 text-left text-sm transition-colors",
+                          "flex min-h-[44px] items-center justify-between rounded-xl border px-3.5 py-2.5 text-left text-sm transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8FF3E]",
                           picked === null &&
                             "border-[#2C353D] bg-[#181D22] text-[#F2F5F7] hover:border-[#C8FF3E]/60",
                           picked !== null &&
@@ -134,33 +131,53 @@ export default function LandingPage() {
                           picked !== null &&
                             !isCorrect &&
                             !isPicked &&
-                            "border-[#242B31] bg-[#101417] text-[#66717B]",
+                            "border-[#242B31] bg-[#101417] text-[#8A96A1]",
                         )}
                       >
                         <span>{opt}</span>
                         {picked !== null && isCorrect && (
-                          <CheckCircle2 className="h-4 w-4 text-emerald-300" />
+                          <span className="inline-flex items-center gap-1 text-xs font-mono text-emerald-300">
+                            <CheckCircle2 className="h-4 w-4" />
+                            Correct
+                          </span>
+                        )}
+                        {picked !== null && isPicked && !isCorrect && (
+                          <span className="inline-flex items-center gap-1 text-xs font-mono text-rose-300">
+                            <XCircle className="h-4 w-4" />
+                            Incorrect
+                          </span>
                         )}
                       </button>
                     );
                   })}
                 </div>
-                {picked !== null ? (
-                  <p className="rounded-lg border border-emerald-500/25 bg-emerald-500/8 px-3 py-2 text-xs text-emerald-100">
-                    Infrared wavelengths let Webb peer through cosmic dust clouds and inspect
-                    distant exoplanet atmospheres.
-                  </p>
-                ) : (
-                  <p className="text-xs text-[#66717B]">
-                    Tap an option to try the renderer — no account required.
-                  </p>
-                )}
+                <div aria-live="polite">
+                  {picked !== null ? (
+                    <div className="rounded-lg border border-emerald-500/25 bg-emerald-500/8 px-3 py-2.5 text-xs text-emerald-100 space-y-1.5">
+                      <p>
+                        Infrared wavelengths let Webb peer through cosmic dust clouds and inspect
+                        distant exoplanet atmospheres.
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => setPicked(null)}
+                        className="font-mono text-[11px] text-[#C8FF3E] hover:underline"
+                      >
+                        Try again
+                      </button>
+                    </div>
+                  ) : (
+                    <p className="text-xs text-[#8A96A1]">
+                      Select an answer to preview instant feedback — no account required.
+                    </p>
+                  )}
+                </div>
               </Card>
             </div>
           </div>
         </section>
 
-        {/* How it adapts */}
+        {/* Closed-loop workflow */}
         <section className="border-t border-[#1D2328] bg-[#0E1113] py-16">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 space-y-10">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -173,10 +190,10 @@ export default function LandingPage() {
                 </h2>
               </div>
               <Link
-                href="/studio/evaluations"
+                href="/engine"
                 className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#C8FF3E] hover:underline"
               >
-                Inspect Evaluation Gates
+                Inspect live engine data
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
@@ -188,7 +205,7 @@ export default function LandingPage() {
                     <Icon className="h-5 w-5" />
                   </div>
                   <h3 className="font-display text-base font-bold text-[#F2F5F7]">{title}</h3>
-                  <p className="text-sm text-[#98A3AD] leading-relaxed">{desc}</p>
+                  <p className="text-sm text-[#A8B3BD] leading-relaxed">{desc}</p>
                 </Card>
               ))}
             </div>
@@ -200,13 +217,13 @@ export default function LandingPage() {
           <div className="flex items-end justify-between gap-4">
             <div className="space-y-1.5">
               <h2 className="font-display text-2xl font-bold tracking-tight">Explore categories</h2>
-              <p className="text-sm text-[#98A3AD]">
-                Filter published games by subject, game type, difficulty, or duration.
+              <p className="text-sm text-[#A8B3BD]">
+                Jump straight into quick games by subject, format, or difficulty.
               </p>
             </div>
             <Link
               href="/discover"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#98A3AD] hover:text-[#F2F5F7]"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#A8B3BD] hover:text-[#F2F5F7]"
             >
               <Compass className="h-4 w-4" />
               Browse all
@@ -226,7 +243,7 @@ export default function LandingPage() {
                     <h3 className="font-display font-semibold text-[#F2F5F7] group-hover:text-[#C8FF3E] transition-colors">
                       {meta.label}
                     </h3>
-                    <p className="text-xs text-[#98A3AD]">{meta.tagline}</p>
+                    <p className="text-xs text-[#A8B3BD]">{meta.tagline}</p>
                   </div>
                 </Link>
               );
@@ -236,12 +253,21 @@ export default function LandingPage() {
       </main>
 
       <footer className="border-t border-[#1D2328] py-8">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#66717B]">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#8A96A1]">
           <p>DubLoop — Independent engineering prototype demonstrating closed-loop AI content generation.</p>
-          <div className="flex items-center gap-5">
+          <div className="flex flex-wrap items-center gap-5">
             <Link href="/play" className="hover:text-[#F2F5F7]">Play Feed</Link>
             <Link href="/discover" className="hover:text-[#F2F5F7]">Discover</Link>
-            <Link href="/studio" className="hover:text-[#F2F5F7]">Studio Console</Link>
+            <Link href="/engine" className="hover:text-[#F2F5F7]">AI Engine</Link>
+            <Link href="/studio" className="hover:text-[#F2F5F7]">Operator Studio</Link>
+            <a
+              href="https://github.com/vinodkadli7022/Dubloop"
+              target="_blank"
+              rel="noreferrer"
+              className="hover:text-[#F2F5F7]"
+            >
+              GitHub
+            </a>
           </div>
         </div>
       </footer>

@@ -113,8 +113,16 @@ export function TrueFalseGame({
         })}
       </div>
 
+      {submitting && !feedback && (
+        <p role="status" aria-live="polite" className="font-mono text-xs text-[#A8B3BD] text-center">
+          Checking answer...
+        </p>
+      )}
+
       {feedback && (
         <div
+          role="status"
+          aria-live="polite"
           className={cn(
             "rounded-xl border p-4 space-y-3",
             feedback.is_correct
@@ -126,7 +134,7 @@ export function TrueFalseGame({
             {feedback.is_correct ? "Spot on" : `Answer is ${feedback.correct_answer ? "True" : "False"}`}
           </p>
           <p className="text-sm text-[#E2E8ED]">{feedback.explanation}</p>
-          <Button onClick={next} size="md">
+          <Button onClick={next} size="md" className="min-h-[44px]">
             {isLast ? "View Results" : "Next Statement"}
             <ArrowRight className="h-4 w-4" />
           </Button>

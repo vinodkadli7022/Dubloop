@@ -88,20 +88,24 @@ export function WordPuzzle({
       <form onSubmit={(e) => void submit(e)} className="flex flex-col sm:flex-row gap-3">
         <input
           type="text"
+          aria-label="Your unscrambled word"
           value={guess}
           disabled={!!feedback || submitting}
           onChange={(e) => setGuess(e.target.value.toUpperCase())}
           placeholder="Type the unscrambled word..."
-          className="flex-1 rounded-xl border border-[#323C45] bg-[#121619] px-4 py-3 font-mono text-base uppercase tracking-widest text-[#F2F5F7] placeholder:text-[#5E6872] placeholder:tracking-normal placeholder:normal-case focus:border-[#C8FF3E] focus:outline-none"
+          className="min-h-[48px] flex-1 rounded-xl border border-[#323C45] bg-[#121619] px-4 py-3 font-mono text-base uppercase tracking-widest text-[#F2F5F7] placeholder:text-[#8A96A1] placeholder:tracking-normal placeholder:normal-case focus:border-[#C8FF3E] focus:outline-none"
           autoComplete="off"
+          autoCapitalize="characters"
         />
-        <Button type="submit" size="lg" disabled={!!feedback || submitting || !guess.trim()}>
-          Check Answer
+        <Button type="submit" size="lg" className="min-h-[48px]" disabled={!!feedback || submitting || !guess.trim()}>
+          {submitting ? "Checking..." : "Check Answer"}
         </Button>
       </form>
 
       {feedback && (
         <div
+          role="status"
+          aria-live="polite"
           className={cn(
             "rounded-xl border p-4 space-y-3",
             feedback.is_correct
@@ -113,7 +117,7 @@ export function WordPuzzle({
             {feedback.is_correct ? "Correct!" : `Correct word: ${String(feedback.correct_answer)}`}
           </p>
           <p className="text-sm text-[#E2E8ED]">{feedback.explanation}</p>
-          <Button onClick={next} size="md">
+          <Button onClick={next} size="md" className="min-h-[44px]">
             {isLast ? "View Results" : "Next Word"}
             <ArrowRight className="h-4 w-4" />
           </Button>

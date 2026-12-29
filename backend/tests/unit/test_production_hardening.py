@@ -217,3 +217,27 @@ def test_start_production_runs_steps_without_shell_and_execs_uvicorn(monkeypatch
         start_production.main()
     assert exc_info.value.code == 2
     assert exec_args == []
+
+
+def test_public_engine_endpoints_are_read_only_and_leak_no_secrets(client):
+    overview = client.get("/api/v1/public/engine/overview")
+    assert overview.status_code == 200
+    body = overview.json()
+    assert body["read_only"] is True
+    assert "groq_api_key" not in str(body).lower()
+    assert "jwt_secret" not in str(body).lower()
+    assert "database_url" not in str(body).lower()
+
+    for path in (
+        "/api/v1/public/engine/trends",
+        "/api/v1/public/engine/games",
+        "/api/v1/public/engine/evaluations",
+        "/api/v1/public/engine/learning",
+    ):
+        resp = client.get(path)
+        assert resp.status_code == 200, path
+
+    # Mutating methods must be rejected on read-only public endpoints
+    assert client.post("/api/v1/public/engine/overview", json={}).status_code == 405
+    # Operator studio endpoints must remain protected
+    assert client.get("/api/v1/studio/analytics/overview").status_code == 401

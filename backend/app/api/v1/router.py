@@ -14,6 +14,7 @@ from app.api.v1 import (
     generation,
     health,
     learning,
+    public_engine,
     recommendations,
     trends,
     users,
@@ -21,6 +22,7 @@ from app.api.v1 import (
 
 api_router = APIRouter()
 api_router.include_router(health.router)
+api_router.include_router(public_engine.router)
 api_router.include_router(auth.router)
 api_router.include_router(users.router)
 api_router.include_router(games.router)

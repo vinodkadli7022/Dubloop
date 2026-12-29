@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Compass, LayoutDashboard, Play, Trophy, User } from "lucide-react";
+import { Compass, FlaskConical, LayoutDashboard, Play, Trophy, User } from "lucide-react";
 import { DubLoopLogo } from "@/components/ui/BrandMark";
 import { useSessionStore } from "@/stores/session-store";
 import { cn } from "@/utils/cn";
@@ -10,6 +10,7 @@ import { cn } from "@/utils/cn";
 const NAV_ITEMS = [
   { href: "/play", label: "Feed", icon: Play },
   { href: "/discover", label: "Discover", icon: Compass },
+  { href: "/engine", label: "AI Engine", icon: FlaskConical },
   { href: "/leaderboard", label: "Leaderboard", icon: Trophy },
   { href: "/profile", label: "Profile", icon: User },
 ];
@@ -74,30 +75,30 @@ export function PlayNavbar() {
 
       {/* Mobile bottom tab bar lives outside header so backdrop-filter never traps fixed positioning */}
       <nav
-        className="fixed inset-x-0 bottom-0 z-40 flex md:hidden items-center justify-around border-t border-[#242B31] bg-[#0B0D0E]/95 backdrop-blur-md px-2 py-2"
+        className="fixed inset-x-0 bottom-0 z-40 flex md:hidden items-center justify-around border-t border-[#242B31] bg-[#0B0D0E]/95 backdrop-blur-md px-1 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))]"
         aria-label="Mobile navigation"
       >
-        {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
+        {NAV_ITEMS.filter((item) => item.href !== "/leaderboard").map(({ href, label, icon: Icon }) => {
           const active = pathname === href || pathname.startsWith(`${href}/`);
           return (
             <Link
               key={href}
               href={href}
               className={cn(
-                "flex flex-col items-center gap-1 rounded-lg px-3 py-1 text-[11px] font-medium",
-                active ? "text-[#C8FF3E]" : "text-[#98A3AD]",
+                "flex min-h-[44px] min-w-[56px] flex-col items-center justify-center gap-1 rounded-lg px-2 py-1 text-[11px] font-medium",
+                active ? "text-[#C8FF3E]" : "text-[#A8B3BD]",
               )}
             >
               <Icon className="h-4 w-4" />
-              {label}
+              {label === "AI Engine" ? "Engine" : label}
             </Link>
           );
         })}
         <Link
           href="/studio"
           className={cn(
-            "flex flex-col items-center gap-1 rounded-lg px-3 py-1 text-[11px] font-medium",
-            pathname.startsWith("/studio") ? "text-[#C8FF3E]" : "text-[#98A3AD]",
+            "flex min-h-[44px] min-w-[56px] flex-col items-center justify-center gap-1 rounded-lg px-2 py-1 text-[11px] font-medium",
+            pathname.startsWith("/studio") ? "text-[#C8FF3E]" : "text-[#A8B3BD]",
           )}
         >
           <LayoutDashboard className="h-4 w-4" />

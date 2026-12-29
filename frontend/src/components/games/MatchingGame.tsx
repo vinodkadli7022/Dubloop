@@ -63,10 +63,11 @@ export function MatchingGame({
               <button
                 key={item.id}
                 type="button"
+                aria-pressed={active}
                 disabled={!!res || submitting}
                 onClick={() => setSelectedLeft(item.id)}
                 className={cn(
-                  "flex w-full items-center justify-between gap-2 rounded-xl border px-4 py-3 text-left text-sm font-semibold transition-all",
+                  "flex min-h-[48px] w-full items-center justify-between gap-2 rounded-xl border px-4 py-3 text-left text-sm font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8FF3E]",
                   !res && !active && "border-[#2C353D] bg-[#161B20] text-[#F2F5F7] hover:border-[#C8FF3E]/50",
                   active && "border-[#C8FF3E] bg-[#C8FF3E]/12 text-[#C8FF3E]",
                   res?.is_correct && "border-emerald-500/40 bg-emerald-500/10 text-emerald-200",
@@ -106,14 +107,18 @@ export function MatchingGame({
       </div>
 
       {allDone && (
-        <div className="rounded-xl border border-[#C8FF3E]/30 bg-[#C8FF3E]/8 p-4 flex flex-wrap items-center justify-between gap-3">
+        <div
+          role="status"
+          aria-live="polite"
+          className="rounded-xl border border-[#C8FF3E]/30 bg-[#C8FF3E]/8 p-4 flex flex-wrap items-center justify-between gap-3"
+        >
           <div>
-            <p className="font-display font-semibold text-[#F2F5F7]">All pairs evaluated!</p>
-            <p className="text-xs text-[#98A3AD]">
+            <p className="font-display font-semibold text-[#F2F5F7]">All pairs evaluated</p>
+            <p className="text-xs text-[#A8B3BD]">
               You matched {score} of {content.left_items.length} accurately.
             </p>
           </div>
-          <Button onClick={onFinish}>
+          <Button onClick={onFinish} className="min-h-[44px]">
             View Results
             <ArrowRight className="h-4 w-4" />
           </Button>
