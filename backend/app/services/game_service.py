@@ -241,13 +241,14 @@ def list_games(
         for t in db.scalars(select(Topic).where(Topic.id.in_([g.topic_id for g in games if g.topic_id]))).all()
     }
     ver_map = {
-        v.id: v.version_number
+        v.id: v
         for v in db.scalars(select(GameVersion).where(GameVersion.id.in_([g.current_version_id for g in games if g.current_version_id]))).all()
     }
 
     items = []
     for g in games:
         plays, comp_rate = stats_map.get(g.id, (0, 0.0))
+        gv_obj = ver_map.get(g.current_version_id or "")
         items.append(
             {
                 "id": g.id,
@@ -261,8 +262,10 @@ def list_games(
                 "status": g.status,
                 "quality_score": g.quality_score,
                 "is_fixture": g.is_fixture,
+                "provider": gv_obj.provider if gv_obj else ("fixture" if g.is_fixture else "manual"),
+                "model_id": gv_obj.model_id if gv_obj else None,
                 "version_id": g.current_version_id,
-                "version_number": ver_map.get(g.current_version_id or ""),
+                "version_number": gv_obj.version_number if gv_obj else None,
                 "published_at": g.published_at,
                 "created_at": g.created_at,
                 "is_bookmarked": g.id in bm_ids,
@@ -331,6 +334,8 @@ def get_game_detail(
         "status": game.status,
         "quality_score": game.quality_score,
         "is_fixture": game.is_fixture,
+        "provider": gv.provider,
+        "model_id": gv.model_id,
         "version_id": gv.id,
         "version_number": gv.version_number,
         "published_at": game.published_at,

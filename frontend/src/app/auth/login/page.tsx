@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
@@ -8,6 +8,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { DubLoopLogo } from "@/components/ui/BrandMark";
 import { Button, Card, ErrorBanner } from "@/components/ui/primitives";
+import { studioService } from "@/services/analytics";
 import { authService } from "@/services/auth";
 import { useSessionStore } from "@/stores/session-store";
 
@@ -22,6 +23,24 @@ export default function LoginPage() {
   const router = useRouter();
   const setUser = useSessionStore((s) => s.setUser);
   const [error, setError] = useState<string | null>(null);
+  const [showDevHelpers, setShowDevHelpers] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    studioService
+      .getLiveStatus()
+      .then((st) => {
+        if (active && st.environment !== "production") {
+          setShowDevHelpers(true);
+        }
+      })
+      .catch(() => {
+        // Stay conservative: keep dev helpers hidden if status check fails.
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const {
     register,
@@ -85,33 +104,35 @@ export default function LoginPage() {
             </Button>
           </form>
 
-          <div className="rounded-xl border border-[#242B31] bg-[#161B20] p-3.5 space-y-2 text-xs text-[#98A3AD]">
-            <p className="font-mono text-[10px] uppercase tracking-wider text-[#C8FF3E]">
-              Local Seeded Accounts (Dev/Demo Only)
-            </p>
-            <div className="flex flex-wrap gap-2">
-              <button
-                type="button"
-                onClick={() => {
-                  setValue("email", "operator@dubloop.dev");
-                  setValue("password", "DubLoopOperator!2026");
-                }}
-                className="rounded border border-[#2C353D] bg-[#121619] px-2.5 py-1 hover:border-[#C8FF3E]/50 text-[#F2F5F7]"
-              >
-                Fill Operator
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setValue("email", "player@dubloop.dev");
-                  setValue("password", "DubLoopPlayer!2026");
-                }}
-                className="rounded border border-[#2C353D] bg-[#121619] px-2.5 py-1 hover:border-[#C8FF3E]/50 text-[#F2F5F7]"
-              >
-                Fill Player
-              </button>
+          {showDevHelpers && (
+            <div className="rounded-xl border border-[#242B31] bg-[#161B20] p-3.5 space-y-2 text-xs text-[#98A3AD]">
+              <p className="font-mono text-[10px] uppercase tracking-wider text-[#C8FF3E]">
+                Local Seeded Accounts (Dev/Demo Only)
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setValue("email", "operator@dubloop.dev");
+                    setValue("password", "DubLoopOperator!2026");
+                  }}
+                  className="rounded border border-[#2C353D] bg-[#121619] px-2.5 py-1 hover:border-[#C8FF3E]/50 text-[#F2F5F7]"
+                >
+                  Fill Operator
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setValue("email", "player@dubloop.dev");
+                    setValue("password", "DubLoopPlayer!2026");
+                  }}
+                  className="rounded border border-[#2C353D] bg-[#121619] px-2.5 py-1 hover:border-[#C8FF3E]/50 text-[#F2F5F7]"
+                >
+                  Fill Player
+                </button>
+              </div>
             </div>
-          </div>
+          )}
 
           <p className="text-center text-xs text-[#98A3AD]">
             No account yet?{" "}

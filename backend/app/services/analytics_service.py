@@ -66,6 +66,17 @@ def get_overview_analytics(db: Session, *, provenance: str = "all", days: int = 
 
     impressions = ev_counts.get("game_impression", 0)
     starts = ev_counts.get("game_started", 0)
+    # Feed start_rate only counts starts attributed to a feed impression so direct URL plays never exceed 100%.
+    attributed_starts = int(
+        db.scalar(
+            select(func.count(PlayerEvent.id)).where(
+                *ev_clauses,
+                PlayerEvent.event_type == "game_started",
+                PlayerEvent.impression_id.is_not(None),
+            )
+        )
+        or 0
+    )
     completions = ev_counts.get("game_completed", 0)
     skips = ev_counts.get("game_skipped", 0)
     abandons = ev_counts.get("game_abandoned", 0)
@@ -126,7 +137,7 @@ def get_overview_analytics(db: Session, *, provenance: str = "all", days: int = 
             "replays": replays,
             "likes": likes,
             "dislikes": dislikes,
-            "start_rate": _safe_rate(starts, impressions),
+            "start_rate": _safe_rate(min(attributed_starts, impressions), impressions),
             "completion_rate": _safe_rate(completions, starts),
             "skip_rate": _safe_rate(skips, impressions),
             "replay_rate": _safe_rate(replays, completions),
@@ -134,7 +145,7 @@ def get_overview_analytics(db: Session, *, provenance: str = "all", days: int = 
             "low_sample_warning": starts < MIN_SAMPLE_WARNING,
         },
         "denominators": {
-            "start_rate": "starts / eligible impressions",
+            "start_rate": "impression-attributed starts / eligible impressions",
             "completion_rate": "completed sessions / started sessions",
             "skip_rate": "early skips / eligible impressions",
             "replay_rate": "replays / completed sessions",

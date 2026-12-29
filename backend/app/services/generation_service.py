@@ -5,7 +5,7 @@ from __future__ import annotations
 import asyncio
 from datetime import UTC, datetime, timedelta
 
-from sqlalchemy import func, select
+from sqlalchemy import func, select, update
 from sqlalchemy.orm import Session
 
 from app.ai.generation.orchestrator import orchestrate_game_generation
@@ -105,11 +105,20 @@ def execute_generation_job(db: Session, job_id: str) -> GenerationJob:
     if job.status == "SUCCEEDED":
         return job
 
+    # Atomic conditional claim prevents two concurrent workers executing the same job twice.
+    claim = db.execute(
+        update(GenerationJob)
+        .where(GenerationJob.id == job_id, GenerationJob.status.in_(["QUEUED", "RETRYING"]))
+        .values(status="RUNNING", started_at=datetime.now(UTC))
+    )
+    db.commit()
+    if claim.rowcount == 0:
+        db.refresh(job)
+        return job
+    db.refresh(job)
+
     token = job_id_var.set(job.id)
     try:
-        job.status = "RUNNING"
-        job.started_at = datetime.now(UTC)
-        db.commit()
 
         topic = db.get(Topic, job.topic_id) if job.topic_id else None
         strategy = db.get(Strategy, job.strategy_id) if job.strategy_id else None
@@ -151,7 +160,17 @@ def execute_generation_job(db: Session, job_id: str) -> GenerationJob:
             job.timeline = list(timeline)
             db.commit()
 
-        outcome = asyncio.run(
+        def _run_coro(coro):
+            try:
+                asyncio.get_running_loop()
+            except RuntimeError:
+                return asyncio.run(coro)
+            import concurrent.futures
+
+            with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
+                return pool.submit(asyncio.run, coro).result()
+
+        outcome = _run_coro(
             orchestrate_game_generation(
                 topic_title=topic_title,
                 topic_summary=topic_summary,
@@ -169,12 +188,15 @@ def execute_generation_job(db: Session, job_id: str) -> GenerationJob:
             )
         )
 
-        # Persist any newly fetched evidence sources
+        # Persist newly fetched evidence sources and track ONLY exact placeholder->UUID mappings.
+        # NEVER silently substitute an unknown/hallucinated evidence_id with an unrelated source!
         persisted_ev_ids: list[str] = []
+        placeholder_to_db_id: dict[str, str] = {}
         for ev in outcome.evidence_sources:
             ev_id = ev.get("id")
             if ev_id and db.get(EvidenceSource, ev_id):
                 persisted_ev_ids.append(ev_id)
+                placeholder_to_db_id[ev_id] = ev_id
                 continue
             row = EvidenceSource(
                 topic_id=topic.id if topic else None,
@@ -188,21 +210,32 @@ def execute_generation_job(db: Session, job_id: str) -> GenerationJob:
             )
             db.add(row)
             db.flush()
+            if ev_id:
+                placeholder_to_db_id[str(ev_id)] = row.id
             ev["id"] = row.id
             persisted_ev_ids.append(row.id)
 
-        # Re-map placeholder evidence IDs in best_content to real persisted DB evidence IDs
-        if persisted_ev_ids:
-            primary_ev = persisted_ev_ids[0]
-            for coll_key in ("questions", "statements", "puzzles", "pairs"):
-                for item in outcome.best_content.get(coll_key, []):
-                    refs = item.get("evidence_ids") or []
-                    mapped = [
-                        r if (r in persisted_ev_ids) else primary_ev for r in refs
-                    ] or [primary_ev]
-                    item["evidence_ids"] = mapped
+        # Remap strictly exact placeholder IDs issued during this run; leave unknown refs untouched for audit.
+        for coll_key in ("questions", "statements", "puzzles", "pairs"):
+            for item in outcome.best_content.get(coll_key, []):
+                refs = item.get("evidence_ids") or []
+                item["evidence_ids"] = [placeholder_to_db_id.get(r, r) for r in refs]
 
         decision = outcome.best_evaluation.quality.decision
+        # Prevent duplicate publication at DB persistence boundary too
+        if decision == "PUBLISHED":
+            from app.ai.evaluation.duplication import compute_content_hash
+
+            cand_hash = compute_content_hash(outcome.best_content)
+            dup_exists = db.scalar(
+                select(GameVersion.id).where(
+                    GameVersion.content_hash == cand_hash,
+                    GameVersion.status == "published",
+                )
+            )
+            if dup_exists:
+                decision = "NEEDS_REVIEW"
+
         game_status = (
             "published"
             if decision == "PUBLISHED"

@@ -1,12 +1,14 @@
-"""Application settings loaded from environment variables."""
+"""Application settings loaded from environment variables with production safety validators."""
 
 from __future__ import annotations
 
 from functools import lru_cache
 from typing import Literal
 
-from pydantic import Field, field_validator
+from pydantic import Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+_INSECURE_SECRET_MARKERS = ("dev-only", "replace-with", "change-in-production", "insecure")
 
 
 class Settings(BaseSettings):
@@ -65,6 +67,7 @@ class Settings(BaseSettings):
     groq_api_key: str = ""
     groq_model: str = "openai/gpt-oss-120b"
     llm_timeout_seconds: int = 45
+    llm_max_retries: int = 3
     daily_generation_budget: int = 200
     per_job_max_tokens: int = 16000
 
@@ -94,7 +97,7 @@ class Settings(BaseSettings):
     feed_cache_ttl_seconds: int = 45
     analytics_cache_ttl_seconds: int = 30
 
-    # Seeding defaults (only used by explicit seed scripts)
+    # Seeding defaults (production requires explicit secret env vars; never uses hardcoded passwords)
     seed_operator_email: str = "operator@dubloop.dev"
     seed_operator_password: str = ""
     seed_player_email: str = "player@dubloop.dev"
@@ -105,21 +108,52 @@ class Settings(BaseSettings):
     def strip_origins(cls, v: str) -> str:
         return v.strip()
 
+    @model_validator(mode="after")
+    def validate_production_constraints(self) -> Settings:
+        if self.environment == "production":
+            for label, secret in (
+                ("JWT_SECRET_KEY", self.jwt_secret_key),
+                ("CSRF_SECRET_KEY", self.csrf_secret_key),
+            ):
+                if len(secret) < 32 or any(m in secret.lower() for m in _INSECURE_SECRET_MARKERS):
+                    raise ValueError(
+                        f"{label} must be at least 32 random characters and not a dev placeholder in production."
+                    )
+            if self.jwt_secret_key == self.csrf_secret_key:
+                raise ValueError("JWT_SECRET_KEY and CSRF_SECRET_KEY must be distinct in production.")
+            if not self.cookie_secure:
+                raise ValueError("COOKIE_SECURE must be true in production.")
+            if self.allow_private_fetch_in_tests:
+                raise ValueError("ALLOW_PRIVATE_FETCH_IN_TESTS must be false in production.")
+            if self.debug:
+                raise ValueError("DEBUG must be false in production.")
+        if self.llm_provider == "groq" and not self.groq_api_key:
+            raise ValueError(
+                "LLM_PROVIDER=groq requires GROQ_API_KEY; refusing to silently fall back to fixture mode."
+            )
+        if self.llm_provider == "gemini" and not self.gemini_api_key:
+            raise ValueError(
+                "LLM_PROVIDER=gemini requires GEMINI_API_KEY; refusing to silently fall back to fixture mode."
+            )
+        return self
+
     @property
     def cors_origin_list(self) -> list[str]:
         return [o.strip() for o in self.cors_origins.split(",") if o.strip()]
 
     @property
     def resolved_llm_provider(self) -> Literal["gemini", "groq", "fixture"]:
-        if self.llm_provider == "gemini" and self.gemini_api_key:
+        if self.llm_provider == "gemini":
             return "gemini"
-        if self.llm_provider == "groq" and self.groq_api_key:
+        if self.llm_provider == "groq":
             return "groq"
-        if self.llm_provider == "auto":
-            if self.gemini_api_key:
-                return "gemini"
-            if self.groq_api_key:
-                return "groq"
+        if self.llm_provider == "fixture":
+            return "fixture"
+        # "auto" selects configured live key; otherwise explicitly labeled offline fixture mode.
+        if self.groq_api_key:
+            return "groq"
+        if self.gemini_api_key:
+            return "gemini"
         return "fixture"
 
     @property

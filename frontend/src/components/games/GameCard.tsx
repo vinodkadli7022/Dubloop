@@ -106,6 +106,15 @@ export function GameCard({
               <Clock className="h-3 w-3" />
               {formatDuration(game.estimated_duration_seconds)}
             </span>
+            {game.provider === "groq" && !game.is_fixture ? (
+              <Badge tone="cyan">GROQ LIVE</Badge>
+            ) : game.provider === "gemini" && !game.is_fixture ? (
+              <Badge tone="cyan">GEMINI LIVE</Badge>
+            ) : game.is_fixture ? (
+              <Badge tone="amber">FIXTURE</Badge>
+            ) : (
+              <Badge tone="neutral">CURATED</Badge>
+            )}
             {game.quality_score !== null && (
               <span className="ml-auto inline-flex items-center gap-1 font-mono text-[11px] text-emerald-300 tabular-nums">
                 <Sparkles className="h-3 w-3" />

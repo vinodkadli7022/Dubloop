@@ -148,6 +148,20 @@ def publish_game_with_gates(db: Session, game_id: str, *, actor_user_id: str | N
             reasons=latest_eval.decision_reasons,
         )
 
+    # Prevent duplicate publication of identical content across distinct games
+    dup_pub = db.scalar(
+        select(GameVersion.id).where(
+            GameVersion.content_hash == gv.content_hash,
+            GameVersion.status == "published",
+            GameVersion.game_id != game.id,
+        )
+    )
+    if dup_pub:
+        raise GateRejectedError(
+            "Publication blocked: identical game content is already published.",
+            reasons=["duplication: exact content_hash matches an existing published version"],
+        )
+
     game.status = "published"
     game.published_at = game.published_at or datetime.now(UTC)
     game.quality_score = latest_eval.quality_score

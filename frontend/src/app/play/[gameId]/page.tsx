@@ -103,6 +103,15 @@ export default function PlayGamePage() {
                 <Badge tone="lime">{GAME_TYPE_LABELS[detail.game_type] || detail.game_type}</Badge>
                 <Badge tone="neutral">{detail.category}</Badge>
                 <Badge tone="neutral">{detail.difficulty}</Badge>
+                {detail.provider === "groq" && !detail.is_fixture ? (
+                  <Badge tone="cyan">GROQ LIVE</Badge>
+                ) : detail.provider === "gemini" && !detail.is_fixture ? (
+                  <Badge tone="cyan">GEMINI LIVE</Badge>
+                ) : detail.is_fixture ? (
+                  <Badge tone="amber">FIXTURE</Badge>
+                ) : (
+                  <Badge tone="neutral">CURATED</Badge>
+                )}
                 {detail.quality_score !== null && (
                   <Badge tone="emerald">
                     <ShieldCheck className="h-3 w-3" />

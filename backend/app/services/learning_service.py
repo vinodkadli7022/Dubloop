@@ -179,6 +179,8 @@ def run_learning_cycle(
         )
         cycle_number = (last_cycle.cycle_number + 1) if last_cycle else 1
         checkpoint = None if force else (last_cycle.last_event_received_at if last_cycle else None)
+        if checkpoint is not None and checkpoint.tzinfo is None:
+            checkpoint = checkpoint.replace(tzinfo=UTC)
 
         ev_stmt = select(PlayerEvent).where(PlayerEvent.provenance == provenance)
         if checkpoint is not None:
@@ -193,8 +195,9 @@ def run_learning_cycle(
         max_received = checkpoint
 
         for ev in events:
-            if max_received is None or ev.received_at > max_received:
-                max_received = ev.received_at
+            ev_recv = ev.received_at if ev.received_at.tzinfo else ev.received_at.replace(tzinfo=UTC)
+            if max_received is None or ev_recv > max_received:
+                max_received = ev_recv
             game = games_map.get(ev.game_id)
             if not game:
                 continue
@@ -362,8 +365,8 @@ def run_learning_cycle(
                     learning_cycle_id=cycle.id,
                     strategy_id=s.id,
                     provenance=provenance,
-                    previous_weight=s.previous_weight,
-                    new_weight=s.current_weight,
+                    previous_weight=before_weights[s.code],
+                    new_weight=after_weights[s.code],
                     mean_reward=st.mean_reward,
                     posterior_mean=alloc.posterior_means[s.id],
                     observations=st.observations,
@@ -391,6 +394,10 @@ def rollback_learning_cycle(
 ) -> LearningCycle:
     if cycle_id:
         target = db.get(LearningCycle, cycle_id)
+        if target and target.provenance != provenance:
+            raise ConflictError(
+                f"Cannot roll back a '{target.provenance}' cycle under provenance '{provenance}'."
+            )
     else:
         target = db.scalar(
             select(LearningCycle)
@@ -401,16 +408,37 @@ def rollback_learning_cycle(
     if not target:
         raise NotFoundError("LearningCycle", cycle_id or "latest")
 
+    latest_cycle_num = int(
+        db.scalar(
+            select(func.max(LearningCycle.cycle_number)).where(
+                LearningCycle.provenance == provenance
+            )
+        )
+        or target.cycle_number
+    )
     strategies = db.scalars(select(Strategy)).all()
     restored = {}
     for s in strategies:
-        if s.code in (target.before_weights or {}):
+        if s.code not in (target.before_weights or {}):
+            continue
+        new_w = float(target.before_weights[s.code])
+        st = db.scalar(
+            select(StrategyStatistic).where(
+                StrategyStatistic.strategy_id == s.id,
+                StrategyStatistic.provenance == provenance,
+            )
+        )
+        if st:
+            st.selection_probability = new_w
+            st.last_updated_at = datetime.now(UTC)
+        # Critical isolation fix: synthetic rollbacks must NEVER mutate real global Strategy weights.
+        if provenance == "real":
             s.previous_weight = s.current_weight
-            s.current_weight = float(target.before_weights[s.code])
-            restored[s.code] = s.current_weight
+            s.current_weight = new_w
+        restored[s.code] = new_w
 
     rollback_record = LearningCycle(
-        cycle_number=target.cycle_number + 1,
+        cycle_number=latest_cycle_num + 1,
         provenance=provenance,
         status="SUCCEEDED",
         algorithm="rollback",
@@ -419,7 +447,7 @@ def rollback_learning_cycle(
         last_event_received_at=target.last_event_received_at,
         before_weights=target.after_weights,
         after_weights=restored,
-        rationale=f"Rolled back allocation to pre-cycle #{target.cycle_number} weights.",
+        rationale=f"Rolled back {provenance} allocation to pre-cycle #{target.cycle_number} weights.",
         guardrails_triggered=["HUMAN_ROLLBACK"],
         rolled_back_from_id=target.id,
         completed_at=datetime.now(UTC),

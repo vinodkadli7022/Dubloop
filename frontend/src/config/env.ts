@@ -1,5 +1,7 @@
+// Defaults to the Next.js same-origin proxy (/api/v1 -> BACKEND_API_URL) so HTTP-only
+// auth and CSRF cookies stay strictly first-party across Vercel and Render.
 export const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") || "http://localhost:8000/api/v1";
+  process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") || "/api/v1";
 
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") || "http://localhost:3000";

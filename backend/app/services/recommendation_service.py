@@ -14,6 +14,7 @@ from app.models import (
     Bookmark,
     Game,
     GameSession,
+    GameVersion,
     PlayerEvent,
     RecommendationImpression,
     Topic,
@@ -51,6 +52,14 @@ def get_personalized_feed(
     topic_map = {
         t.id: t
         for t in db.scalars(select(Topic).where(Topic.id.in_([g.topic_id for g in games if g.topic_id]))).all()
+    }
+    ver_map = {
+        v.id: v
+        for v in db.scalars(
+            select(GameVersion).where(
+                GameVersion.id.in_([g.current_version_id for g in games if g.current_version_id])
+            )
+        ).all()
     }
 
     # Aggregate engagement counts per game (real events preferred; includes all only as neutral fallback count label)
@@ -166,6 +175,7 @@ def get_personalized_feed(
     for pos, r in enumerate(ranked):
         g = game_by_id[r.candidate.game_id]
         t = topic_map.get(g.topic_id or "")
+        gv_obj = ver_map.get(g.current_version_id or "")
         imp_id = f"imp-{uuid.uuid4().hex[:16]}"
         # Store recommendation explanation trace (not counted as a player_event impression until client reports >=60% visibility!)
         db.add(
@@ -196,8 +206,10 @@ def get_personalized_feed(
                 "status": g.status,
                 "quality_score": g.quality_score,
                 "is_fixture": g.is_fixture,
+                "provider": gv_obj.provider if gv_obj else ("fixture" if g.is_fixture else "manual"),
+                "model_id": gv_obj.model_id if gv_obj else None,
                 "version_id": g.current_version_id,
-                "version_number": 1,
+                "version_number": gv_obj.version_number if gv_obj else 1,
                 "published_at": g.published_at.isoformat() if g.published_at else None,
                 "created_at": g.created_at.isoformat(),
                 "is_bookmarked": g.id in bm_ids,

@@ -1,0 +1,3430 @@
+{
+  "generated_at": "2026-12-29T18:18:07.359839+00:00",
+  "provider": "groq",
+  "model_id": "qwen/qwen3.8-27b",
+  "dataset": "dubloop-live-groq-20-topics-v1",
+  "temperature": 0.3,
+  "cost_basis": "Estimated from public Groq index ($0.33/1M input, $0.71/1M output for openai/gpt-oss-120b); cross-check invoice in Groq console.",
+  "summary": {
+    "baseline": {
+      "count": 20,
+      "api_errors": 0,
+      "valid_json_rate": 1.0,
+      "valid_schema_rate": 0.0,
+      "factual_error_rate": 0.0,
+      "unsupported_claim_rate": 1.0,
+      "playability_pass_rate": 0.0,
+      "duplicate_content_rate": 0.0,
+      "publication_acceptance_rate": 0.0,
+      "avg_quality_score": 45.5,
+      "avg_latency_ms": 11638.6,
+      "total_input_tokens": 1275,
+      "total_output_tokens": 5508,
+      "estimated_total_cost_usd": null,
+      "regeneration_attempts": 0,
+      "regeneration_success_rate": null
+    },
+    "improved": {
+      "count": 20,
+      "api_errors": 0,
+      "valid_json_rate": 1.0,
+      "valid_schema_rate": 0.9,
+      "factual_error_rate": 0.25,
+      "unsupported_claim_rate": 0.0,
+      "playability_pass_rate": 1.0,
+      "duplicate_content_rate": 0.0,
+      "publication_acceptance_rate": 0.75,
+      "avg_quality_score": 91.0,
+      "avg_latency_ms": 33112.8,
+      "total_input_tokens": 20229,
+      "total_output_tokens": 14743,
+      "estimated_total_cost_usd": null,
+      "regeneration_attempts": 8,
+      "regeneration_success_rate": 0.375
+    }
+  },
+  "baseline_results": [
+    {
+      "id": "t01",
+      "title": "James Webb Space Telescope Infrared Optics",
+      "game_type": "multiple_choice",
+      "error": null,
+      "malformed_json": false,
+      "valid_schema": false,
+      "factuality_verdict": "insufficient_evidence",
+      "playability_passed": false,
+      "duplication_passed": true,
+      "safety_passed": true,
+      "quality_score": 43.5,
+      "decision": "REJECTED",
+      "reasons": [
+        "schema: Schema validation failed with 1 error(s).",
+        "playability: Playability failed: Invalid timer setting: 0s (must be 15..600s).; Unsupported game_type 'None'.",
+        "factuality: No verifiable claims could be extracted from game content."
+      ],
+      "input_tokens": 65,
+      "output_tokens": 450,
+      "cost_usd": null,
+      "latency_ms": 2164,
+      "retries": 0,
+      "raw_output": {
+        "type": "multiple_choice",
+        "category": "space",
+        "title": "James Webb Space Telescope Infrared Optics",
+        "questions": [
+          {
+            "id": 1,
+            "question": "What is the primary material used for the segments of the James Webb Space Telescope's primary mirror?",
+            "options": [
+              "Silicon Carbide",
+              "Beryllium",
+              "Aluminum",
+              "Glass"
+            ],
+            "correct_answer": "Beryllium",
+            "explanation": "The primary mirror segments are made of beryllium because it is lightweight, rigid, and maintains its shape at the extremely cold temperatures required for infrared observation."
+          },
+          {
+            "id": 2,
+            "question": "Why is the James Webb Space Telescope coated with a thin layer of gold?",
+            "options": [
+              "To increase its structural strength",
+              "To reflect infrared light efficiently",
+              "To protect against solar wind",
+              "To reduce weight"
+            ],
+            "correct_answer": "To reflect infrared light efficiently",
+            "explanation": "Gold is an excellent reflector of infrared light, which is the primary wavelength range the telescope is designed to observe. It also helps protect the beryllium from degradation."
+          },
+          {
+            "id": 3,
+            "question": "What is the approximate operating temperature of the James Webb Space Telescope's instruments?",
+            "options": [
+              "Below -200\u00b0C (-328\u00b0F)",
+              "Around 0\u00b0C (32\u00b0F)",
+              "Above 100\u00b0C (212\u00b0F)",
+              "Room temperature"
+            ],
+            "correct_answer": "Below -200\u00b0C (-328\u00b0F)",
+            "explanation": "The telescope's instruments must be kept extremely cold to reduce thermal noise, allowing them to detect faint infrared signals from distant objects in the universe."
+          }
+        ]
+      }
+    },
+    {
+      "id": "t02",
+      "title": "CRISPR-Cas9 Gene Editing Mechanism",
+      "game_type": "multiple_choice",
+      "error": null,
+      "malformed_json": false,
+      "valid_schema": false,
+      "factuality_verdict": "insufficient_evidence",
+      "playability_passed": false,
+      "duplication_passed": true,
+      "safety_passed": true,
+      "quality_score": 43.5,
+      "decision": "REJECTED",
+      "reasons": [
+        "schema: Schema validation failed with 1 error(s).",
+        "playability: Playability failed: Invalid timer setting: 0s (must be 15..600s).; Unsupported game_type 'None'.",
+        "factuality: No verifiable claims could be extracted from game content."
+      ],
+      "input_tokens": 67,
+      "output_tokens": 473,
+      "cost_usd": null,
+      "latency_ms": 27016,
+      "retries": 2,
+      "raw_output": {
+        "type": "multiple_choice",
+        "title": "CRISPR-Cas9 Gene Editing Mechanism",
+        "category": "science",
+        "items": [
+          {
+            "id": 1,
+            "question": "What is the primary role of the guide RNA (gRNA) in the CRISPR-Cas9 system?",
+            "options": [
+              "To cut the DNA at a specific location",
+              "To direct the Cas9 protein to a specific DNA sequence",
+              "To repair the double-strand break",
+              "To activate gene expression"
+            ],
+            "correctAnswerIndex": 1,
+            "explanation": "The guide RNA (gRNA) contains a sequence complementary to the target DNA, which directs the Cas9 protein to the specific genomic location for cleavage."
+          },
+          {
+            "id": 2,
+            "question": "What is the function of the Cas9 protein in the CRISPR-Cas9 mechanism?",
+            "options": [
+              "It acts as a transcription factor",
+              "It synthesizes new DNA strands",
+              "It acts as a molecular scissors to cut DNA",
+              "It binds to the promoter region"
+            ],
+            "correctAnswerIndex": 2,
+            "explanation": "Cas9 is an endonuclease that creates a double-strand break in the DNA at the site targeted by the guide RNA."
+          },
+          {
+            "id": 3,
+            "question": "What is the PAM (Protospacer Adjacent Motif) sequence required for?",
+            "options": [
+              "Stabilizing the gRNA structure",
+              "Recognition by the Cas9 protein to initiate binding",
+              "Repairing the DNA after cutting",
+              "Transporting the Cas9 protein into the nucleus"
+            ],
+            "correctAnswerIndex": 1,
+            "explanation": "The PAM sequence is a short DNA motif adjacent to the target sequence that is essential for Cas9 recognition and binding. Without it, Cas9 cannot cut the DNA."
+          }
+        ]
+      }
+    },
+    {
+      "id": "t03",
+      "title": "Solid-State Lithium Battery Electrolytes",
+      "game_type": "multiple_choice",
+      "error": null,
+      "malformed_json": false,
+      "valid_schema": false,
+      "factuality_verdict": "insufficient_evidence",
+      "playability_passed": false,
+      "duplication_passed": true,
+      "safety_passed": true,
+      "quality_score": 44.1,
+      "decision": "REJECTED",
+      "reasons": [
+        "schema: Schema validation failed with 1 error(s).",
+        "playability: Playability failed: Invalid timer setting: 0s (must be 15..600s).; Unsupported game_type 'None'.",
+        "factuality: No verifiable claims could be extracted from game content."
+      ],
+      "input_tokens": 65,
+      "output_tokens": 528,
+      "cost_usd": null,
+      "latency_ms": 28284,
+      "retries": 3,
+      "raw_output": {
+        "type": "multiple_choice",
+        "category": "technology",
+        "title": "Solid-State Lithium Battery Electrolytes",
+        "description": "Test your knowledge on the materials and mechanisms of solid-state electrolytes in next-generation lithium batteries.",
+        "items": [
+          {
+            "id": 1,
+            "question": "What is the primary advantage of using solid-state electrolytes over traditional liquid electrolytes in lithium-ion batteries?",
+            "options": [
+              "They are cheaper to manufacture",
+              "They eliminate the risk of thermal runaway and leakage",
+              "They have higher ionic conductivity at room temperature",
+              "They allow for faster charging speeds"
+            ],
+            "correct_answer_index": 1,
+            "explanation": "Solid-state electrolytes are non-flammable and do not leak, significantly improving safety by reducing the risk of thermal runaway and short circuits."
+          },
+          {
+            "id": 2,
+            "question": "Which of the following materials is a common example of a sulfide-based solid electrolyte?",
+            "options": [
+              "LiPON (Lithium phosphorus oxynitride)",
+              "LLZO (Lithium Lanthanum Zirconium Oxide)",
+              "Li6PS5Cl (Argyrodite)",
+              "Li10GeP2S12 (LGPS)"
+            ],
+            "correct_answer_index": 3,
+            "explanation": "Li10GeP2S12 (LGPS) is a well-known sulfide-based solid electrolyte with high ionic conductivity. LiPON is an oxide, and LLZO is an oxide garnet."
+          },
+          {
+            "id": 3,
+            "question": "What is a major challenge associated with the interface between a solid electrolyte and a lithium metal anode?",
+            "options": [
+              "Excessive heat generation during charging",
+              "Formation of dendrites and poor interfacial contact",
+              "Rapid degradation of the cathode material",
+              "Low electronic conductivity of the electrolyte"
+            ],
+            "correct_answer_index": 1,
+            "explanation": "Dendrite growth through the solid electrolyte and poor physical contact due to volume changes during cycling are significant challenges at the anode-electrolyte interface."
+          }
+        ]
+      }
+    },
+    {
+      "id": "t04",
+      "title": "Ancient Roman Self-Healing Marine Concrete",
+      "game_type": "multiple_choice",
+      "error": null,
+      "malformed_json": false,
+      "valid_schema": false,
+      "factuality_verdict": "insufficient_evidence",
+      "playability_passed": false,
+      "duplication_passed": true,
+      "safety_passed": true,
+      "quality_score": 43.5,
+      "decision": "REJECTED",
+      "reasons": [
+        "schema: Schema validation failed with 1 error(s).",
+        "playability: Playability failed: Invalid timer setting: 0s (must be 15..600s).; Unsupported game_type 'None'.",
+        "factuality: No verifiable claims could be extracted from game content."
+      ],
+      "input_tokens": 66,
+      "output_tokens": 403,
+      "cost_usd": null,
+      "latency_ms": 30038,
+      "retries": 1,
+      "raw_output": {
+        "type": "multiple_choice",
+        "category": "history",
+        "title": "Ancient Roman Self-Healing Marine Concrete",
+        "items": [
+          {
+            "question": "What mineral is primarily responsible for the self-healing properties of Roman marine concrete?",
+            "options": [
+              "Quartz",
+              "Aluminum tobermorite",
+              "Gypsum",
+              "Calcite"
+            ],
+            "correctAnswer": "Aluminum tobermorite",
+            "explanation": "When seawater penetrates cracks in the concrete, it reacts with the volcanic ash to form aluminum tobermorite, a mineral that fills the cracks and strengthens the structure."
+          },
+          {
+            "question": "Which volcanic material was mixed with lime to create the Roman marine concrete?",
+            "options": [
+              "Obsidian",
+              "Pumice",
+              "Basalt",
+              "Scoria"
+            ],
+            "correctAnswer": "Pumice",
+            "explanation": "Roman engineers used pumice, a porous volcanic rock, as a key ingredient in their concrete mix, which contributed to its durability and self-healing capabilities."
+          },
+          {
+            "question": "How does the self-healing mechanism of Roman marine concrete differ from modern concrete?",
+            "options": [
+              "It uses embedded metal wires",
+              "It relies on chemical reactions with seawater",
+              "It contains synthetic polymers",
+              "It is coated with a protective resin"
+            ],
+            "correctAnswer": "It relies on chemical reactions with seawater",
+            "explanation": "Unlike modern concrete, which typically requires external repairs, Roman marine concrete heals itself through natural chemical reactions triggered by seawater infiltration."
+          }
+        ]
+      }
+    },
+    {
+      "id": "t05",
+      "title": "Hydrothermal Vent Chemosynthesis",
+      "game_type": "true_false",
+      "error": null,
+      "malformed_json": false,
+      "valid_schema": false,
+      "factuality_verdict": "insufficient_evidence",
+      "playability_passed": false,
+      "duplication_passed": true,
+      "safety_passed": true,
+      "quality_score": 43.5,
+      "decision": "REJECTED",
+      "reasons": [
+        "schema: Schema validation failed with 1 error(s).",
+        "playability: Playability failed: Invalid timer setting: 0s (must be 15..600s).; Unsupported game_type 'None'.",
+        "factuality: No verifiable claims could be extracted from game content."
+      ],
+      "input_tokens": 64,
+      "output_tokens": 265,
+      "cost_usd": null,
+      "latency_ms": 27564,
+      "retries": 2,
+      "raw_output": {
+        "type": "true_false",
+        "title": "Hydrothermal Vent Chemosynthesis",
+        "category": "nature",
+        "items": [
+          {
+            "id": 1,
+            "question": "Chemosynthetic bacteria at hydrothermal vents use sunlight as their primary energy source.",
+            "answer": false,
+            "explanation": "Chemosynthetic bacteria derive energy from chemical reactions, such as oxidizing hydrogen sulfide, not from sunlight."
+          },
+          {
+            "id": 2,
+            "question": "Hydrothermal vents are found on the ocean floor where tectonic plates are diverging.",
+            "answer": true,
+            "explanation": "Most hydrothermal vents are located along mid-ocean ridges where tectonic plates are moving apart."
+          },
+          {
+            "id": 3,
+            "question": "The giant tube worms living near hydrothermal vents have a digestive system.",
+            "answer": false,
+            "explanation": "Giant tube worms lack a mouth and digestive tract; they rely on symbiotic bacteria in their trophosome for nutrition."
+          }
+        ]
+      }
+    },
+    {
+      "id": "t06",
+      "title": "Duckworth-Lewis-Stern Cricket Method",
+      "game_type": "true_false",
+      "error": null,
+      "malformed_json": false,
+      "valid_schema": false,
+      "factuality_verdict": "insufficient_evidence",
+      "playability_passed": false,
+      "duplication_passed": true,
+      "safety_passed": true,
+      "quality_score": 43.5,
+      "decision": "REJECTED",
+      "reasons": [
+        "schema: Schema validation failed with 1 error(s).",
+        "playability: Playability failed: Invalid timer setting: 0s (must be 15..600s).; Unsupported game_type 'None'.",
+        "factuality: No verifiable claims could be extracted from game content."
+      ],
+      "input_tokens": 66,
+      "output_tokens": 203,
+      "cost_usd": null,
+      "latency_ms": 3740,
+      "retries": 0,
+      "raw_output": {
+        "type": "true_false",
+        "category": "sports",
+        "title": "Duckworth-Lewis-Stern Cricket Method",
+        "items": [
+          {
+            "id": 1,
+            "question": "The DLS method was originally developed by statisticians Frank Duckworth and Tony Lewis in 1997.",
+            "answer": true
+          },
+          {
+            "id": 2,
+            "question": "The DLS method calculates the target score based solely on the number of overs remaining, ignoring the number of wickets in hand.",
+            "answer": false
+          },
+          {
+            "id": 3,
+            "question": "The DLS method was updated in 2015 to include Stern's work on resource utilization, replacing the original Duckworth-Lewis method.",
+            "answer": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "t07",
+      "title": "Pacific Ring of Fire Subduction Zones",
+      "game_type": "true_false",
+      "error": null,
+      "malformed_json": false,
+      "valid_schema": false,
+      "factuality_verdict": "insufficient_evidence",
+      "playability_passed": false,
+      "duplication_passed": true,
+      "safety_passed": true,
+      "quality_score": 43.5,
+      "decision": "REJECTED",
+      "reasons": [
+        "schema: Schema validation failed with 1 error(s).",
+        "playability: Playability failed: Invalid timer setting: 0s (must be 15..600s).; Unsupported game_type 'None'.",
+        "factuality: No verifiable claims could be extracted from game content."
+      ],
+      "input_tokens": 65,
+      "output_tokens": 188,
+      "cost_usd": null,
+      "latency_ms": 9828,
+      "retries": 1,
+      "raw_output": {
+        "type": "true_false",
+        "category": "geography",
+        "title": "Pacific Ring of Fire Subduction Zones",
+        "items": [
+          {
+            "id": 1,
+            "question": "The Pacific Ring of Fire is characterized by a horseshoe-shaped belt of active volcanoes and earthquake zones.",
+            "answer": true
+          },
+          {
+            "id": 2,
+            "question": "Subduction zones in the Pacific Ring of Fire occur where oceanic crust moves away from continental crust.",
+            "answer": false
+          },
+          {
+            "id": 3,
+            "question": "The Mariana Trench is located along a subduction zone where the Pacific Plate is being forced under the Mariana Plate.",
+            "answer": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "t08",
+      "title": "Zero-Knowledge Cryptographic Proofs",
+      "game_type": "true_false",
+      "error": null,
+      "malformed_json": false,
+      "valid_schema": false,
+      "factuality_verdict": "insufficient_evidence",
+      "playability_passed": false,
+      "duplication_passed": true,
+      "safety_passed": true,
+      "quality_score": 43.5,
+      "decision": "REJECTED",
+      "reasons": [
+        "schema: Schema validation failed with 1 error(s).",
+        "playability: Playability failed: Invalid timer setting: 0s (must be 15..600s).; Unsupported game_type 'None'.",
+        "factuality: No verifiable claims could be extracted from game content."
+      ],
+      "input_tokens": 64,
+      "output_tokens": 321,
+      "cost_usd": null,
+      "latency_ms": 12129,
+      "retries": 1,
+      "raw_output": {
+        "type": "true_false",
+        "category": "technology",
+        "title": "Zero-Knowledge Cryptographic Proofs",
+        "items": [
+          {
+            "id": 1,
+            "question": "A zero-knowledge proof allows a prover to convince a verifier that a statement is true without revealing any information other than the fact that the statement is true.",
+            "answer": true,
+            "explanation": "This is the fundamental definition of a zero-knowledge proof: it proves validity while keeping the underlying secret data hidden."
+          },
+          {
+            "id": 2,
+            "question": "In a zero-knowledge proof, the verifier must learn the secret key or private data used by the prover to generate the proof.",
+            "answer": false,
+            "explanation": "The entire purpose of a zero-knowledge proof is to avoid revealing the secret key or private data. The verifier only learns that the claim is valid."
+          },
+          {
+            "id": 3,
+            "question": "Zero-knowledge proofs are used in privacy-focused cryptocurrencies like Zcash to allow transactions to be verified without revealing the sender, receiver, or amount.",
+            "answer": true,
+            "explanation": "Zcash uses zk-SNARKs (a type of zero-knowledge proof) to enable shielded transactions where the validity of the transaction is proven without exposing the transaction details."
+          }
+        ]
+      }
+    },
+    {
+      "id": "t09",
+      "title": "English Loanwords from Arabic and Sanskrit",
+      "game_type": "word_scramble",
+      "error": null,
+      "malformed_json": false,
+      "valid_schema": false,
+      "factuality_verdict": "insufficient_evidence",
+      "playability_passed": false,
+      "duplication_passed": true,
+      "safety_passed": true,
+      "quality_score": 44.1,
+      "decision": "REJECTED",
+      "reasons": [
+        "schema: Schema validation failed with 1 error(s).",
+        "playability: Playability failed: Invalid timer setting: 0s (must be 15..600s).; Unsupported game_type 'None'.",
+        "factuality: No verifiable claims could be extracted from game content."
+      ],
+      "input_tokens": 67,
+      "output_tokens": 260,
+      "cost_usd": null,
+      "latency_ms": 1487,
+      "retries": 0,
+      "raw_output": {
+        "type": "word_scramble",
+        "category": "language",
+        "title": "English Loanwords from Arabic and Sanskrit",
+        "description": "Unscramble the letters to form English words borrowed from Arabic and Sanskrit.",
+        "items": [
+          {
+            "id": 1,
+            "original_word": "algebra",
+            "scrambled_word": "aegbral",
+            "origin": "Arabic",
+            "hint": "A branch of mathematics dealing with symbols and the rules for manipulating those symbols."
+          },
+          {
+            "id": 2,
+            "original_word": "shampoo",
+            "scrambled_word": "pohmas",
+            "origin": "Sanskrit",
+            "hint": "A liquid or paste used for washing hair."
+          },
+          {
+            "id": 3,
+            "original_word": "zero",
+            "scrambled_word": "roez",
+            "origin": "Arabic",
+            "hint": "The number that represents nothing or the absence of quantity."
+          }
+        ]
+      }
+    },
+    {
+      "id": "t10",
+      "title": "Orbital Mechanics Key Vocabulary",
+      "game_type": "word_scramble",
+      "error": null,
+      "malformed_json": false,
+      "valid_schema": false,
+      "factuality_verdict": "insufficient_evidence",
+      "playability_passed": false,
+      "duplication_passed": true,
+      "safety_passed": true,
+      "quality_score": 43.5,
+      "decision": "REJECTED",
+      "reasons": [
+        "schema: Schema validation failed with 1 error(s).",
+        "playability: Playability failed: Invalid timer setting: 0s (must be 15..600s).; Unsupported game_type 'None'.",
+        "factuality: No verifiable claims could be extracted from game content."
+      ],
+      "input_tokens": 65,
+      "output_tokens": 208,
+      "cost_usd": null,
+      "latency_ms": 1428,
+      "retries": 0,
+      "raw_output": {
+        "type": "word_scramble",
+        "category": "space",
+        "title": "Orbital Mechanics Key Vocabulary",
+        "items": [
+          {
+            "id": 1,
+            "scrambled": "apogee",
+            "answer": "apogee",
+            "hint": "The point in an orbit farthest from the central body."
+          },
+          {
+            "id": 2,
+            "scrambled": "perigee",
+            "answer": "perigee",
+            "hint": "The point in an orbit closest to the central body."
+          },
+          {
+            "id": 3,
+            "scrambled": "eccentricity",
+            "answer": "eccentricity",
+            "hint": "A measure of how much an orbit deviates from a perfect circle."
+          }
+        ]
+      }
+    },
+    {
+      "id": "t11",
+      "title": "Classical Cryptography Terms",
+      "game_type": "word_scramble",
+      "error": null,
+      "malformed_json": false,
+      "valid_schema": false,
+      "factuality_verdict": "not_applicable",
+      "playability_passed": false,
+      "duplication_passed": true,
+      "safety_passed": true,
+      "quality_score": 81.3,
+      "decision": "REGENERATION_REQUIRED",
+      "reasons": [
+        "schema: Schema validation failed with 1 error(s).",
+        "playability: Playability failed: Invalid timer setting: 0s (must be 15..600s)."
+      ],
+      "input_tokens": 64,
+      "output_tokens": 208,
+      "cost_usd": null,
+      "latency_ms": 11447,
+      "retries": 1,
+      "raw_output": {
+        "game_type": "word_scramble",
+        "category": "logic",
+        "title": "Classical Cryptography Terms",
+        "description": "Unscramble the following classical cryptography terms.",
+        "items": [
+          {
+            "id": 1,
+            "scrambled": "CIPHER",
+            "answer": "CIPHER",
+            "hint": "A method of transforming plaintext into an unreadable form."
+          },
+          {
+            "id": 2,
+            "scrambled": "KEY",
+            "answer": "KEY",
+            "hint": "The secret value used to encrypt or decrypt data."
+          },
+          {
+            "id": 3,
+            "scrambled": "PLAINTEXT",
+            "answer": "PLAINTEXT",
+            "hint": "The original, readable message before encryption."
+          }
+        ]
+      }
+    },
+    {
+      "id": "t12",
+      "title": "Marine Ecology Vocabulary",
+      "game_type": "word_scramble",
+      "error": null,
+      "malformed_json": false,
+      "valid_schema": false,
+      "factuality_verdict": "insufficient_evidence",
+      "playability_passed": false,
+      "duplication_passed": true,
+      "safety_passed": true,
+      "quality_score": 43.5,
+      "decision": "REJECTED",
+      "reasons": [
+        "schema: Schema validation failed with 1 error(s).",
+        "playability: Playability failed: Invalid timer setting: 0s (must be 15..600s).; Unsupported game_type 'None'.",
+        "factuality: No verifiable claims could be extracted from game content."
+      ],
+      "input_tokens": 63,
+      "output_tokens": 180,
+      "cost_usd": null,
+      "latency_ms": 1152,
+      "retries": 0,
+      "raw_output": {
+        "type": "word_scramble",
+        "title": "Marine Ecology Vocabulary",
+        "category": "nature",
+        "items": [
+          {
+            "scrambled": "plankton",
+            "answer": "plankton",
+            "hint": "Microscopic organisms that form the base of the marine food web."
+          },
+          {
+            "scrambled": "coral",
+            "answer": "coral",
+            "hint": "Marine invertebrates that build massive structures in tropical waters."
+          },
+          {
+            "scrambled": "benthos",
+            "answer": "benthos",
+            "hint": "Organisms that live on or in the ocean floor."
+          }
+        ]
+      }
+    },
+    {
+      "id": "t13",
+      "title": "Core Internet Protocols",
+      "game_type": "matching",
+      "error": null,
+      "malformed_json": false,
+      "valid_schema": false,
+      "factuality_verdict": "insufficient_evidence",
+      "playability_passed": false,
+      "duplication_passed": true,
+      "safety_passed": true,
+      "quality_score": 44.1,
+      "decision": "REJECTED",
+      "reasons": [
+        "schema: Schema validation failed with 1 error(s).",
+        "playability: Playability failed: Invalid timer setting: 0s (must be 15..600s).; Unsupported game_type 'None'.",
+        "factuality: No verifiable claims could be extracted from game content."
+      ],
+      "input_tokens": 60,
+      "output_tokens": 171,
+      "cost_usd": null,
+      "latency_ms": 9556,
+      "retries": 1,
+      "raw_output": {
+        "type": "matching",
+        "category": "technology",
+        "title": "Core Internet Protocols",
+        "description": "Match each protocol to its primary function.",
+        "items": [
+          {
+            "id": "1",
+            "left": "HTTP",
+            "right": "Hypertext Transfer Protocol - Transmits web pages"
+          },
+          {
+            "id": "2",
+            "left": "DNS",
+            "right": "Domain Name System - Resolves domain names to IP addresses"
+          },
+          {
+            "id": "3",
+            "left": "TCP",
+            "right": "Transmission Control Protocol - Ensures reliable data delivery"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t14",
+      "title": "Photosynthesis Components",
+      "game_type": "matching",
+      "error": null,
+      "malformed_json": false,
+      "valid_schema": false,
+      "factuality_verdict": "insufficient_evidence",
+      "playability_passed": false,
+      "duplication_passed": true,
+      "safety_passed": true,
+      "quality_score": 44.1,
+      "decision": "REJECTED",
+      "reasons": [
+        "schema: Schema validation failed with 1 error(s).",
+        "playability: Playability failed: Invalid timer setting: 0s (must be 15..600s).; Unsupported game_type 'None'.",
+        "factuality: No verifiable claims could be extracted from game content."
+      ],
+      "input_tokens": 59,
+      "output_tokens": 175,
+      "cost_usd": null,
+      "latency_ms": 18626,
+      "retries": 1,
+      "raw_output": {
+        "type": "matching",
+        "category": "science",
+        "title": "Photosynthesis Components",
+        "description": "Match each component of photosynthesis with its correct function.",
+        "items": [
+          {
+            "id": 1,
+            "term": "Chlorophyll",
+            "definition": "The green pigment that absorbs light energy"
+          },
+          {
+            "id": 2,
+            "term": "Carbon Dioxide",
+            "definition": "The gas taken in from the air to build sugars"
+          },
+          {
+            "id": 3,
+            "term": "Water",
+            "definition": "The liquid absorbed by roots that provides electrons and hydrogen"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t15",
+      "title": "Plate Tectonic Boundaries",
+      "game_type": "matching",
+      "error": null,
+      "malformed_json": false,
+      "valid_schema": false,
+      "factuality_verdict": "insufficient_evidence",
+      "playability_passed": false,
+      "duplication_passed": true,
+      "safety_passed": true,
+      "quality_score": 43.5,
+      "decision": "REJECTED",
+      "reasons": [
+        "schema: Schema validation failed with 1 error(s).",
+        "playability: Playability failed: Invalid timer setting: 0s (must be 15..600s).; Unsupported game_type 'None'.",
+        "factuality: No verifiable claims could be extracted from game content."
+      ],
+      "input_tokens": 63,
+      "output_tokens": 179,
+      "cost_usd": null,
+      "latency_ms": 7823,
+      "retries": 1,
+      "raw_output": {
+        "type": "matching",
+        "title": "Plate Tectonic Boundaries",
+        "category": "geography",
+        "items": [
+          {
+            "id": 1,
+            "question": "Divergent Boundary",
+            "answer": "Where two tectonic plates move away from each other, often creating new crust."
+          },
+          {
+            "id": 2,
+            "question": "Convergent Boundary",
+            "answer": "Where two tectonic plates collide, often forming mountains or subduction zones."
+          },
+          {
+            "id": 3,
+            "question": "Transform Boundary",
+            "answer": "Where two tectonic plates slide past each other horizontally."
+          }
+        ]
+      }
+    },
+    {
+      "id": "t16",
+      "title": "HTTP Status Code Families",
+      "game_type": "matching",
+      "error": null,
+      "malformed_json": false,
+      "valid_schema": false,
+      "factuality_verdict": "insufficient_evidence",
+      "playability_passed": false,
+      "duplication_passed": true,
+      "safety_passed": true,
+      "quality_score": 44.1,
+      "decision": "REJECTED",
+      "reasons": [
+        "schema: Schema validation failed with 1 error(s).",
+        "playability: Playability failed: Invalid timer setting: 0s (must be 15..600s).; Unsupported game_type 'None'.",
+        "factuality: No verifiable claims could be extracted from game content."
+      ],
+      "input_tokens": 60,
+      "output_tokens": 176,
+      "cost_usd": null,
+      "latency_ms": 1379,
+      "retries": 0,
+      "raw_output": {
+        "title": "HTTP Status Code Families",
+        "type": "matching",
+        "category": "technology",
+        "description": "Match each HTTP status code family with its correct description.",
+        "items": [
+          {
+            "id": "1",
+            "left": "1xx",
+            "right": "Informational - Request received, continuing process"
+          },
+          {
+            "id": "2",
+            "left": "4xx",
+            "right": "Client Error - The client has made an invalid request"
+          },
+          {
+            "id": "3",
+            "left": "5xx",
+            "right": "Server Error - The server failed to fulfill a valid request"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t17",
+      "title": "Voyager 1 Interstellar Mission",
+      "game_type": "multiple_choice",
+      "error": null,
+      "malformed_json": false,
+      "valid_schema": false,
+      "factuality_verdict": "insufficient_evidence",
+      "playability_passed": false,
+      "duplication_passed": true,
+      "safety_passed": true,
+      "quality_score": 43.5,
+      "decision": "REJECTED",
+      "reasons": [
+        "schema: Schema validation failed with 1 error(s).",
+        "playability: Playability failed: Invalid timer setting: 0s (must be 15..600s).; Unsupported game_type 'None'.",
+        "factuality: No verifiable claims could be extracted from game content."
+      ],
+      "input_tokens": 65,
+      "output_tokens": 277,
+      "cost_usd": null,
+      "latency_ms": 14002,
+      "retries": 1,
+      "raw_output": {
+        "type": "multiple_choice",
+        "category": "space",
+        "title": "Voyager 1 Interstellar Mission",
+        "items": [
+          {
+            "question": "In which year was Voyager 1 launched?",
+            "options": [
+              "1977",
+              "1975",
+              "1980",
+              "1979"
+            ],
+            "correctAnswer": "1977"
+          },
+          {
+            "question": "What is the primary power source for Voyager 1's instruments?",
+            "options": [
+              "Solar panels",
+              "Nuclear fission reactor",
+              "Radioisotope thermoelectric generators (RTGs)",
+              "Lithium-ion batteries"
+            ],
+            "correctAnswer": "Radioisotope thermoelectric generators (RTGs)"
+          },
+          {
+            "question": "Which planet did Voyager 1 fly by first after leaving Earth?",
+            "options": [
+              "Jupiter",
+              "Saturn",
+              "Mars",
+              "Venus"
+            ],
+            "correctAnswer": "Jupiter"
+          }
+        ]
+      }
+    },
+    {
+      "id": "t18",
+      "title": "Byzantine Fault Tolerance",
+      "game_type": "true_false",
+      "error": null,
+      "malformed_json": false,
+      "valid_schema": false,
+      "factuality_verdict": "insufficient_evidence",
+      "playability_passed": false,
+      "duplication_passed": true,
+      "safety_passed": true,
+      "quality_score": 43.5,
+      "decision": "REJECTED",
+      "reasons": [
+        "schema: Schema validation failed with 1 error(s).",
+        "playability: Playability failed: Invalid timer setting: 0s (must be 15..600s).; Unsupported game_type 'None'.",
+        "factuality: No verifiable claims could be extracted from game content."
+      ],
+      "input_tokens": 63,
+      "output_tokens": 300,
+      "cost_usd": null,
+      "latency_ms": 18973,
+      "retries": 1,
+      "raw_output": {
+        "type": "true_false",
+        "title": "Byzantine Fault Tolerance",
+        "category": "technology",
+        "items": [
+          {
+            "id": 1,
+            "question": "A system with Byzantine Fault Tolerance can tolerate up to (n-1)/3 faulty nodes if there are n total nodes in the network.",
+            "answer": true,
+            "explanation": "This is the standard theoretical limit for achieving consensus in a network with Byzantine faults using asynchronous communication."
+          },
+          {
+            "id": 2,
+            "question": "Byzantine Fault Tolerance is primarily concerned with handling nodes that fail by simply stopping or crashing.",
+            "answer": false,
+            "explanation": "Byzantine faults refer to nodes that behave arbitrarily or maliciously, sending conflicting information to different parts of the system, not just crashing."
+          },
+          {
+            "id": 3,
+            "question": "The Byzantine Generals Problem is a metaphor for the challenge of achieving consensus in a distributed system where some members may be traitors.",
+            "answer": true,
+            "explanation": "The problem illustrates the difficulty of reaching agreement when some participants may fail or act maliciously, which is the core concept behind Byzantine Fault Tolerance."
+          }
+        ]
+      }
+    },
+    {
+      "id": "t19",
+      "title": "Silk Road Cultural Exchange",
+      "game_type": "multiple_choice",
+      "error": null,
+      "malformed_json": false,
+      "valid_schema": false,
+      "factuality_verdict": "insufficient_evidence",
+      "playability_passed": false,
+      "duplication_passed": true,
+      "safety_passed": true,
+      "quality_score": 43.5,
+      "decision": "REJECTED",
+      "reasons": [
+        "schema: Schema validation failed with 1 error(s).",
+        "playability: Playability failed: Invalid timer setting: 0s (must be 15..600s).; Unsupported game_type 'None'.",
+        "factuality: No verifiable claims could be extracted from game content."
+      ],
+      "input_tokens": 62,
+      "output_tokens": 401,
+      "cost_usd": null,
+      "latency_ms": 1647,
+      "retries": 0,
+      "raw_output": {
+        "type": "multiple_choice",
+        "title": "Silk Road Cultural Exchange",
+        "category": "history",
+        "items": [
+          {
+            "id": 1,
+            "question": "Which major commodity, originally from China, was highly prized in the West and gave the trade route its name?",
+            "options": [
+              "Spices",
+              "Silk",
+              "Gold",
+              "Porcelain"
+            ],
+            "correct_answer_index": 1,
+            "explanation": "Silk was the most famous and valuable commodity traded from China to the West, leading to the route being named the Silk Road."
+          },
+          {
+            "id": 2,
+            "question": "Which religion spread significantly along the Silk Road from India to China and Central Asia?",
+            "options": [
+              "Christianity",
+              "Islam",
+              "Buddhism",
+              "Hinduism"
+            ],
+            "correct_answer_index": 2,
+            "explanation": "Buddhism traveled along the Silk Road, spreading from India into Central Asia and eventually reaching China, where it became a major religion."
+          },
+          {
+            "id": 3,
+            "question": "Which Central Asian city was a crucial hub for trade and cultural exchange on the Silk Road?",
+            "options": [
+              "Cairo",
+              "Samarkand",
+              "Istanbul",
+              "Baghdad"
+            ],
+            "correct_answer_index": 1,
+            "explanation": "Samarkand, located in modern-day Uzbekistan, was one of the most important cities on the Silk Road, serving as a major center for trade, art, and culture."
+          }
+        ]
+      }
+    },
+    {
+      "id": "t20",
+      "title": "Acoustic Wave Propagation",
+      "game_type": "true_false",
+      "error": null,
+      "malformed_json": false,
+      "valid_schema": false,
+      "factuality_verdict": "insufficient_evidence",
+      "playability_passed": false,
+      "duplication_passed": true,
+      "safety_passed": true,
+      "quality_score": 43.5,
+      "decision": "REJECTED",
+      "reasons": [
+        "schema: Schema validation failed with 1 error(s).",
+        "playability: Playability failed: Invalid timer setting: 0s (must be 15..600s).; Unsupported game_type 'None'.",
+        "factuality: No verifiable claims could be extracted from game content."
+      ],
+      "input_tokens": 62,
+      "output_tokens": 142,
+      "cost_usd": null,
+      "latency_ms": 4489,
+      "retries": 1,
+      "raw_output": {
+        "type": "true_false",
+        "title": "Acoustic Wave Propagation",
+        "category": "science",
+        "items": [
+          {
+            "question": "Sound waves are longitudinal waves that propagate through a medium by compressions and rarefactions.",
+            "answer": true
+          },
+          {
+            "question": "The speed of sound in air is independent of temperature.",
+            "answer": false
+          },
+          {
+            "question": "In a vacuum, acoustic waves can propagate because they do not require a material medium.",
+            "answer": false
+          }
+        ]
+      }
+    }
+  ],
+  "improved_results": [
+    {
+      "id": "t01",
+      "title": "James Webb Space Telescope Infrared Optics",
+      "game_type": "multiple_choice",
+      "error": null,
+      "attempts": 1,
+      "regenerated": false,
+      "initial_decision": "PUBLISHED",
+      "initial_reasons": [
+        "All mandatory gates passed and quality score 98.7 >= 85.0."
+      ],
+      "initial_output": {
+        "schema_version": "1.0",
+        "game_type": "multiple_choice",
+        "title": "JWST: The Infrared Eye",
+        "description": "Test your knowledge of the James Webb Space Telescope's unique optical design and location.",
+        "category": "space",
+        "difficulty": "medium",
+        "estimated_duration_seconds": 45,
+        "time_limit_seconds": 90,
+        "questions": [
+          {
+            "id": "q1",
+            "question": "What material are the primary mirror segments of the James Webb Space Telescope made of?",
+            "options": [
+              "Glass",
+              "Beryllium",
+              "Aluminum",
+              "Titanium"
+            ],
+            "correct_option_index": 1,
+            "explanation": "The evidence states that the telescope uses gold-coated hexagonal beryllium mirror segments.",
+            "evidence_ids": [
+              "ev-t01"
+            ]
+          },
+          {
+            "id": "q2",
+            "question": "What coating is applied to the hexagonal mirror segments to optimize infrared observation?",
+            "options": [
+              "Silver",
+              "Copper",
+              "Gold",
+              "Platinum"
+            ],
+            "correct_option_index": 2,
+            "explanation": "According to the provided text, the mirror segments are gold-coated.",
+            "evidence_ids": [
+              "ev-t01"
+            ]
+          },
+          {
+            "id": "q3",
+            "question": "Approximately how far is the James Webb Space Telescope from Earth at its operating location?",
+            "options": [
+              "384,000 kilometers",
+              "1.5 million kilometers",
+              "150 million kilometers",
+              "100,000 kilometers"
+            ],
+            "correct_option_index": 1,
+            "explanation": "The evidence indicates the telescope operates from the Sun-Earth L2 Lagrange point, which is about 1.5 million kilometers from Earth.",
+            "evidence_ids": [
+              "ev-t01"
+            ]
+          }
+        ]
+      },
+      "malformed_json": false,
+      "valid_schema": true,
+      "factuality_verdict": "supported",
+      "playability_passed": true,
+      "duplication_passed": true,
+      "safety_passed": true,
+      "quality_score": 98.7,
+      "decision": "PUBLISHED",
+      "reasons": [
+        "All mandatory gates passed and quality score 98.7 >= 85.0."
+      ],
+      "input_tokens": 819,
+      "output_tokens": 634,
+      "cost_usd": null,
+      "latency_ms": 3301,
+      "final_output": {
+        "schema_version": "1.0",
+        "game_type": "multiple_choice",
+        "title": "JWST: The Infrared Eye",
+        "description": "Test your knowledge of the James Webb Space Telescope's unique optical design and location.",
+        "category": "space",
+        "difficulty": "medium",
+        "estimated_duration_seconds": 45,
+        "time_limit_seconds": 90,
+        "questions": [
+          {
+            "id": "q1",
+            "question": "What material are the primary mirror segments of the James Webb Space Telescope made of?",
+            "options": [
+              "Glass",
+              "Beryllium",
+              "Aluminum",
+              "Titanium"
+            ],
+            "correct_option_index": 1,
+            "explanation": "The evidence states that the telescope uses gold-coated hexagonal beryllium mirror segments.",
+            "evidence_ids": [
+              "ev-t01"
+            ]
+          },
+          {
+            "id": "q2",
+            "question": "What coating is applied to the hexagonal mirror segments to optimize infrared observation?",
+            "options": [
+              "Silver",
+              "Copper",
+              "Gold",
+              "Platinum"
+            ],
+            "correct_option_index": 2,
+            "explanation": "According to the provided text, the mirror segments are gold-coated.",
+            "evidence_ids": [
+              "ev-t01"
+            ]
+          },
+          {
+            "id": "q3",
+            "question": "Approximately how far is the James Webb Space Telescope from Earth at its operating location?",
+            "options": [
+              "384,000 kilometers",
+              "1.5 million kilometers",
+              "150 million kilometers",
+              "100,000 kilometers"
+            ],
+            "correct_option_index": 1,
+            "explanation": "The evidence indicates the telescope operates from the Sun-Earth L2 Lagrange point, which is about 1.5 million kilometers from Earth.",
+            "evidence_ids": [
+              "ev-t01"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "t02",
+      "title": "CRISPR-Cas9 Gene Editing Mechanism",
+      "game_type": "multiple_choice",
+      "error": null,
+      "attempts": 1,
+      "regenerated": false,
+      "initial_decision": "PUBLISHED",
+      "initial_reasons": [
+        "All mandatory gates passed and quality score 96.9 >= 85.0."
+      ],
+      "initial_output": {
+        "schema_version": "1.0",
+        "game_type": "multiple_choice",
+        "title": "Target the Gene: CRISPR Challenge",
+        "description": "Test your knowledge of the molecular components and repair pathways in CRISPR-Cas9 gene editing.",
+        "category": "science",
+        "difficulty": "medium",
+        "estimated_duration_seconds": 45,
+        "time_limit_seconds": 90,
+        "questions": [
+          {
+            "id": "q1",
+            "question": "Which molecule directs the Cas9 endonuclease to a specific DNA sequence?",
+            "options": [
+              "Messenger RNA",
+              "Guide RNA",
+              "Transfer RNA",
+              "Ribosomal RNA"
+            ],
+            "correct_option_index": 1,
+            "explanation": "According to the evidence, CRISPR-Cas9 uses a guide RNA molecule to direct the Cas9 endonuclease enzyme to a specific DNA sequence.",
+            "evidence_ids": [
+              "ev-t02"
+            ]
+          },
+          {
+            "id": "q2",
+            "question": "What specific DNA feature must be present next to the target sequence for Cas9 to bind?",
+            "options": [
+              "Start codon",
+              "PAM motif",
+              "Promoter region",
+              "Telomere"
+            ],
+            "correct_option_index": 1,
+            "explanation": "The evidence states that the Cas9 enzyme is directed to a specific DNA sequence next to a PAM motif.",
+            "evidence_ids": [
+              "ev-t02"
+            ]
+          },
+          {
+            "id": "q3",
+            "question": "Which two pathways are mentioned for cellular repair after a double-strand break?",
+            "options": [
+              "Transcription and Translation",
+              "Mitosis and Meiosis",
+              "Non-homologous end joining and homology-directed repair",
+              "DNA replication and Protein synthesis"
+            ],
+            "correct_option_index": 2,
+            "explanation": "The evidence indicates that cells repair the double-strand break via non-homologous end joining or homology-directed repair.",
+            "evidence_ids": [
+              "ev-t02"
+            ]
+          }
+        ]
+      },
+      "malformed_json": false,
+      "valid_schema": true,
+      "factuality_verdict": "supported",
+      "playability_passed": true,
+      "duplication_passed": true,
+      "safety_passed": true,
+      "quality_score": 96.9,
+      "decision": "PUBLISHED",
+      "reasons": [
+        "All mandatory gates passed and quality score 96.9 >= 85.0."
+      ],
+      "input_tokens": 817,
+      "output_tokens": 666,
+      "cost_usd": null,
+      "latency_ms": 33301,
+      "final_output": {
+        "schema_version": "1.0",
+        "game_type": "multiple_choice",
+        "title": "Target the Gene: CRISPR Challenge",
+        "description": "Test your knowledge of the molecular components and repair pathways in CRISPR-Cas9 gene editing.",
+        "category": "science",
+        "difficulty": "medium",
+        "estimated_duration_seconds": 45,
+        "time_limit_seconds": 90,
+        "questions": [
+          {
+            "id": "q1",
+            "question": "Which molecule directs the Cas9 endonuclease to a specific DNA sequence?",
+            "options": [
+              "Messenger RNA",
+              "Guide RNA",
+              "Transfer RNA",
+              "Ribosomal RNA"
+            ],
+            "correct_option_index": 1,
+            "explanation": "According to the evidence, CRISPR-Cas9 uses a guide RNA molecule to direct the Cas9 endonuclease enzyme to a specific DNA sequence.",
+            "evidence_ids": [
+              "ev-t02"
+            ]
+          },
+          {
+            "id": "q2",
+            "question": "What specific DNA feature must be present next to the target sequence for Cas9 to bind?",
+            "options": [
+              "Start codon",
+              "PAM motif",
+              "Promoter region",
+              "Telomere"
+            ],
+            "correct_option_index": 1,
+            "explanation": "The evidence states that the Cas9 enzyme is directed to a specific DNA sequence next to a PAM motif.",
+            "evidence_ids": [
+              "ev-t02"
+            ]
+          },
+          {
+            "id": "q3",
+            "question": "Which two pathways are mentioned for cellular repair after a double-strand break?",
+            "options": [
+              "Transcription and Translation",
+              "Mitosis and Meiosis",
+              "Non-homologous end joining and homology-directed repair",
+              "DNA replication and Protein synthesis"
+            ],
+            "correct_option_index": 2,
+            "explanation": "The evidence indicates that cells repair the double-strand break via non-homologous end joining or homology-directed repair.",
+            "evidence_ids": [
+              "ev-t02"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "t03",
+      "title": "Solid-State Lithium Battery Electrolytes",
+      "game_type": "multiple_choice",
+      "error": null,
+      "attempts": 1,
+      "regenerated": false,
+      "initial_decision": "PUBLISHED",
+      "initial_reasons": [
+        "All mandatory gates passed and quality score 96.1 >= 85.0."
+      ],
+      "initial_output": {
+        "schema_version": "1.0",
+        "game_type": "multiple_choice",
+        "title": "Solid State Safety Check",
+        "description": "Test your knowledge on the safety benefits and engineering hurdles of solid-state lithium batteries.",
+        "category": "technology",
+        "difficulty": "medium",
+        "estimated_duration_seconds": 45,
+        "time_limit_seconds": 90,
+        "questions": [
+          {
+            "id": "q1",
+            "question": "What is the primary safety advantage of replacing liquid organic electrolytes with solid ion conductors in lithium batteries?",
+            "options": [
+              "It increases the overall energy density of the cell",
+              "It reduces the risk of thermal runaway",
+              "It eliminates the need for a negative electrode",
+              "It allows the battery to operate at higher temperatures"
+            ],
+            "correct_option_index": 1,
+            "explanation": "According to the evidence, solid-state batteries replace flammable liquid organic electrolytes with solid conductors specifically to reduce thermal runaway risk.",
+            "evidence_ids": [
+              "ev-t03"
+            ]
+          },
+          {
+            "id": "q2",
+            "question": "Which of the following is identified as a key remaining challenge for solid-state lithium batteries?",
+            "options": [
+              "Suppressing lithium dendrites",
+              "Preventing the solid electrolyte from melting",
+              "Reducing the cost of ceramic production",
+              "Increasing the conductivity of the liquid electrolyte"
+            ],
+            "correct_option_index": 0,
+            "explanation": "The evidence lists suppressing lithium dendrites and maintaining solid-to-solid interfacial contact as key remaining challenges.",
+            "evidence_ids": [
+              "ev-t03"
+            ]
+          },
+          {
+            "id": "q3",
+            "question": "What types of materials are used as ion conductors in solid-state lithium batteries?",
+            "options": [
+              "Liquid organic solvents",
+              "Solid ceramic, sulfide, or polymer",
+              "Metallic foils and graphite",
+              "Aqueous salt solutions"
+            ],
+            "correct_option_index": 1,
+            "explanation": "The evidence states that solid-state batteries use solid ceramic, sulfide, or polymer ion conductors.",
+            "evidence_ids": [
+              "ev-t03"
+            ]
+          }
+        ]
+      },
+      "malformed_json": false,
+      "valid_schema": true,
+      "factuality_verdict": "supported",
+      "playability_passed": true,
+      "duplication_passed": true,
+      "safety_passed": true,
+      "quality_score": 96.1,
+      "decision": "PUBLISHED",
+      "reasons": [
+        "All mandatory gates passed and quality score 96.1 >= 85.0."
+      ],
+      "input_tokens": 789,
+      "output_tokens": 678,
+      "cost_usd": null,
+      "latency_ms": 39522,
+      "final_output": {
+        "schema_version": "1.0",
+        "game_type": "multiple_choice",
+        "title": "Solid State Safety Check",
+        "description": "Test your knowledge on the safety benefits and engineering hurdles of solid-state lithium batteries.",
+        "category": "technology",
+        "difficulty": "medium",
+        "estimated_duration_seconds": 45,
+        "time_limit_seconds": 90,
+        "questions": [
+          {
+            "id": "q1",
+            "question": "What is the primary safety advantage of replacing liquid organic electrolytes with solid ion conductors in lithium batteries?",
+            "options": [
+              "It increases the overall energy density of the cell",
+              "It reduces the risk of thermal runaway",
+              "It eliminates the need for a negative electrode",
+              "It allows the battery to operate at higher temperatures"
+            ],
+            "correct_option_index": 1,
+            "explanation": "According to the evidence, solid-state batteries replace flammable liquid organic electrolytes with solid conductors specifically to reduce thermal runaway risk.",
+            "evidence_ids": [
+              "ev-t03"
+            ]
+          },
+          {
+            "id": "q2",
+            "question": "Which of the following is identified as a key remaining challenge for solid-state lithium batteries?",
+            "options": [
+              "Suppressing lithium dendrites",
+              "Preventing the solid electrolyte from melting",
+              "Reducing the cost of ceramic production",
+              "Increasing the conductivity of the liquid electrolyte"
+            ],
+            "correct_option_index": 0,
+            "explanation": "The evidence lists suppressing lithium dendrites and maintaining solid-to-solid interfacial contact as key remaining challenges.",
+            "evidence_ids": [
+              "ev-t03"
+            ]
+          },
+          {
+            "id": "q3",
+            "question": "What types of materials are used as ion conductors in solid-state lithium batteries?",
+            "options": [
+              "Liquid organic solvents",
+              "Solid ceramic, sulfide, or polymer",
+              "Metallic foils and graphite",
+              "Aqueous salt solutions"
+            ],
+            "correct_option_index": 1,
+            "explanation": "The evidence states that solid-state batteries use solid ceramic, sulfide, or polymer ion conductors.",
+            "evidence_ids": [
+              "ev-t03"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "t04",
+      "title": "Ancient Roman Self-Healing Marine Concrete",
+      "game_type": "multiple_choice",
+      "error": null,
+      "attempts": 1,
+      "regenerated": false,
+      "initial_decision": "PUBLISHED",
+      "initial_reasons": [
+        "All mandatory gates passed and quality score 97.5 >= 85.0."
+      ],
+      "initial_output": {
+        "schema_version": "1.0",
+        "game_type": "multiple_choice",
+        "title": "The Self-Healing Secret of Roman Harbors",
+        "description": "Test your knowledge of the chemical process that allowed ancient Roman marine concrete to repair itself.",
+        "category": "history",
+        "difficulty": "medium",
+        "estimated_duration_seconds": 45,
+        "time_limit_seconds": 90,
+        "questions": [
+          {
+            "id": "q1",
+            "question": "Which specific material in Roman marine concrete dissolves and recrystallizes to seal micro-cracks when exposed to seawater?",
+            "options": [
+              "Calcium from quicklime",
+              "Silica from sand",
+              "Iron from volcanic rock",
+              "Sodium from seawater"
+            ],
+            "correct_option_index": 0,
+            "explanation": "According to the evidence, calcium from the quicklime dissolves and recrystallizes to seal fractures.",
+            "evidence_ids": [
+              "ev-t04"
+            ]
+          },
+          {
+            "id": "q2",
+            "question": "What is the primary function of the recrystallization process in Roman marine concrete?",
+            "options": [
+              "To increase the weight of the structure",
+              "To change the color of the concrete",
+              "To seal fractures and repair micro-cracks",
+              "To repel seawater completely"
+            ],
+            "correct_option_index": 2,
+            "explanation": "The evidence states that the recrystallization process seals fractures, allowing the structure to survive.",
+            "evidence_ids": [
+              "ev-t04"
+            ]
+          },
+          {
+            "id": "q3",
+            "question": "What two key components were incorporated into ancient Roman marine concrete?",
+            "options": [
+              "Volcanic ash and hot-mixed quicklime clasts",
+              "Limestone and river clay",
+              "Granite and mortar",
+              "Sand and cement powder"
+            ],
+            "correct_option_index": 0,
+            "explanation": "The evidence explicitly mentions that the concrete incorporated volcanic ash and hot-mixed quicklime clasts.",
+            "evidence_ids": [
+              "ev-t04"
+            ]
+          }
+        ]
+      },
+      "malformed_json": false,
+      "valid_schema": true,
+      "factuality_verdict": "supported",
+      "playability_passed": true,
+      "duplication_passed": true,
+      "safety_passed": true,
+      "quality_score": 97.5,
+      "decision": "PUBLISHED",
+      "reasons": [
+        "All mandatory gates passed and quality score 97.5 >= 85.0."
+      ],
+      "input_tokens": 803,
+      "output_tokens": 681,
+      "cost_usd": null,
+      "latency_ms": 31345,
+      "final_output": {
+        "schema_version": "1.0",
+        "game_type": "multiple_choice",
+        "title": "The Self-Healing Secret of Roman Harbors",
+        "description": "Test your knowledge of the chemical process that allowed ancient Roman marine concrete to repair itself.",
+        "category": "history",
+        "difficulty": "medium",
+        "estimated_duration_seconds": 45,
+        "time_limit_seconds": 90,
+        "questions": [
+          {
+            "id": "q1",
+            "question": "Which specific material in Roman marine concrete dissolves and recrystallizes to seal micro-cracks when exposed to seawater?",
+            "options": [
+              "Calcium from quicklime",
+              "Silica from sand",
+              "Iron from volcanic rock",
+              "Sodium from seawater"
+            ],
+            "correct_option_index": 0,
+            "explanation": "According to the evidence, calcium from the quicklime dissolves and recrystallizes to seal fractures.",
+            "evidence_ids": [
+              "ev-t04"
+            ]
+          },
+          {
+            "id": "q2",
+            "question": "What is the primary function of the recrystallization process in Roman marine concrete?",
+            "options": [
+              "To increase the weight of the structure",
+              "To change the color of the concrete",
+              "To seal fractures and repair micro-cracks",
+              "To repel seawater completely"
+            ],
+            "correct_option_index": 2,
+            "explanation": "The evidence states that the recrystallization process seals fractures, allowing the structure to survive.",
+            "evidence_ids": [
+              "ev-t04"
+            ]
+          },
+          {
+            "id": "q3",
+            "question": "What two key components were incorporated into ancient Roman marine concrete?",
+            "options": [
+              "Volcanic ash and hot-mixed quicklime clasts",
+              "Limestone and river clay",
+              "Granite and mortar",
+              "Sand and cement powder"
+            ],
+            "correct_option_index": 0,
+            "explanation": "The evidence explicitly mentions that the concrete incorporated volcanic ash and hot-mixed quicklime clasts.",
+            "evidence_ids": [
+              "ev-t04"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "t05",
+      "title": "Hydrothermal Vent Chemosynthesis",
+      "game_type": "true_false",
+      "error": null,
+      "attempts": 2,
+      "regenerated": true,
+      "initial_decision": "REJECTED",
+      "initial_reasons": [
+        "factuality: 1 claim(s) contradicted by cited evidence. Automatic publication blocked."
+      ],
+      "initial_output": {
+        "schema_version": "1.0",
+        "game_type": "true_false",
+        "title": "Sunless Energy: Vent Ecosystems",
+        "description": "Test your knowledge of how life thrives in the deep ocean without sunlight.",
+        "category": "nature",
+        "difficulty": "medium",
+        "estimated_duration_seconds": 45,
+        "time_limit_seconds": 75,
+        "statements": [
+          {
+            "id": "s1",
+            "statement": "Chemosynthetic microbes at hydrothermal vents rely on sunlight to convert hydrogen sulfide into energy.",
+            "correct_answer": false,
+            "explanation": "According to the evidence, these microbes convert hydrogen sulfide and methane into metabolic energy without sunlight.",
+            "evidence_ids": [
+              "ev-t05"
+            ]
+          },
+          {
+            "id": "s2",
+            "statement": "Deep-ocean hydrothermal vents expel superheated mineral-rich water.",
+            "correct_answer": true,
+            "explanation": "The provided text explicitly states that deep-ocean hydrothermal vents expel superheated mineral-rich water.",
+            "evidence_ids": [
+              "ev-t05"
+            ]
+          },
+          {
+            "id": "s3",
+            "statement": "Giant tube worms and vent shrimp are part of the specialized ecosystems anchored by chemosynthetic microbes.",
+            "correct_answer": true,
+            "explanation": "The evidence notes that chemosynthetic microbes anchor specialized ecosystems including giant tube worms and vent shrimp.",
+            "evidence_ids": [
+              "ev-t05"
+            ]
+          }
+        ]
+      },
+      "malformed_json": false,
+      "valid_schema": true,
+      "factuality_verdict": "contradicted",
+      "playability_passed": true,
+      "duplication_passed": true,
+      "safety_passed": true,
+      "quality_score": 68.9,
+      "decision": "REJECTED",
+      "reasons": [
+        "factuality: 1 claim(s) contradicted by cited evidence. Automatic publication blocked."
+      ],
+      "input_tokens": 1365,
+      "output_tokens": 916,
+      "cost_usd": null,
+      "latency_ms": 49364,
+      "final_output": {
+        "schema_version": "1.0",
+        "game_type": "true_false",
+        "title": "Sunless Energy: Vent Ecosystems",
+        "description": "Test your knowledge of how life thrives in the deep ocean without sunlight.",
+        "category": "nature",
+        "difficulty": "medium",
+        "estimated_duration_seconds": 45,
+        "time_limit_seconds": 75,
+        "statements": [
+          {
+            "id": "s1",
+            "statement": "Chemosynthetic microbes at hydrothermal vents rely on sunlight to convert hydrogen sulfide into energy.",
+            "correct_answer": false,
+            "explanation": "According to the evidence, these microbes convert hydrogen sulfide and methane into metabolic energy without sunlight.",
+            "evidence_ids": [
+              "ev-t05"
+            ]
+          },
+          {
+            "id": "s2",
+            "statement": "Deep-ocean hydrothermal vents expel superheated mineral-rich water.",
+            "correct_answer": true,
+            "explanation": "The provided text explicitly states that deep-ocean hydrothermal vents expel superheated mineral-rich water.",
+            "evidence_ids": [
+              "ev-t05"
+            ]
+          },
+          {
+            "id": "s3",
+            "statement": "Giant tube worms and vent shrimp are part of the specialized ecosystems anchored by chemosynthetic microbes.",
+            "correct_answer": true,
+            "explanation": "The evidence notes that chemosynthetic microbes anchor specialized ecosystems including giant tube worms and vent shrimp.",
+            "evidence_ids": [
+              "ev-t05"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "t06",
+      "title": "Duckworth-Lewis-Stern Cricket Method",
+      "game_type": "true_false",
+      "error": null,
+      "attempts": 2,
+      "regenerated": true,
+      "initial_decision": "REJECTED",
+      "initial_reasons": [
+        "factuality: 1 claim(s) contradicted by cited evidence. Automatic publication blocked."
+      ],
+      "initial_output": {
+        "schema_version": "1.0",
+        "game_type": "true_false",
+        "title": "DLS Resource Check",
+        "description": "Test your knowledge of how the Duckworth-Lewis-Stern method calculates targets in rain-affected cricket matches.",
+        "category": "sports",
+        "difficulty": "medium",
+        "estimated_duration_seconds": 35,
+        "time_limit_seconds": 75,
+        "statements": [
+          {
+            "id": "s1",
+            "statement": "The DLS method models remaining overs and wickets in hand as a combined scoring resource percentage.",
+            "correct_answer": true,
+            "explanation": "The evidence states that the DLS method computes revised targets by modeling remaining overs and wickets in hand as a combined scoring resource percentage.",
+            "evidence_ids": [
+              "ev-t06"
+            ]
+          },
+          {
+            "id": "s2",
+            "statement": "The DLS method is used to calculate revised targets in rain-interrupted limited-overs cricket matches.",
+            "correct_answer": true,
+            "explanation": "According to the evidence, the DLS method computes revised chase targets specifically in rain-interrupted limited-overs cricket matches.",
+            "evidence_ids": [
+              "ev-t06"
+            ]
+          },
+          {
+            "id": "s3",
+            "statement": "The DLS method calculates targets by ignoring the number of wickets remaining in the innings.",
+            "correct_answer": false,
+            "explanation": "This is incorrect because the evidence explicitly states that the method models remaining wickets in hand as part of the combined scoring resource.",
+            "evidence_ids": [
+              "ev-t06"
+            ]
+          }
+        ]
+      },
+      "malformed_json": false,
+      "valid_schema": true,
+      "factuality_verdict": "contradicted",
+      "playability_passed": true,
+      "duplication_passed": true,
+      "safety_passed": true,
+      "quality_score": 69.8,
+      "decision": "REJECTED",
+      "reasons": [
+        "factuality: 1 claim(s) contradicted by cited evidence. Automatic publication blocked."
+      ],
+      "input_tokens": 1338,
+      "output_tokens": 946,
+      "cost_usd": null,
+      "latency_ms": 57976,
+      "final_output": {
+        "schema_version": "1.0",
+        "game_type": "true_false",
+        "title": "DLS Resource Check",
+        "description": "Test your knowledge of how the Duckworth-Lewis-Stern method calculates targets in rain-affected cricket matches.",
+        "category": "sports",
+        "difficulty": "medium",
+        "estimated_duration_seconds": 35,
+        "time_limit_seconds": 75,
+        "statements": [
+          {
+            "id": "s1",
+            "statement": "The DLS method models remaining overs and wickets in hand as a combined scoring resource percentage.",
+            "correct_answer": true,
+            "explanation": "The evidence states that the DLS method computes revised targets by modeling remaining overs and wickets in hand as a combined scoring resource percentage.",
+            "evidence_ids": [
+              "ev-t06"
+            ]
+          },
+          {
+            "id": "s2",
+            "statement": "The DLS method is used to calculate revised targets in rain-interrupted limited-overs cricket matches.",
+            "correct_answer": true,
+            "explanation": "According to the evidence, the DLS method computes revised chase targets specifically in rain-interrupted limited-overs cricket matches.",
+            "evidence_ids": [
+              "ev-t06"
+            ]
+          },
+          {
+            "id": "s3",
+            "statement": "The DLS method calculates targets by ignoring the number of wickets remaining in the innings.",
+            "correct_answer": false,
+            "explanation": "This is incorrect because the evidence explicitly states that the method models remaining wickets in hand as part of the combined scoring resource.",
+            "evidence_ids": [
+              "ev-t06"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "t07",
+      "title": "Pacific Ring of Fire Subduction Zones",
+      "game_type": "true_false",
+      "error": null,
+      "attempts": 2,
+      "regenerated": true,
+      "initial_decision": "REJECTED",
+      "initial_reasons": [
+        "factuality: 1 claim(s) contradicted by cited evidence. Automatic publication blocked."
+      ],
+      "initial_output": {
+        "schema_version": "1.0",
+        "game_type": "true_false",
+        "title": "Ring of Fire: Volcano & Plate Boundary Facts",
+        "description": "Test your knowledge of the Pacific Ring of Fire's geological mechanics and volcanic distribution.",
+        "category": "geography",
+        "difficulty": "medium",
+        "estimated_duration_seconds": 60,
+        "time_limit_seconds": 75,
+        "statements": [
+          {
+            "id": "s1",
+            "statement": "More than 75 percent of Earth's active volcanoes are located along the Pacific Ring of Fire.",
+            "correct_answer": true,
+            "explanation": "The evidence states that more than 75 percent of Earth's active volcanoes sit along the convergent plate boundaries of the Pacific Ring of Fire.",
+            "evidence_ids": [
+              "ev-t07"
+            ]
+          },
+          {
+            "id": "s2",
+            "statement": "In the Pacific Ring of Fire, lighter oceanic crust subducts beneath dense continental plates.",
+            "correct_answer": false,
+            "explanation": "The evidence specifies that dense oceanic crust subducts beneath lighter continental plates, not the other way around.",
+            "evidence_ids": [
+              "ev-t07"
+            ]
+          },
+          {
+            "id": "s3",
+            "statement": "The subduction of oceanic crust in the Pacific Ring of Fire triggers deep earthquakes and arc volcanism.",
+            "correct_answer": true,
+            "explanation": "According to the evidence, the subduction process in this region triggers deep earthquakes and arc volcanism.",
+            "evidence_ids": [
+              "ev-t07"
+            ]
+          }
+        ]
+      },
+      "malformed_json": false,
+      "valid_schema": true,
+      "factuality_verdict": "supported",
+      "playability_passed": true,
+      "duplication_passed": true,
+      "safety_passed": true,
+      "quality_score": 97.5,
+      "decision": "PUBLISHED",
+      "reasons": [
+        "All mandatory gates passed and quality score 97.5 >= 85.0."
+      ],
+      "input_tokens": 1370,
+      "output_tokens": 958,
+      "cost_usd": null,
+      "latency_ms": 36636,
+      "final_output": {
+        "schema_version": "1.0",
+        "game_type": "true_false",
+        "title": "Ring of Fire: Volcano & Plate Boundary Facts",
+        "description": "Test your knowledge on the Pacific Ring of Fire's volcanoes and subduction mechanics.",
+        "category": "geography",
+        "difficulty": "medium",
+        "estimated_duration_seconds": 60,
+        "time_limit_seconds": 75,
+        "statements": [
+          {
+            "id": "s1",
+            "statement": "More than 75 percent of Earth's active volcanoes are located along the Pacific Ring of Fire.",
+            "correct_answer": true,
+            "explanation": "The evidence states that more than 75 percent of Earth's active volcanoes sit along convergent plate boundaries around the Pacific Ring of Fire.",
+            "evidence_ids": [
+              "ev-t07"
+            ]
+          },
+          {
+            "id": "s2",
+            "statement": "The Pacific Ring of Fire is characterized by lighter oceanic crust subducting beneath dense continental plates.",
+            "correct_answer": false,
+            "explanation": "The evidence specifies that dense oceanic crust subducts beneath lighter continental plates, not the other way around.",
+            "evidence_ids": [
+              "ev-t07"
+            ]
+          },
+          {
+            "id": "s3",
+            "statement": "Subduction along the Pacific Ring of Fire triggers deep earthquakes and arc volcanism.",
+            "correct_answer": true,
+            "explanation": "According to the evidence, the subduction of dense oceanic crust beneath lighter continental plates triggers deep earthquakes and arc volcanism.",
+            "evidence_ids": [
+              "ev-t07"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "t08",
+      "title": "Zero-Knowledge Cryptographic Proofs",
+      "game_type": "true_false",
+      "error": null,
+      "attempts": 2,
+      "regenerated": true,
+      "initial_decision": "REJECTED",
+      "initial_reasons": [
+        "factuality: 1 claim(s) contradicted by cited evidence. Automatic publication blocked."
+      ],
+      "initial_output": {
+        "schema_version": "1.0",
+        "game_type": "true_false",
+        "title": "The Invisible Witness",
+        "description": "Test your knowledge of zero-knowledge proof protocols and their core properties.",
+        "category": "technology",
+        "difficulty": "medium",
+        "estimated_duration_seconds": 120,
+        "time_limit_seconds": 180,
+        "statements": [
+          {
+            "id": "s1",
+            "statement": "Zero-knowledge proof protocols allow a prover to convince a verifier that a mathematical statement is true without revealing the underlying secret witness.",
+            "correct_answer": true,
+            "explanation": "The evidence states that these protocols enable a prover to convince a verifier of the truth of a statement without revealing the secret witness.",
+            "evidence_ids": [
+              "ev-t08"
+            ]
+          },
+          {
+            "id": "s2",
+            "statement": "The core properties of zero-knowledge proof protocols are completeness, soundness, and zero-knowledge.",
+            "correct_answer": true,
+            "explanation": "According to the provided text, the core properties are explicitly listed as completeness, soundness, and zero-knowledge.",
+            "evidence_ids": [
+              "ev-t08"
+            ]
+          },
+          {
+            "id": "s3",
+            "statement": "Zero-knowledge proof protocols require the prover to disclose all private input data to the verifier to ensure the statement is true.",
+            "correct_answer": false,
+            "explanation": "The evidence explicitly states that the prover does not reveal the underlying secret witness or private input data.",
+            "evidence_ids": [
+              "ev-t08"
+            ]
+          }
+        ]
+      },
+      "malformed_json": false,
+      "valid_schema": true,
+      "factuality_verdict": "contradicted",
+      "playability_passed": true,
+      "duplication_passed": true,
+      "safety_passed": true,
+      "quality_score": 69.3,
+      "decision": "REJECTED",
+      "reasons": [
+        "factuality: 1 claim(s) contradicted by cited evidence. Automatic publication blocked."
+      ],
+      "input_tokens": 1357,
+      "output_tokens": 937,
+      "cost_usd": null,
+      "latency_ms": 51085,
+      "final_output": {
+        "schema_version": "1.0",
+        "game_type": "true_false",
+        "title": "The Invisible Witness",
+        "description": "Test your knowledge of zero-knowledge proof protocols and their core properties.",
+        "category": "technology",
+        "difficulty": "medium",
+        "estimated_duration_seconds": 120,
+        "time_limit_seconds": 180,
+        "statements": [
+          {
+            "id": "s1",
+            "statement": "Zero-knowledge proof protocols allow a prover to convince a verifier that a mathematical statement is true without revealing the underlying secret witness.",
+            "correct_answer": true,
+            "explanation": "The evidence states that these protocols enable a prover to convince a verifier of the truth of a statement without revealing the secret witness.",
+            "evidence_ids": [
+              "ev-t08"
+            ]
+          },
+          {
+            "id": "s2",
+            "statement": "The core properties of zero-knowledge proof protocols are completeness, soundness, and zero-knowledge.",
+            "correct_answer": true,
+            "explanation": "According to the provided text, the core properties are explicitly listed as completeness, soundness, and zero-knowledge.",
+            "evidence_ids": [
+              "ev-t08"
+            ]
+          },
+          {
+            "id": "s3",
+            "statement": "Zero-knowledge proof protocols require the prover to disclose all private input data to the verifier to ensure the statement is true.",
+            "correct_answer": false,
+            "explanation": "The evidence explicitly states that the prover does not reveal the underlying secret witness or private input data.",
+            "evidence_ids": [
+              "ev-t08"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "t09",
+      "title": "English Loanwords from Arabic and Sanskrit",
+      "game_type": "word_scramble",
+      "error": null,
+      "attempts": 1,
+      "regenerated": false,
+      "initial_decision": "PUBLISHED",
+      "initial_reasons": [
+        "All mandatory gates passed and quality score 98.0 >= 85.0."
+      ],
+      "initial_output": {
+        "schema_version": "1.0",
+        "game_type": "word_scramble",
+        "title": "Arabic & Sanskrit Word Scramble",
+        "description": "Unscramble letters to form English loanwords originating from Arabic or Sanskrit.",
+        "category": "language",
+        "difficulty": "medium",
+        "estimated_duration_seconds": 180,
+        "time_limit_seconds": 300,
+        "puzzles": [
+          {
+            "id": "w1",
+            "answer": "ALGEBRA",
+            "scrambled": "RAGBELA",
+            "hint": "A branch of mathematics.",
+            "explanation": "Algebra is an English loanword absorbed via medieval translations from Arabic.",
+            "evidence_ids": [
+              "ev-t09"
+            ]
+          },
+          {
+            "id": "w2",
+            "answer": "ZENITH",
+            "scrambled": "HTINEZ",
+            "hint": "The highest point reached.",
+            "explanation": "Zenith is an English loanword absorbed via medieval translations from Arabic.",
+            "evidence_ids": [
+              "ev-t09"
+            ]
+          },
+          {
+            "id": "w3",
+            "answer": "AVATAR",
+            "scrambled": "TRAVAA",
+            "hint": "A representation of a user or a divine incarnation.",
+            "explanation": "Avatar is an English loanword from Sanskrit through historical trade and scholarship.",
+            "evidence_ids": [
+              "ev-t09"
+            ]
+          }
+        ]
+      },
+      "malformed_json": false,
+      "valid_schema": true,
+      "factuality_verdict": "not_applicable",
+      "playability_passed": true,
+      "duplication_passed": true,
+      "safety_passed": true,
+      "quality_score": 98.0,
+      "decision": "PUBLISHED",
+      "reasons": [
+        "All mandatory gates passed and quality score 98.0 >= 85.0."
+      ],
+      "input_tokens": 802,
+      "output_tokens": 543,
+      "cost_usd": null,
+      "latency_ms": 25629,
+      "final_output": {
+        "schema_version": "1.0",
+        "game_type": "word_scramble",
+        "title": "Arabic & Sanskrit Word Scramble",
+        "description": "Unscramble letters to form English loanwords originating from Arabic or Sanskrit.",
+        "category": "language",
+        "difficulty": "medium",
+        "estimated_duration_seconds": 180,
+        "time_limit_seconds": 300,
+        "puzzles": [
+          {
+            "id": "w1",
+            "answer": "ALGEBRA",
+            "scrambled": "RAGBELA",
+            "hint": "A branch of mathematics.",
+            "explanation": "Algebra is an English loanword absorbed via medieval translations from Arabic.",
+            "evidence_ids": [
+              "ev-t09"
+            ]
+          },
+          {
+            "id": "w2",
+            "answer": "ZENITH",
+            "scrambled": "HTINEZ",
+            "hint": "The highest point reached.",
+            "explanation": "Zenith is an English loanword absorbed via medieval translations from Arabic.",
+            "evidence_ids": [
+              "ev-t09"
+            ]
+          },
+          {
+            "id": "w3",
+            "answer": "AVATAR",
+            "scrambled": "TRAVAA",
+            "hint": "A representation of a user or a divine incarnation.",
+            "explanation": "Avatar is an English loanword from Sanskrit through historical trade and scholarship.",
+            "evidence_ids": [
+              "ev-t09"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "t10",
+      "title": "Orbital Mechanics Key Vocabulary",
+      "game_type": "word_scramble",
+      "error": null,
+      "attempts": 1,
+      "regenerated": false,
+      "initial_decision": "PUBLISHED",
+      "initial_reasons": [
+        "All mandatory gates passed and quality score 93.8 >= 85.0."
+      ],
+      "initial_output": {
+        "schema_version": "1.0",
+        "game_type": "word_scramble",
+        "title": "Orbit Unscramble: Perigee & Apogee",
+        "description": "Unscramble the terms 'perigee' and 'apogee' to identify the closest and farthest points in an elliptical orbit.",
+        "category": "space",
+        "difficulty": "medium",
+        "estimated_duration_seconds": 180,
+        "time_limit_seconds": 300,
+        "puzzles": [
+          {
+            "id": "w1",
+            "answer": "PERIGEE",
+            "scrambled": "EERIGPE",
+            "hint": "This is the closest point in an elliptical orbit.",
+            "explanation": "Perigee is defined as the closest point in an elliptical orbit.",
+            "evidence_ids": [
+              "ev-t10"
+            ]
+          },
+          {
+            "id": "w2",
+            "answer": "APOGEE",
+            "scrambled": "GEOAPE",
+            "hint": "This is the farthest point in an elliptical orbit.",
+            "explanation": "Apogee is defined as the farthest point in an elliptical orbit.",
+            "evidence_ids": [
+              "ev-t10"
+            ]
+          },
+          {
+            "id": "w3",
+            "answer": "ORBIT",
+            "scrambled": "TRIOB",
+            "hint": "The path an object takes around a celestial body.",
+            "explanation": "Orbital mechanics deals with the paths, or orbits, of celestial bodies.",
+            "evidence_ids": [
+              "ev-t10"
+            ]
+          }
+        ]
+      },
+      "malformed_json": false,
+      "valid_schema": true,
+      "factuality_verdict": "not_applicable",
+      "playability_passed": true,
+      "duplication_passed": true,
+      "safety_passed": true,
+      "quality_score": 93.8,
+      "decision": "PUBLISHED",
+      "reasons": [
+        "All mandatory gates passed and quality score 93.8 >= 85.0."
+      ],
+      "input_tokens": 785,
+      "output_tokens": 570,
+      "cost_usd": null,
+      "latency_ms": 28716,
+      "final_output": {
+        "schema_version": "1.0",
+        "game_type": "word_scramble",
+        "title": "Orbit Unscramble: Perigee & Apogee",
+        "description": "Unscramble the terms 'perigee' and 'apogee' to identify the closest and farthest points in an elliptical orbit.",
+        "category": "space",
+        "difficulty": "medium",
+        "estimated_duration_seconds": 180,
+        "time_limit_seconds": 300,
+        "puzzles": [
+          {
+            "id": "w1",
+            "answer": "PERIGEE",
+            "scrambled": "EERIGPE",
+            "hint": "This is the closest point in an elliptical orbit.",
+            "explanation": "Perigee is defined as the closest point in an elliptical orbit.",
+            "evidence_ids": [
+              "ev-t10"
+            ]
+          },
+          {
+            "id": "w2",
+            "answer": "APOGEE",
+            "scrambled": "GEOAPE",
+            "hint": "This is the farthest point in an elliptical orbit.",
+            "explanation": "Apogee is defined as the farthest point in an elliptical orbit.",
+            "evidence_ids": [
+              "ev-t10"
+            ]
+          },
+          {
+            "id": "w3",
+            "answer": "ORBIT",
+            "scrambled": "TRIOB",
+            "hint": "The path an object takes around a celestial body.",
+            "explanation": "Orbital mechanics deals with the paths, or orbits, of celestial bodies.",
+            "evidence_ids": [
+              "ev-t10"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "t11",
+      "title": "Classical Cryptography Terms",
+      "game_type": "word_scramble",
+      "error": null,
+      "attempts": 2,
+      "regenerated": true,
+      "initial_decision": "REGENERATION_REQUIRED",
+      "initial_reasons": [
+        "schema: Schema validation failed with 1 error(s)."
+      ],
+      "initial_output": {
+        "schema_version": "1.0",
+        "game_type": "word_scramble",
+        "title": "Cipher Scramble",
+        "description": "Unscramble the letters of the word 'ENCRYPTION' to reveal the process that transforms plaintext into ciphertext.",
+        "category": "logic",
+        "difficulty": "medium",
+        "estimated_duration_seconds": 120,
+        "time_limit_seconds": 120,
+        "puzzles": [
+          {
+            "id": "w1",
+            "answer": "ENCRYPTION",
+            "scrambled": "NOITPYRCNE",
+            "hint": "It is the process of converting readable text into a coded form.",
+            "explanation": "Encryption transforms plaintext into ciphertext using a key or cipher algorithm so unauthorized observers cannot read the original message.",
+            "evidence_ids": [
+              "ev-t11"
+            ]
+          }
+        ]
+      },
+      "malformed_json": false,
+      "valid_schema": false,
+      "factuality_verdict": "not_applicable",
+      "playability_passed": true,
+      "duplication_passed": true,
+      "safety_passed": true,
+      "quality_score": 89.1,
+      "decision": "REGENERATION_REQUIRED",
+      "reasons": [
+        "schema: Schema validation failed with 1 error(s)."
+      ],
+      "input_tokens": 1290,
+      "output_tokens": 569,
+      "cost_usd": null,
+      "latency_ms": 34084,
+      "final_output": {
+        "schema_version": "1.0",
+        "game_type": "word_scramble",
+        "title": "Cipher Scramble",
+        "description": "Unscramble the letters of the word 'ENCRYPTION' to reveal the process that transforms plaintext into ciphertext.",
+        "category": "logic",
+        "difficulty": "medium",
+        "estimated_duration_seconds": 120,
+        "time_limit_seconds": 120,
+        "puzzles": [
+          {
+            "id": "w1",
+            "answer": "ENCRYPTION",
+            "scrambled": "NOITPYRCNE",
+            "hint": "It is the process of converting readable text into a coded form.",
+            "explanation": "Encryption transforms plaintext into ciphertext using a key or cipher algorithm so unauthorized observers cannot read the original message.",
+            "evidence_ids": [
+              "ev-t11"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "t12",
+      "title": "Marine Ecology Vocabulary",
+      "game_type": "word_scramble",
+      "error": null,
+      "attempts": 1,
+      "regenerated": false,
+      "initial_decision": "PUBLISHED",
+      "initial_reasons": [
+        "All mandatory gates passed and quality score 95.6 >= 85.0."
+      ],
+      "initial_output": {
+        "schema_version": "1.0",
+        "game_type": "word_scramble",
+        "title": "Reef & Drift Word Scramble",
+        "description": "Unscramble key marine ecology terms to reveal their roles in building reefs and forming food webs.",
+        "category": "nature",
+        "difficulty": "medium",
+        "estimated_duration_seconds": 120,
+        "time_limit_seconds": 120,
+        "puzzles": [
+          {
+            "id": "w1",
+            "answer": "POLYPS",
+            "scrambled": "YPOPLS",
+            "hint": "Small organisms that build reefs",
+            "explanation": "Coral polyps build calcium carbonate reefs supporting marine biodiversity.",
+            "evidence_ids": [
+              "ev-t12"
+            ]
+          },
+          {
+            "id": "w2",
+            "answer": "PLANKTON",
+            "scrambled": "TNKAPLON",
+            "hint": "Drifts near sunlit ocean surfaces",
+            "explanation": "Plankton drift near sunlit ocean surfaces forming the base of pelagic food webs.",
+            "evidence_ids": [
+              "ev-t12"
+            ]
+          },
+          {
+            "id": "w3",
+            "answer": "PELAGIC",
+            "scrambled": "GELAPIC",
+            "hint": "Describes the open water zone",
+            "explanation": "Plankton form the base of pelagic food webs.",
+            "evidence_ids": [
+              "ev-t12"
+            ]
+          }
+        ]
+      },
+      "malformed_json": false,
+      "valid_schema": true,
+      "factuality_verdict": "not_applicable",
+      "playability_passed": true,
+      "duplication_passed": true,
+      "safety_passed": true,
+      "quality_score": 95.6,
+      "decision": "PUBLISHED",
+      "reasons": [
+        "All mandatory gates passed and quality score 95.6 >= 85.0."
+      ],
+      "input_tokens": 768,
+      "output_tokens": 539,
+      "cost_usd": null,
+      "latency_ms": 6159,
+      "final_output": {
+        "schema_version": "1.0",
+        "game_type": "word_scramble",
+        "title": "Reef & Drift Word Scramble",
+        "description": "Unscramble key marine ecology terms to reveal their roles in building reefs and forming food webs.",
+        "category": "nature",
+        "difficulty": "medium",
+        "estimated_duration_seconds": 120,
+        "time_limit_seconds": 120,
+        "puzzles": [
+          {
+            "id": "w1",
+            "answer": "POLYPS",
+            "scrambled": "YPOPLS",
+            "hint": "Small organisms that build reefs",
+            "explanation": "Coral polyps build calcium carbonate reefs supporting marine biodiversity.",
+            "evidence_ids": [
+              "ev-t12"
+            ]
+          },
+          {
+            "id": "w2",
+            "answer": "PLANKTON",
+            "scrambled": "TNKAPLON",
+            "hint": "Drifts near sunlit ocean surfaces",
+            "explanation": "Plankton drift near sunlit ocean surfaces forming the base of pelagic food webs.",
+            "evidence_ids": [
+              "ev-t12"
+            ]
+          },
+          {
+            "id": "w3",
+            "answer": "PELAGIC",
+            "scrambled": "GELAPIC",
+            "hint": "Describes the open water zone",
+            "explanation": "Plankton form the base of pelagic food webs.",
+            "evidence_ids": [
+              "ev-t12"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "t13",
+      "title": "Core Internet Protocols",
+      "game_type": "matching",
+      "error": null,
+      "attempts": 1,
+      "regenerated": false,
+      "initial_decision": "PUBLISHED",
+      "initial_reasons": [
+        "All mandatory gates passed and quality score 98.6 >= 85.0."
+      ],
+      "initial_output": {
+        "schema_version": "1.0",
+        "game_type": "matching",
+        "title": "Protocol Pairing: The Web Stack",
+        "description": "Match four core internet protocols with their specific functions to understand how a secure and reliable web connection is built.",
+        "category": "technology",
+        "difficulty": "medium",
+        "estimated_duration_seconds": 90,
+        "time_limit_seconds": 120,
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "DNS",
+            "right": "Translates domain names into IP addresses",
+            "explanation": "DNS is responsible for translating human-readable domain names into machine-readable IP addresses.",
+            "evidence_ids": [
+              "ev-t13"
+            ]
+          },
+          {
+            "id": "p2",
+            "left": "TLS",
+            "right": "Encrypts network traffic for HTTPS connections",
+            "explanation": "TLS provides encryption for network traffic, which is essential for secure HTTPS connections.",
+            "evidence_ids": [
+              "ev-t13"
+            ]
+          },
+          {
+            "id": "p3",
+            "left": "TCP",
+            "right": "Ensures ordered reliable packet delivery",
+            "explanation": "TCP guarantees that data packets are delivered in the correct order and reliably.",
+            "evidence_ids": [
+              "ev-t13"
+            ]
+          },
+          {
+            "id": "p4",
+            "left": "HTTP",
+            "right": "Structures web request-response communication",
+            "explanation": "HTTP defines the structure of how web requests and responses are communicated.",
+            "evidence_ids": [
+              "ev-t13"
+            ]
+          }
+        ]
+      },
+      "malformed_json": false,
+      "valid_schema": true,
+      "factuality_verdict": "supported",
+      "playability_passed": true,
+      "duplication_passed": true,
+      "safety_passed": true,
+      "quality_score": 98.6,
+      "decision": "PUBLISHED",
+      "reasons": [
+        "All mandatory gates passed and quality score 98.6 >= 85.0."
+      ],
+      "input_tokens": 741,
+      "output_tokens": 550,
+      "cost_usd": null,
+      "latency_ms": 20384,
+      "final_output": {
+        "schema_version": "1.0",
+        "game_type": "matching",
+        "title": "Protocol Pairing: The Web Stack",
+        "description": "Match four core internet protocols with their specific functions to understand how a secure and reliable web connection is built.",
+        "category": "technology",
+        "difficulty": "medium",
+        "estimated_duration_seconds": 90,
+        "time_limit_seconds": 120,
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "DNS",
+            "right": "Translates domain names into IP addresses",
+            "explanation": "DNS is responsible for translating human-readable domain names into machine-readable IP addresses.",
+            "evidence_ids": [
+              "ev-t13"
+            ]
+          },
+          {
+            "id": "p2",
+            "left": "TLS",
+            "right": "Encrypts network traffic for HTTPS connections",
+            "explanation": "TLS provides encryption for network traffic, which is essential for secure HTTPS connections.",
+            "evidence_ids": [
+              "ev-t13"
+            ]
+          },
+          {
+            "id": "p3",
+            "left": "TCP",
+            "right": "Ensures ordered reliable packet delivery",
+            "explanation": "TCP guarantees that data packets are delivered in the correct order and reliably.",
+            "evidence_ids": [
+              "ev-t13"
+            ]
+          },
+          {
+            "id": "p4",
+            "left": "HTTP",
+            "right": "Structures web request-response communication",
+            "explanation": "HTTP defines the structure of how web requests and responses are communicated.",
+            "evidence_ids": [
+              "ev-t13"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "t14",
+      "title": "Photosynthesis Components",
+      "game_type": "matching",
+      "error": null,
+      "attempts": 1,
+      "regenerated": false,
+      "initial_decision": "PUBLISHED",
+      "initial_reasons": [
+        "All mandatory gates passed and quality score 98.1 >= 85.0."
+      ],
+      "initial_output": {
+        "schema_version": "1.0",
+        "game_type": "matching",
+        "title": "Chloroplast Match-Up",
+        "description": "Match photosynthesis components to their specific functions in the plant cell.",
+        "category": "science",
+        "difficulty": "medium",
+        "estimated_duration_seconds": 120,
+        "time_limit_seconds": 120,
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "Chlorophyll",
+            "right": "Absorbs sunlight",
+            "explanation": "Chlorophyll is the pigment that absorbs sunlight inside plant chloroplasts.",
+            "evidence_ids": [
+              "ev-t14"
+            ]
+          },
+          {
+            "id": "p2",
+            "left": "Stomata",
+            "right": "Regulates CO2 intake",
+            "explanation": "Stomata are pores that regulate carbon dioxide intake for the plant.",
+            "evidence_ids": [
+              "ev-t14"
+            ]
+          },
+          {
+            "id": "p3",
+            "left": "Water",
+            "right": "Releases oxygen",
+            "explanation": "Water is split during photosynthesis to release oxygen.",
+            "evidence_ids": [
+              "ev-t14"
+            ]
+          }
+        ]
+      },
+      "malformed_json": false,
+      "valid_schema": true,
+      "factuality_verdict": "supported",
+      "playability_passed": true,
+      "duplication_passed": true,
+      "safety_passed": true,
+      "quality_score": 98.1,
+      "decision": "PUBLISHED",
+      "reasons": [
+        "All mandatory gates passed and quality score 98.1 >= 85.0."
+      ],
+      "input_tokens": 758,
+      "output_tokens": 472,
+      "cost_usd": null,
+      "latency_ms": 19196,
+      "final_output": {
+        "schema_version": "1.0",
+        "game_type": "matching",
+        "title": "Chloroplast Match-Up",
+        "description": "Match photosynthesis components to their specific functions in the plant cell.",
+        "category": "science",
+        "difficulty": "medium",
+        "estimated_duration_seconds": 120,
+        "time_limit_seconds": 120,
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "Chlorophyll",
+            "right": "Absorbs sunlight",
+            "explanation": "Chlorophyll is the pigment that absorbs sunlight inside plant chloroplasts.",
+            "evidence_ids": [
+              "ev-t14"
+            ]
+          },
+          {
+            "id": "p2",
+            "left": "Stomata",
+            "right": "Regulates CO2 intake",
+            "explanation": "Stomata are pores that regulate carbon dioxide intake for the plant.",
+            "evidence_ids": [
+              "ev-t14"
+            ]
+          },
+          {
+            "id": "p3",
+            "left": "Water",
+            "right": "Releases oxygen",
+            "explanation": "Water is split during photosynthesis to release oxygen.",
+            "evidence_ids": [
+              "ev-t14"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "t15",
+      "title": "Plate Tectonic Boundaries",
+      "game_type": "matching",
+      "error": null,
+      "attempts": 1,
+      "regenerated": false,
+      "initial_decision": "PUBLISHED",
+      "initial_reasons": [
+        "All mandatory gates passed and quality score 97.3 >= 85.0."
+      ],
+      "initial_output": {
+        "schema_version": "1.0",
+        "game_type": "matching",
+        "title": "Tectonic Match-Up",
+        "description": "Match plate movement descriptions to their boundary types and geological features.",
+        "category": "geography",
+        "difficulty": "medium",
+        "estimated_duration_seconds": 120,
+        "time_limit_seconds": 300,
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "Plates push together",
+            "right": "Convergent boundaries forming trenches and mountain arcs",
+            "explanation": "Convergent boundaries are defined by plates pushing together, which results in the formation of trenches and mountain arcs.",
+            "evidence_ids": [
+              "ev-t15"
+            ]
+          },
+          {
+            "id": "p2",
+            "left": "Plates pull apart",
+            "right": "Divergent boundaries creating mid-ocean ridges",
+            "explanation": "Divergent boundaries occur when plates pull apart, leading to the creation of mid-ocean ridges.",
+            "evidence_ids": [
+              "ev-t15"
+            ]
+          },
+          {
+            "id": "p3",
+            "left": "Plates slide laterally",
+            "right": "Transform boundaries causing strike-slip earthquakes",
+            "explanation": "Transform boundaries involve plates sliding laterally past each other, which causes strike-slip earthquakes.",
+            "evidence_ids": [
+              "ev-t15"
+            ]
+          }
+        ]
+      },
+      "malformed_json": false,
+      "valid_schema": true,
+      "factuality_verdict": "supported",
+      "playability_passed": true,
+      "duplication_passed": true,
+      "safety_passed": true,
+      "quality_score": 97.3,
+      "decision": "PUBLISHED",
+      "reasons": [
+        "All mandatory gates passed and quality score 97.3 >= 85.0."
+      ],
+      "input_tokens": 749,
+      "output_tokens": 489,
+      "cost_usd": null,
+      "latency_ms": 18356,
+      "final_output": {
+        "schema_version": "1.0",
+        "game_type": "matching",
+        "title": "Tectonic Match-Up",
+        "description": "Match plate movement descriptions to their boundary types and geological features.",
+        "category": "geography",
+        "difficulty": "medium",
+        "estimated_duration_seconds": 120,
+        "time_limit_seconds": 300,
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "Plates push together",
+            "right": "Convergent boundaries forming trenches and mountain arcs",
+            "explanation": "Convergent boundaries are defined by plates pushing together, which results in the formation of trenches and mountain arcs.",
+            "evidence_ids": [
+              "ev-t15"
+            ]
+          },
+          {
+            "id": "p2",
+            "left": "Plates pull apart",
+            "right": "Divergent boundaries creating mid-ocean ridges",
+            "explanation": "Divergent boundaries occur when plates pull apart, leading to the creation of mid-ocean ridges.",
+            "evidence_ids": [
+              "ev-t15"
+            ]
+          },
+          {
+            "id": "p3",
+            "left": "Plates slide laterally",
+            "right": "Transform boundaries causing strike-slip earthquakes",
+            "explanation": "Transform boundaries involve plates sliding laterally past each other, which causes strike-slip earthquakes.",
+            "evidence_ids": [
+              "ev-t15"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "t16",
+      "title": "HTTP Status Code Families",
+      "game_type": "matching",
+      "error": null,
+      "attempts": 1,
+      "regenerated": false,
+      "initial_decision": "PUBLISHED",
+      "initial_reasons": [
+        "All mandatory gates passed and quality score 97.2 >= 85.0."
+      ],
+      "initial_output": {
+        "schema_version": "1.0",
+        "game_type": "matching",
+        "title": "Status Code Sorter",
+        "description": "Match specific HTTP status codes to their corresponding response family categories.",
+        "category": "technology",
+        "difficulty": "medium",
+        "estimated_duration_seconds": 50,
+        "time_limit_seconds": 120,
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "404 Not Found",
+            "right": "4xx Client Error",
+            "explanation": "4xx codes represent client request errors, such as 404 not found.",
+            "evidence_ids": [
+              "ev-t16"
+            ]
+          },
+          {
+            "id": "p2",
+            "left": "301 Moved Permanently",
+            "right": "3xx Redirection",
+            "explanation": "3xx codes trigger redirection.",
+            "evidence_ids": [
+              "ev-t16"
+            ]
+          },
+          {
+            "id": "p3",
+            "left": "500 Internal Server Error",
+            "right": "5xx Server Error",
+            "explanation": "5xx codes indicate server-side failures.",
+            "evidence_ids": [
+              "ev-t16"
+            ]
+          }
+        ]
+      },
+      "malformed_json": false,
+      "valid_schema": true,
+      "factuality_verdict": "supported",
+      "playability_passed": true,
+      "duplication_passed": true,
+      "safety_passed": true,
+      "quality_score": 97.2,
+      "decision": "PUBLISHED",
+      "reasons": [
+        "All mandatory gates passed and quality score 97.2 >= 85.0."
+      ],
+      "input_tokens": 802,
+      "output_tokens": 487,
+      "cost_usd": null,
+      "latency_ms": 21180,
+      "final_output": {
+        "schema_version": "1.0",
+        "game_type": "matching",
+        "title": "Status Code Sorter",
+        "description": "Match specific HTTP status codes to their corresponding response family categories.",
+        "category": "technology",
+        "difficulty": "medium",
+        "estimated_duration_seconds": 50,
+        "time_limit_seconds": 120,
+        "pairs": [
+          {
+            "id": "p1",
+            "left": "404 Not Found",
+            "right": "4xx Client Error",
+            "explanation": "4xx codes represent client request errors, such as 404 not found.",
+            "evidence_ids": [
+              "ev-t16"
+            ]
+          },
+          {
+            "id": "p2",
+            "left": "301 Moved Permanently",
+            "right": "3xx Redirection",
+            "explanation": "3xx codes trigger redirection.",
+            "evidence_ids": [
+              "ev-t16"
+            ]
+          },
+          {
+            "id": "p3",
+            "left": "500 Internal Server Error",
+            "right": "5xx Server Error",
+            "explanation": "5xx codes indicate server-side failures.",
+            "evidence_ids": [
+              "ev-t16"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "t17",
+      "title": "Voyager 1 Interstellar Mission",
+      "game_type": "multiple_choice",
+      "error": null,
+      "attempts": 1,
+      "regenerated": false,
+      "initial_decision": "PUBLISHED",
+      "initial_reasons": [
+        "All mandatory gates passed and quality score 95.9 >= 85.0."
+      ],
+      "initial_output": {
+        "schema_version": "1.0",
+        "game_type": "multiple_choice",
+        "title": "Voyager 1: Interstellar Facts",
+        "description": "Test your knowledge on the history and specifications of the Voyager 1 spacecraft.",
+        "category": "space",
+        "difficulty": "medium",
+        "estimated_duration_seconds": 45,
+        "time_limit_seconds": 90,
+        "questions": [
+          {
+            "id": "q1",
+            "question": "In which year did NASA launch Voyager 1?",
+            "options": [
+              "1977",
+              "1980",
+              "1990",
+              "1969"
+            ],
+            "correct_option_index": 0,
+            "explanation": "According to the evidence, Voyager 1 was launched by NASA in 1977.",
+            "evidence_ids": [
+              "ev-t17"
+            ]
+          },
+          {
+            "id": "q2",
+            "question": "What specific boundary did Voyager 1 cross in August 2012 to enter interstellar space?",
+            "options": [
+              "The heliopause",
+              "The magnetosphere",
+              "The Kuiper Belt",
+              "The Oort Cloud"
+            ],
+            "correct_option_index": 0,
+            "explanation": "The evidence states that Voyager 1 crossed the heliopause into interstellar space in August 2012.",
+            "evidence_ids": [
+              "ev-t17"
+            ]
+          },
+          {
+            "id": "q3",
+            "question": "What type of power source does Voyager 1 use to generate electricity?",
+            "options": [
+              "Radioisotope thermoelectric generators",
+              "Solar panels",
+              "Nuclear fission reactors",
+              "Lithium-ion batteries"
+            ],
+            "correct_option_index": 0,
+            "explanation": "The evidence confirms that Voyager 1 draws electrical power from radioisotope thermoelectric generators.",
+            "evidence_ids": [
+              "ev-t17"
+            ]
+          }
+        ]
+      },
+      "malformed_json": false,
+      "valid_schema": true,
+      "factuality_verdict": "supported",
+      "playability_passed": true,
+      "duplication_passed": true,
+      "safety_passed": true,
+      "quality_score": 95.9,
+      "decision": "PUBLISHED",
+      "reasons": [
+        "All mandatory gates passed and quality score 95.9 >= 85.0."
+      ],
+      "input_tokens": 817,
+      "output_tokens": 644,
+      "cost_usd": null,
+      "latency_ms": 19025,
+      "final_output": {
+        "schema_version": "1.0",
+        "game_type": "multiple_choice",
+        "title": "Voyager 1: Interstellar Facts",
+        "description": "Test your knowledge on the history and specifications of the Voyager 1 spacecraft.",
+        "category": "space",
+        "difficulty": "medium",
+        "estimated_duration_seconds": 45,
+        "time_limit_seconds": 90,
+        "questions": [
+          {
+            "id": "q1",
+            "question": "In which year did NASA launch Voyager 1?",
+            "options": [
+              "1977",
+              "1980",
+              "1990",
+              "1969"
+            ],
+            "correct_option_index": 0,
+            "explanation": "According to the evidence, Voyager 1 was launched by NASA in 1977.",
+            "evidence_ids": [
+              "ev-t17"
+            ]
+          },
+          {
+            "id": "q2",
+            "question": "What specific boundary did Voyager 1 cross in August 2012 to enter interstellar space?",
+            "options": [
+              "The heliopause",
+              "The magnetosphere",
+              "The Kuiper Belt",
+              "The Oort Cloud"
+            ],
+            "correct_option_index": 0,
+            "explanation": "The evidence states that Voyager 1 crossed the heliopause into interstellar space in August 2012.",
+            "evidence_ids": [
+              "ev-t17"
+            ]
+          },
+          {
+            "id": "q3",
+            "question": "What type of power source does Voyager 1 use to generate electricity?",
+            "options": [
+              "Radioisotope thermoelectric generators",
+              "Solar panels",
+              "Nuclear fission reactors",
+              "Lithium-ion batteries"
+            ],
+            "correct_option_index": 0,
+            "explanation": "The evidence confirms that Voyager 1 draws electrical power from radioisotope thermoelectric generators.",
+            "evidence_ids": [
+              "ev-t17"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "t18",
+      "title": "Byzantine Fault Tolerance",
+      "game_type": "true_false",
+      "error": null,
+      "attempts": 2,
+      "regenerated": true,
+      "initial_decision": "REJECTED",
+      "initial_reasons": [
+        "schema: Schema validation failed with 1 error(s).",
+        "factuality: 1 claim(s) contradicted by cited evidence. Automatic publication blocked."
+      ],
+      "initial_output": {
+        "schema_version": "1.0",
+        "game_type": "true_false",
+        "title": "The 3f+1 Consensus Check",
+        "description": "Test your knowledge of Byzantine Fault Tolerance limits in distributed systems.",
+        "category": "technology",
+        "difficulty": "medium",
+        "estimated_duration_seconds": 45,
+        "time_limit_seconds": 75,
+        "statements": [
+          {
+            "id": "s1",
+            "statement": "Classical BFT requires at least 3f + 1 total replicas to tolerate f Byzantine faults.",
+            "correct_answer": true,
+            "explanation": "According to the evidence, classical BFT requires at least 3f + 1 total replicas to tolerate f Byzantine faults.",
+            "evidence_ids": [
+              "ev-t18"
+            ]
+          },
+          {
+            "id": "s2",
+            "statement": "A system with 10 replicas can tolerate up to 3 Byzantine faults under classical BFT.",
+            "correct_answer": false,
+            "explanation": "To tolerate 3 faults (f=3), the system needs 3(3) + 1 = 10 replicas. However, the statement implies it can tolerate 'up to 3', which is technically true for exactly 3, but let's check the math. If f=3, 3f+1 = 10. So 10 replicas can tolerate 3 faults. Wait, the prompt asks to determine if the statement is true or false. Let's re-read carefully. 'A system with 10 replicas can tolerate up to 3 Byzantine faults'. If f=3, 3*3+1 = 10. So yes, it can tolerate 3. Is it false? Let's check if it can tolerate 4. 3*4+1 = 13. So it cannot tolerate 4. So 'up to 3' is correct. Why would this be false? Maybe the question is tricky. Let's look at the evidence again. 'Classical BFT requires at least 3f + 1 total replicas to tolerate f Byzantine faults.' If N=10, 10 >= 3f+1 => 9 >= 3f => f <= 3. So it can tolerate 3. The statement is True. I need a False statement. Let's create a false one based on the evidence. 'A system with 10 replicas can tolerate 4 Byzantine faults.' That would be false. But the prompt's objective says: Determine if the statement 'A system with 10 replicas can tolerate up to 3 Byzantine faults under classical BFT' is true or false. If the objective statement is True, I should make s2 that statement and mark it True? Or should I make a different statement? The prompt says 'Items count: 3'. I can choose the statements. I will make s2 a false statement to balance the game. 'A system with 10 replicas can tolerate 4 Byzantine faults under classical BFT.' This is false because 3*4+1 = 13, which is greater than 10.",
+            "evidence_ids": [
+              "ev-t18"
+            ]
+          },
+          {
+            "id": "s3",
+            "statement": "Byzantine fault tolerance allows a system to reach consensus even when some nodes send conflicting malicious messages.",
+            "correct_answer": true,
+            "explanation": "The evidence states that Byzantine fault tolerance allows a system to reach consensus even when some nodes fail arbitrarily or send conflicting malicious messages.",
+            "evidence_ids": [
+              "ev-t18"
+            ]
+          }
+        ]
+      },
+      "malformed_json": false,
+      "valid_schema": false,
+      "factuality_verdict": "contradicted",
+      "playability_passed": true,
+      "duplication_passed": true,
+      "safety_passed": true,
+      "quality_score": 70.6,
+      "decision": "REJECTED",
+      "reasons": [
+        "schema: Schema validation failed with 1 error(s).",
+        "factuality: 1 claim(s) contradicted by cited evidence. Automatic publication blocked."
+      ],
+      "input_tokens": 1386,
+      "output_tokens": 1525,
+      "cost_usd": null,
+      "latency_ms": 63446,
+      "final_output": {
+        "schema_version": "1.0",
+        "game_type": "true_false",
+        "title": "The 3f+1 Consensus Check",
+        "description": "Test your knowledge of Byzantine Fault Tolerance limits in distributed systems.",
+        "category": "technology",
+        "difficulty": "medium",
+        "estimated_duration_seconds": 45,
+        "time_limit_seconds": 75,
+        "statements": [
+          {
+            "id": "s1",
+            "statement": "Classical BFT requires at least 3f + 1 total replicas to tolerate f Byzantine faults.",
+            "correct_answer": true,
+            "explanation": "According to the evidence, classical BFT requires at least 3f + 1 total replicas to tolerate f Byzantine faults.",
+            "evidence_ids": [
+              "ev-t18"
+            ]
+          },
+          {
+            "id": "s2",
+            "statement": "A system with 10 replicas can tolerate up to 3 Byzantine faults under classical BFT.",
+            "correct_answer": false,
+            "explanation": "To tolerate 3 faults (f=3), the system needs 3(3) + 1 = 10 replicas. However, the statement implies it can tolerate 'up to 3', which is technically true for exactly 3, but let's check the math. If f=3, 3f+1 = 10. So 10 replicas can tolerate 3 faults. Wait, the prompt asks to determine if the statement is true or false. Let's re-read carefully. 'A system with 10 replicas can tolerate up to 3 Byzantine faults'. If f=3, 3*3+1 = 10. So yes, it can tolerate 3. Is it false? Let's check if it can tolerate 4. 3*4+1 = 13. So it cannot tolerate 4. So 'up to 3' is correct. Why would this be false? Maybe the question is tricky. Let's look at the evidence again. 'Classical BFT requires at least 3f + 1 total replicas to tolerate f Byzantine faults.' If N=10, 10 >= 3f+1 => 9 >= 3f => f <= 3. So it can tolerate 3. The statement is True. I need a False statement. Let's create a false one based on the evidence. 'A system with 10 replicas can tolerate 4 Byzantine faults.' That would be false. But the prompt's objective says: Determine if the statement 'A system with 10 replicas can tolerate up to 3 Byzantine faults under classical BFT' is true or false. If the objective statement is True, I should make s2 that statement and mark it True? Or should I make a different statement? The prompt says 'Items count: 3'. I can choose the statements. I will make s2 a false statement to balance the game. 'A system with 10 replicas can tolerate 4 Byzantine faults under classical BFT.' This is false because 3*4+1 = 13, which is greater than 10.",
+            "evidence_ids": [
+              "ev-t18"
+            ]
+          },
+          {
+            "id": "s3",
+            "statement": "Byzantine fault tolerance allows a system to reach consensus even when some nodes send conflicting malicious messages.",
+            "correct_answer": true,
+            "explanation": "The evidence states that Byzantine fault tolerance allows a system to reach consensus even when some nodes fail arbitrarily or send conflicting malicious messages.",
+            "evidence_ids": [
+              "ev-t18"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "t19",
+      "title": "Silk Road Cultural Exchange",
+      "game_type": "multiple_choice",
+      "error": null,
+      "attempts": 2,
+      "regenerated": true,
+      "initial_decision": "NEEDS_REVIEW",
+      "initial_reasons": [
+        "factuality: 1/3 claim(s) lack sufficient evidence. Insufficient evidence is never treated as factual support."
+      ],
+      "initial_output": {
+        "schema_version": "1.0",
+        "game_type": "multiple_choice",
+        "title": "The Caravan's Cargo",
+        "description": "Identify the diverse goods and ideas transported along the ancient Silk Road beyond just silk.",
+        "category": "history",
+        "difficulty": "medium",
+        "estimated_duration_seconds": 45,
+        "time_limit_seconds": 90,
+        "questions": [
+          {
+            "id": "q1",
+            "question": "According to the provided text, which of the following was transported along the Silk Road?",
+            "options": [
+              "Paper",
+              "Automobiles",
+              "Television sets",
+              "Plastic"
+            ],
+            "correct_option_index": 0,
+            "explanation": "The evidence states that merchants transported paper, among other goods, between civilizations.",
+            "evidence_ids": [
+              "ev-t19"
+            ]
+          },
+          {
+            "id": "q2",
+            "question": "What type of non-material item is mentioned as being exchanged between civilizations on the Silk Road?",
+            "options": [
+              "Religious ideas",
+              "Cryptocurrency",
+              "Social media accounts",
+              "Video games"
+            ],
+            "correct_option_index": 0,
+            "explanation": "The text explicitly lists religious ideas as one of the items transported between civilizations.",
+            "evidence_ids": [
+              "ev-t19"
+            ]
+          },
+          {
+            "id": "q3",
+            "question": "Which of the following materials was NOT listed in the evidence as a good transported on the Silk Road?",
+            "options": [
+              "Glassware",
+              "Spices",
+              "Textiles",
+              "Rubber"
+            ],
+            "correct_option_index": 3,
+            "explanation": "The evidence lists glassware, spices, and textiles, but does not mention rubber.",
+            "evidence_ids": [
+              "ev-t19"
+            ]
+          }
+        ]
+      },
+      "malformed_json": false,
+      "valid_schema": true,
+      "factuality_verdict": "supported",
+      "playability_passed": true,
+      "duplication_passed": true,
+      "safety_passed": true,
+      "quality_score": 95.5,
+      "decision": "PUBLISHED",
+      "reasons": [
+        "All mandatory gates passed and quality score 95.5 >= 85.0."
+      ],
+      "input_tokens": 1346,
+      "output_tokens": 1094,
+      "cost_usd": null,
+      "latency_ms": 64685,
+      "final_output": {
+        "schema_version": "1.0",
+        "game_type": "multiple_choice",
+        "title": "The Caravan's Cargo",
+        "description": "Identify the diverse goods and ideas transported along the ancient Silk Road beyond just silk.",
+        "category": "history",
+        "difficulty": "medium",
+        "estimated_duration_seconds": 45,
+        "time_limit_seconds": 90,
+        "questions": [
+          {
+            "id": "q1",
+            "question": "According to the provided text, which of the following items was transported by merchants along the Silk Road?",
+            "options": [
+              "Paper",
+              "Automobiles",
+              "Television sets",
+              "Plastic"
+            ],
+            "correct_option_index": 0,
+            "explanation": "The evidence states that besides silk, merchants transported paper, spices, glassware, textiles, and religious ideas.",
+            "evidence_ids": [
+              "ev-t19"
+            ]
+          },
+          {
+            "id": "q2",
+            "question": "What type of non-material concept is mentioned in the text as being exchanged between civilizations via the Silk Road?",
+            "options": [
+              "Religious ideas",
+              "Cryptocurrency",
+              "Social media trends",
+              "Modern legal codes"
+            ],
+            "correct_option_index": 0,
+            "explanation": "The text explicitly lists religious ideas among the items transported between civilizations.",
+            "evidence_ids": [
+              "ev-t19"
+            ]
+          },
+          {
+            "id": "q3",
+            "question": "Which of the following is identified in the evidence as a material good transported along the Silk Road?",
+            "options": [
+              "Glassware",
+              "Smartphones",
+              "Laptops",
+              "Drones"
+            ],
+            "correct_option_index": 0,
+            "explanation": "The evidence lists glassware as one of the goods merchants transported along the routes.",
+            "evidence_ids": [
+              "ev-t19"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "t20",
+      "title": "Acoustic Wave Propagation",
+      "game_type": "true_false",
+      "error": null,
+      "attempts": 2,
+      "regenerated": true,
+      "initial_decision": "REJECTED",
+      "initial_reasons": [
+        "factuality: 1 claim(s) contradicted by cited evidence. Automatic publication blocked."
+      ],
+      "initial_output": {
+        "schema_version": "1.0",
+        "game_type": "true_false",
+        "title": "Vacuum or Solid?",
+        "description": "Test your knowledge of acoustic wave propagation by determining if statements about sound speed in different media are true or false.",
+        "category": "science",
+        "difficulty": "medium",
+        "estimated_duration_seconds": 35,
+        "time_limit_seconds": 75,
+        "statements": [
+          {
+            "id": "s1",
+            "statement": "Sound can propagate through a vacuum.",
+            "correct_answer": false,
+            "explanation": "Sound is a mechanical longitudinal wave that requires a material medium to travel; it cannot propagate through a vacuum.",
+            "evidence_ids": [
+              "ev-t20"
+            ]
+          },
+          {
+            "id": "s2",
+            "statement": "Sound travels faster in dense solids than in air.",
+            "correct_answer": true,
+            "explanation": "Sound travels faster in dense solids and liquids than in air because neighboring molecules transmit vibrations more rapidly.",
+            "evidence_ids": [
+              "ev-t20"
+            ]
+          },
+          {
+            "id": "s3",
+            "statement": "Sound travels faster in a vacuum than in a solid.",
+            "correct_answer": false,
+            "explanation": "Sound cannot propagate through a vacuum at all, whereas it travels rapidly through solids due to efficient molecular vibration transmission.",
+            "evidence_ids": [
+              "ev-t20"
+            ]
+          }
+        ]
+      },
+      "malformed_json": false,
+      "valid_schema": true,
+      "factuality_verdict": "supported",
+      "playability_passed": true,
+      "duplication_passed": true,
+      "safety_passed": true,
+      "quality_score": 95.3,
+      "decision": "PUBLISHED",
+      "reasons": [
+        "All mandatory gates passed and quality score 95.3 >= 85.0."
+      ],
+      "input_tokens": 1327,
+      "output_tokens": 845,
+      "cost_usd": null,
+      "latency_ms": 38867,
+      "final_output": {
+        "schema_version": "1.0",
+        "game_type": "true_false",
+        "title": "Vacuum or Solid?",
+        "description": "Test your knowledge of how sound waves propagate through different materials.",
+        "category": "science",
+        "difficulty": "medium",
+        "estimated_duration_seconds": 30,
+        "time_limit_seconds": 75,
+        "statements": [
+          {
+            "id": "s1",
+            "statement": "Sound can propagate through a vacuum.",
+            "correct_answer": false,
+            "explanation": "Sound is a mechanical wave that requires a material medium to travel; it cannot propagate through a vacuum.",
+            "evidence_ids": [
+              "ev-t20"
+            ]
+          },
+          {
+            "id": "s2",
+            "statement": "Sound travels faster in dense solids than in air.",
+            "correct_answer": true,
+            "explanation": "Sound travels faster in dense solids and liquids than in air because neighboring molecules transmit vibrations more rapidly.",
+            "evidence_ids": [
+              "ev-t20"
+            ]
+          },
+          {
+            "id": "s3",
+            "statement": "Sound is a transverse wave that does not require a medium.",
+            "correct_answer": false,
+            "explanation": "Sound is a mechanical longitudinal wave that requires a material medium.",
+            "evidence_ids": [
+              "ev-t20"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -78,18 +78,13 @@ export function CategoryArt({
             </>
           )}
         </g>
-        <text
-          x="22"
-          y="34"
-          fill={accent}
-          fillOpacity="0.9"
-          fontSize="11"
-          fontFamily="var(--font-jetbrains), monospace"
-          letterSpacing="2"
-        >
-          {meta.label.toUpperCase()}
-        </text>
       </svg>
+      <span
+        className="pointer-events-none absolute top-3.5 left-4 font-mono text-[11px] font-medium uppercase tracking-[0.16em]"
+        style={{ color: accent }}
+      >
+        {meta.label}
+      </span>
     </div>
   );
 }

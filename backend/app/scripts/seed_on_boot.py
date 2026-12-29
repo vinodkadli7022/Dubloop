@@ -753,13 +753,35 @@ def seed_all() -> None:
     Base.metadata.create_all(bind=get_engine())
     db = get_session_factory()()
     try:
+        env = os.getenv("ENVIRONMENT", "development").lower()
         op_email = os.getenv("SEED_OPERATOR_EMAIL", "operator@dubloop.dev")
-        op_pw = os.getenv("SEED_OPERATOR_PASSWORD", "DubLoopOperator!2026")
+        op_pw = os.getenv("SEED_OPERATOR_PASSWORD", "")
         pl_email = os.getenv("SEED_PLAYER_EMAIL", "player@dubloop.dev")
-        pl_pw = os.getenv("SEED_PLAYER_PASSWORD", "DubLoopPlayer!2026")
+        pl_pw = os.getenv("SEED_PLAYER_PASSWORD", "")
 
-        _ensure_user(db, email=op_email, display_name="DubLoop Operator", password=op_pw, role="operator")
-        _ensure_user(db, email=pl_email, display_name="Demo Player", password=pl_pw, role="player")
+        if env == "production":
+            # Never initialize publicly known dev passwords in production!
+            if op_pw:
+                if len(op_pw) < 12:
+                    raise RuntimeError("SEED_OPERATOR_PASSWORD must be at least 12 characters in production.")
+                _ensure_user(db, email=op_email, display_name="DubLoop Operator", password=op_pw, role="operator")
+            if pl_pw and len(pl_pw) >= 12:
+                _ensure_user(db, email=pl_email, display_name="Demo Player", password=pl_pw, role="player")
+        else:
+            _ensure_user(
+                db,
+                email=op_email,
+                display_name="DubLoop Operator",
+                password=op_pw or "DubLoopOperator!2026",
+                role="operator",
+            )
+            _ensure_user(
+                db,
+                email=pl_email,
+                display_name="Demo Player",
+                password=pl_pw or "DubLoopPlayer!2026",
+                role="player",
+            )
 
         strategies = ensure_default_strategies(db)
         strat_by_code = {s.code: s for s in strategies}

@@ -13,6 +13,7 @@ from app.ai.prompts.game_generation import build_game_generation_prompt
 from app.ai.providers.base import GenerationResult, LLMProvider
 from app.ai.providers.factory import get_llm_provider
 from app.ai.retrieval.evidence_retriever import retrieve_evidence_for_topic
+from app.core.config import get_settings
 from app.schemas.games import GameConcept
 
 
@@ -141,12 +142,22 @@ async def orchestrate_game_generation(
     mark("Generating concept", "completed", f"Concept '{concept.get('title', topic_title)}'.")
 
     # Stage 3-5: Bounded Generate -> Schema -> Factuality -> Playability -> Quality Loop
+    settings = get_settings()
     bounded_max = max(1, min(int(max_attempts), 3))
     retry_feedback: list[str] = []
     best_content: dict[str, Any] = {}
     best_eval: EvaluationOutput | None = None
+    tokens_used_so_far = concept_res.input_tokens or 0
+    tokens_used_so_far += concept_res.output_tokens or 0
 
     for attempt_num in range(1, bounded_max + 1):
+        if attempt_num > 1 and tokens_used_so_far >= settings.per_job_max_tokens:
+            mark(
+                "Evaluating quality",
+                "completed",
+                f"Per-job token budget reached ({tokens_used_so_far}/{settings.per_job_max_tokens}); stopping retries.",
+            )
+            break
         mark("Generating game", "running", f"Attempt {attempt_num}/{bounded_max}.")
         gen_prompt, prompt_ver = build_game_generation_prompt(
             concept=concept,
@@ -159,6 +170,7 @@ async def orchestrate_game_generation(
             gen_prompt,
             response_schema={"type": "object"},
             prompt_version=prompt_ver,
+            timeout_seconds=settings.llm_timeout_seconds,
             context={
                 "stage": "generation" if attempt_num == 1 else "repair",
                 "topic_title": topic_title,
@@ -172,6 +184,7 @@ async def orchestrate_game_generation(
                 "retry_feedback": list(retry_feedback),
             },
         )
+        tokens_used_so_far += (gen_res.input_tokens or 0) + (gen_res.output_tokens or 0)
         candidate = gen_res.parsed if isinstance(gen_res.parsed, dict) else {}
 
         mark("Validating schema", "completed", f"Attempt {attempt_num} schema check executed.")

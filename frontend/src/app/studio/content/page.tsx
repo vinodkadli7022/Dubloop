@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Archive, Eye, Play, ShieldAlert, Upload } from "lucide-react";
-import { Badge, Button, Card, ErrorBanner, Skeleton } from "@/components/ui/primitives";
+import { Badge, Card, ErrorBanner, Skeleton } from "@/components/ui/primitives";
 import { GAME_TYPE_LABELS } from "@/config/env";
 import { studioService } from "@/services/analytics";
 import { gamesService } from "@/services/games";
@@ -112,7 +112,12 @@ export default function StudioContentPage() {
                 <tr key={g.id} className="hover:bg-[#161B20]/60">
                   <td className="px-4 py-3">
                     <p className="font-medium text-[#F2F5F7] line-clamp-1">{g.title}</p>
-                    <p className="font-mono text-[10px] text-[#66717B]">{g.category} · v{g.version_number || 1}</p>
+                    <p className="font-mono text-[10px] text-[#66717B]">
+                      {g.category} · v{g.version_number || 1} ·{" "}
+                      <span className={g.provider === "groq" && !g.is_fixture ? "text-[#5EEAD4]" : "text-amber-300"}>
+                        {g.provider === "groq" && !g.is_fixture ? "GROQ" : g.is_fixture ? "FIXTURE" : "CURATED"}
+                      </span>
+                    </p>
                   </td>
                   <td className="px-3 py-3 text-[#98A3AD]">{GAME_TYPE_LABELS[g.game_type] || g.game_type}</td>
                   <td className="px-3 py-3">

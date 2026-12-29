@@ -158,8 +158,20 @@ def refresh_tokens(request: Request, response: Response, db: Session = Depends(g
     token_hash = hash_token(raw)
     existing = db.scalar(select(RefreshToken).where(RefreshToken.token_hash == token_hash))
     now = datetime.now(UTC)
-    if not existing or existing.revoked_at is not None:
-        raise UnauthorizedError("Refresh token is invalid or revoked.")
+    if not existing:
+        raise UnauthorizedError("Refresh token is invalid.")
+    if existing.revoked_at is not None:
+        # Refresh-token reuse detection: revoke ALL remaining active tokens for this user.
+        active_tokens = db.scalars(
+            select(RefreshToken).where(
+                RefreshToken.user_id == existing.user_id,
+                RefreshToken.revoked_at.is_(None),
+            )
+        ).all()
+        for t in active_tokens:
+            t.revoked_at = now
+        db.commit()
+        raise UnauthorizedError("Refresh token reuse detected; all sessions revoked.")
     exp = existing.expires_at
     if exp.tzinfo is None:
         exp = exp.replace(tzinfo=UTC)

@@ -183,6 +183,8 @@ class GameCardDTO(BaseModel):
     status: str
     quality_score: float | None = None
     is_fixture: bool = False
+    provider: str = "fixture"
+    model_id: str | None = None
     version_id: str | None = None
     version_number: int | None = None
     published_at: datetime | None = None

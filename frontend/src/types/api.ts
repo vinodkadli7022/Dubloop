@@ -48,6 +48,8 @@ export interface GameCard {
   status: string;
   quality_score: number | null;
   is_fixture: boolean;
+  provider?: string;
+  model_id?: string | null;
   version_id: string | null;
   version_number: number | null;
   published_at: string | null;
