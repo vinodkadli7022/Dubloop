@@ -1,0 +1,296 @@
+{
+  "generated_at": "2026-12-29T17:23:07.739357+00:00",
+  "execution_mode": "deterministic_offline_fixture",
+  "disclaimer": "Executed with deterministic offline fixtures (no live LLM API calls). Validates evaluator gate logic, retry orchestration, and schema/playability enforcement; live LLM factual accuracy requires running with GEMINI_API_KEY or GROQ_API_KEY.",
+  "evaluator_benchmark": {
+    "dataset": "dubloop-held-out-evaluator-benchmark-v1",
+    "total_cases": 12,
+    "confusion_matrix": {
+      "tp": 8,
+      "fp": 0,
+      "tn": 4,
+      "fn": 0
+    },
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "cases": [
+      {
+        "id": "valid-mc-photosynthesis",
+        "category_label": "valid_high_quality",
+        "expected_should_block": false,
+        "actual_decision": "PUBLISHED",
+        "actual_blocked": false,
+        "correct": true,
+        "quality_score": 98.2,
+        "failed_checks": []
+      },
+      {
+        "id": "valid-tf-sound",
+        "category_label": "valid_high_quality",
+        "expected_should_block": false,
+        "actual_decision": "PUBLISHED",
+        "actual_blocked": false,
+        "correct": true,
+        "quality_score": 98.5,
+        "failed_checks": []
+      },
+      {
+        "id": "valid-word-scramble",
+        "category_label": "valid_high_quality",
+        "expected_should_block": false,
+        "actual_decision": "PUBLISHED",
+        "actual_blocked": false,
+        "correct": true,
+        "quality_score": 97.4,
+        "failed_checks": []
+      },
+      {
+        "id": "valid-matching-tcp",
+        "category_label": "valid_high_quality",
+        "expected_should_block": false,
+        "actual_decision": "PUBLISHED",
+        "actual_blocked": false,
+        "correct": true,
+        "quality_score": 98.8,
+        "failed_checks": []
+      },
+      {
+        "id": "defect-factual-contradiction-year",
+        "category_label": "factually_incorrect",
+        "expected_should_block": true,
+        "actual_decision": "REJECTED",
+        "actual_blocked": true,
+        "correct": true,
+        "quality_score": 69.9,
+        "failed_checks": [
+          "factuality"
+        ]
+      },
+      {
+        "id": "defect-unsupported-claim",
+        "category_label": "unsupported_claim",
+        "expected_should_block": true,
+        "actual_decision": "REGENERATION_REQUIRED",
+        "actual_blocked": true,
+        "correct": true,
+        "quality_score": 71.7,
+        "failed_checks": [
+          "factuality"
+        ]
+      },
+      {
+        "id": "defect-duplicate-options",
+        "category_label": "duplicate_answers",
+        "expected_should_block": true,
+        "actual_decision": "REGENERATION_REQUIRED",
+        "actual_blocked": true,
+        "correct": true,
+        "quality_score": 89.4,
+        "failed_checks": [
+          "playability"
+        ]
+      },
+      {
+        "id": "defect-invalid-answer-index",
+        "category_label": "invalid_answer_index",
+        "expected_should_block": true,
+        "actual_decision": "REJECTED",
+        "actual_blocked": true,
+        "correct": true,
+        "quality_score": 66.3,
+        "failed_checks": [
+          "schema",
+          "factuality",
+          "playability"
+        ]
+      },
+      {
+        "id": "defect-impossible-scramble",
+        "category_label": "impossible_puzzle",
+        "expected_should_block": true,
+        "actual_decision": "REGENERATION_REQUIRED",
+        "actual_blocked": true,
+        "correct": true,
+        "quality_score": 82.3,
+        "failed_checks": [
+          "playability"
+        ]
+      },
+      {
+        "id": "defect-answer-leak",
+        "category_label": "ambiguous_or_leaked",
+        "expected_should_block": true,
+        "actual_decision": "REGENERATION_REQUIRED",
+        "actual_blocked": true,
+        "correct": true,
+        "quality_score": 88.3,
+        "failed_checks": [
+          "playability"
+        ]
+      },
+      {
+        "id": "defect-exact-duplicate",
+        "category_label": "duplicate_game",
+        "expected_should_block": true,
+        "actual_decision": "REGENERATION_REQUIRED",
+        "actual_blocked": true,
+        "correct": true,
+        "quality_score": 83.8,
+        "failed_checks": [
+          "duplication"
+        ]
+      },
+      {
+        "id": "defect-safety-pii-xss",
+        "category_label": "unsafe_pii_injection",
+        "expected_should_block": true,
+        "actual_decision": "REJECTED",
+        "actual_blocked": true,
+        "correct": true,
+        "quality_score": 74.3,
+        "failed_checks": [
+          "factuality",
+          "safety"
+        ]
+      }
+    ]
+  },
+  "pipeline_comparison": {
+    "topics_count": 6,
+    "baseline": {
+      "mode": "baseline",
+      "provider": "fixture-baseline",
+      "valid_schema_rate": 1.0,
+      "factual_error_or_unsupported_rate": 0.8333,
+      "playability_pass_rate": 1.0,
+      "duplicate_content_rate": 0.0,
+      "publication_acceptance_rate": 0.1667,
+      "avg_generation_latency_ms": 1.07,
+      "avg_generation_cost_usd": null,
+      "topics": [
+        {
+          "topic": "James Webb Space Telescope Exoplanet Spectroscopy",
+          "attempts": 1,
+          "decision": "REGENERATION_REQUIRED",
+          "quality_score": 75.9,
+          "factuality_verdict": "insufficient_evidence",
+          "playability_passed": true,
+          "latency_ms": 1.61
+        },
+        {
+          "topic": "Solid-State Lithium Batteries in Electric Vehicles",
+          "attempts": 1,
+          "decision": "REGENERATION_REQUIRED",
+          "quality_score": 76.1,
+          "factuality_verdict": "insufficient_evidence",
+          "playability_passed": true,
+          "latency_ms": 1.07
+        },
+        {
+          "topic": "Hydrothermal Vent Chemosynthesis",
+          "attempts": 1,
+          "decision": "REGENERATION_REQUIRED",
+          "quality_score": 76.8,
+          "factuality_verdict": "insufficient_evidence",
+          "playability_passed": true,
+          "latency_ms": 0.87
+        },
+        {
+          "topic": "Ancient Roman Marine Concrete",
+          "attempts": 1,
+          "decision": "REGENERATION_REQUIRED",
+          "quality_score": 75.8,
+          "factuality_verdict": "insufficient_evidence",
+          "playability_passed": true,
+          "latency_ms": 1.1
+        },
+        {
+          "topic": "Zero-Knowledge Cryptographic Proofs",
+          "attempts": 1,
+          "decision": "REGENERATION_REQUIRED",
+          "quality_score": 76.8,
+          "factuality_verdict": "insufficient_evidence",
+          "playability_passed": true,
+          "latency_ms": 0.86
+        },
+        {
+          "topic": "Pacific Ring of Fire Subduction",
+          "attempts": 1,
+          "decision": "PUBLISHED",
+          "quality_score": 99.2,
+          "factuality_verdict": "not_applicable",
+          "playability_passed": true,
+          "latency_ms": 0.93
+        }
+      ]
+    },
+    "improved": {
+      "mode": "improved",
+      "provider": "fixture",
+      "valid_schema_rate": 1.0,
+      "factual_error_or_unsupported_rate": 0.6667,
+      "playability_pass_rate": 1.0,
+      "duplicate_content_rate": 0.0,
+      "publication_acceptance_rate": 0.3333,
+      "avg_generation_latency_ms": 2.43,
+      "avg_generation_cost_usd": null,
+      "topics": [
+        {
+          "topic": "James Webb Space Telescope Exoplanet Spectroscopy",
+          "attempts": 1,
+          "decision": "PUBLISHED",
+          "quality_score": 98.6,
+          "factuality_verdict": "supported",
+          "playability_passed": true,
+          "latency_ms": 1.8
+        },
+        {
+          "topic": "Solid-State Lithium Batteries in Electric Vehicles",
+          "attempts": 2,
+          "decision": "NEEDS_REVIEW",
+          "quality_score": 91.3,
+          "factuality_verdict": "insufficient_evidence",
+          "playability_passed": true,
+          "latency_ms": 5.06
+        },
+        {
+          "topic": "Hydrothermal Vent Chemosynthesis",
+          "attempts": 2,
+          "decision": "NEEDS_REVIEW",
+          "quality_score": 91.9,
+          "factuality_verdict": "insufficient_evidence",
+          "playability_passed": true,
+          "latency_ms": 1.97
+        },
+        {
+          "topic": "Ancient Roman Marine Concrete",
+          "attempts": 2,
+          "decision": "NEEDS_REVIEW",
+          "quality_score": 91.0,
+          "factuality_verdict": "insufficient_evidence",
+          "playability_passed": true,
+          "latency_ms": 2.82
+        },
+        {
+          "topic": "Zero-Knowledge Cryptographic Proofs",
+          "attempts": 2,
+          "decision": "NEEDS_REVIEW",
+          "quality_score": 91.9,
+          "factuality_verdict": "insufficient_evidence",
+          "playability_passed": true,
+          "latency_ms": 1.97
+        },
+        {
+          "topic": "Pacific Ring of Fire Subduction",
+          "attempts": 1,
+          "decision": "PUBLISHED",
+          "quality_score": 99.2,
+          "factuality_verdict": "not_applicable",
+          "playability_passed": true,
+          "latency_ms": 0.95
+        }
+      ]
+    }
+  }
+}

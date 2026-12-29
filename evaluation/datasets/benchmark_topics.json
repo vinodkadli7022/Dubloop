@@ -1,0 +1,40 @@
+{
+  "topics": [
+    {
+      "title": "James Webb Space Telescope Exoplanet Spectroscopy",
+      "summary": "Webb observes primarily in infrared wavelengths from Sun-Earth L2 using a five-layer sunshield, gold-coated mirror segments, and transmission spectroscopy.",
+      "category": "science",
+      "game_type": "multiple_choice"
+    },
+    {
+      "title": "Solid-State Lithium Batteries in Electric Vehicles",
+      "summary": "Solid-state cells replace liquid electrolytes with solid conductors to reduce thermal runaway risk while tackling lithium dendrites and interfacial contact.",
+      "category": "technology",
+      "game_type": "multiple_choice"
+    },
+    {
+      "title": "Hydrothermal Vent Chemosynthesis",
+      "summary": "Deep-ocean vent microbes oxidize hydrogen sulfide without sunlight, supporting tube worms and crustacean food webs.",
+      "category": "nature",
+      "game_type": "true_false"
+    },
+    {
+      "title": "Ancient Roman Marine Concrete",
+      "summary": "Quicklime clasts in Roman concrete react with seawater to achieve self-healing sealing of cracks across millennia.",
+      "category": "history",
+      "game_type": "multiple_choice"
+    },
+    {
+      "title": "Zero-Knowledge Cryptographic Proofs",
+      "summary": "Zero-knowledge protocols let a prover convince a verifier of a mathematical statement without revealing the secret witness.",
+      "category": "technology",
+      "game_type": "true_false"
+    },
+    {
+      "title": "Pacific Ring of Fire Subduction",
+      "summary": "Over 75 percent of active volcanoes lie along convergent subduction zones encircling the Pacific plate.",
+      "category": "geography",
+      "game_type": "word_scramble"
+    }
+  ]
+}

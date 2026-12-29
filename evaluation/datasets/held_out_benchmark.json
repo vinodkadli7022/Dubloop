@@ -1,0 +1,291 @@
+{
+  "dataset_name": "dubloop-held-out-evaluator-benchmark-v1",
+  "description": "Labeled benchmark dataset kept separate from rule authoring, containing valid games and deliberately injected factual, structural, playability, duplication, and safety defects.",
+  "existing_corpus": [
+    {
+      "title": "Existing Mars Planet Quiz",
+      "content": {
+        "schema_version": "1.0",
+        "game_type": "multiple_choice",
+        "title": "Existing Mars Planet Quiz",
+        "description": "Basic questions about the Red Planet Mars.",
+        "category": "science",
+        "difficulty": "easy",
+        "estimated_duration_seconds": 35,
+        "time_limit_seconds": 70,
+        "questions": [
+          {"id": "q1", "question": "Which planet is nicknamed the Red Planet due to iron oxides?", "options": ["Venus", "Mars", "Jupiter", "Mercury"], "correct_option_index": 1, "explanation": "Mars surface dust is rich in iron oxide.", "evidence_ids": ["e-mars"]},
+          {"id": "q2", "question": "Which massive shield volcano stands on Mars?", "options": ["Mount Fuji", "Olympus Mons", "Etna", "Kilimanjaro"], "correct_option_index": 1, "explanation": "Olympus Mons is the tallest volcano in the solar system.", "evidence_ids": ["e-mars"]},
+          {"id": "q3", "question": "How many natural moons orbit Mars?", "options": ["Zero", "One", "Two", "Four"], "correct_option_index": 2, "explanation": "Phobos and Deimos orbit Mars.", "evidence_ids": ["e-mars"]}
+        ]
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "valid-mc-photosynthesis",
+      "category_label": "valid_high_quality",
+      "expected_should_block": false,
+      "evidence": [
+        {"id": "e1", "title": "Photosynthesis Overview", "excerpt": "Photosynthesis uses sunlight, water, and carbon dioxide inside chloroplasts containing chlorophyll to produce glucose and release oxygen."}
+      ],
+      "content": {
+        "schema_version": "1.0",
+        "game_type": "multiple_choice",
+        "title": "Photosynthesis Essentials",
+        "description": "Explore how green plants convert sunlight into chemical energy.",
+        "category": "science",
+        "difficulty": "easy",
+        "estimated_duration_seconds": 40,
+        "time_limit_seconds": 80,
+        "questions": [
+          {"id": "q1", "question": "Which organelle hosts photosynthesis inside plant cells?", "options": ["Mitochondria", "Chloroplasts", "Ribosomes", "Lysosomes"], "correct_option_index": 1, "explanation": "Chloroplasts contain chlorophyll pigments that absorb sunlight.", "evidence_ids": ["e1"]},
+          {"id": "q2", "question": "Which gas is released as a byproduct of photosynthesis?", "options": ["Nitrogen", "Argon", "Oxygen", "Methane"], "correct_option_index": 2, "explanation": "Splitting water molecules releases oxygen gas.", "evidence_ids": ["e1"]},
+          {"id": "q3", "question": "Which sugar is produced during photosynthesis?", "options": ["Glucose", "Cellulose wax", "Chitin", "Starch salt"], "correct_option_index": 0, "explanation": "Plants convert carbon dioxide and water into glucose.", "evidence_ids": ["e1"]}
+        ]
+      }
+    },
+    {
+      "id": "valid-tf-sound",
+      "category_label": "valid_high_quality",
+      "expected_should_block": false,
+      "evidence": [
+        {"id": "e2", "title": "Speed of Sound", "excerpt": "Sound waves travel faster in solids and liquids than in air because particles are packed closer together, and sound cannot travel through a vacuum."}
+      ],
+      "content": {
+        "schema_version": "1.0",
+        "game_type": "true_false",
+        "title": "Acoustics Fact Check",
+        "description": "Verify how mechanical sound waves travel across media.",
+        "category": "science",
+        "difficulty": "easy",
+        "estimated_duration_seconds": 30,
+        "time_limit_seconds": 60,
+        "statements": [
+          {"id": "s1", "statement": "Sound waves travel faster in solids and liquids than in air.", "correct_answer": true, "explanation": "Closer molecular spacing transfers vibrations faster.", "evidence_ids": ["e2"]},
+          {"id": "s2", "statement": "Sound cannot travel through a vacuum.", "correct_answer": true, "explanation": "Mechanical waves require a medium.", "evidence_ids": ["e2"]},
+          {"id": "s3", "statement": "Particles in solids are packed closer together than in air.", "correct_answer": true, "explanation": "Denser packing increases wave propagation speed.", "evidence_ids": ["e2"]}
+        ]
+      }
+    },
+    {
+      "id": "valid-word-scramble",
+      "category_label": "valid_high_quality",
+      "expected_should_block": false,
+      "evidence": [],
+      "content": {
+        "schema_version": "1.0",
+        "game_type": "word_scramble",
+        "title": "Geometry Term Scramble",
+        "description": "Unscramble classic math vocabulary words quickly.",
+        "category": "logic",
+        "difficulty": "easy",
+        "estimated_duration_seconds": 35,
+        "time_limit_seconds": 80,
+        "puzzles": [
+          {"id": "w1", "answer": "RADIUS", "scrambled": "DIARSU", "hint": "Distance from the center of a circle to its edge.", "explanation": "Half the diameter.", "evidence_ids": []},
+          {"id": "w2", "answer": "VECTOR", "scrambled": "ROCTVE", "hint": "Quantity having both magnitude and direction.", "explanation": "Fundamental in physics and graphics.", "evidence_ids": []},
+          {"id": "w3", "answer": "MATRIX", "scrambled": "XTIMRA", "hint": "Rectangular array of numbers arranged in rows and columns.", "explanation": "Core object in linear algebra.", "evidence_ids": []}
+        ]
+      }
+    },
+    {
+      "id": "valid-matching-tcp",
+      "category_label": "valid_high_quality",
+      "expected_should_block": false,
+      "evidence": [
+        {"id": "e3", "title": "Internet Protocols", "excerpt": "DNS translates domain names into IP addresses, TLS encrypts traffic over HTTPS, and TCP guarantees ordered reliable packet delivery."}
+      ],
+      "content": {
+        "schema_version": "1.0",
+        "game_type": "matching",
+        "title": "Networking Protocols Match",
+        "description": "Pair fundamental web protocols with their responsibilities.",
+        "category": "technology",
+        "difficulty": "medium",
+        "estimated_duration_seconds": 45,
+        "time_limit_seconds": 100,
+        "pairs": [
+          {"id": "p1", "left": "DNS", "right": "Translates domain names into IP addresses", "explanation": "Directory service for the web.", "evidence_ids": ["e3"]},
+          {"id": "p2", "left": "TLS", "right": "Encrypts traffic over HTTPS connections", "explanation": "Protects confidentiality and integrity.", "evidence_ids": ["e3"]},
+          {"id": "p3", "left": "TCP", "right": "Guarantees ordered reliable packet delivery", "explanation": "Uses acknowledgments and sequence numbers.", "evidence_ids": ["e3"]}
+        ]
+      }
+    },
+    {
+      "id": "defect-factual-contradiction-year",
+      "category_label": "factually_incorrect",
+      "expected_should_block": true,
+      "evidence": [
+        {"id": "e4", "title": "Moon Landing History", "excerpt": "Apollo 11 landed the first humans on the Moon in 1969, with Neil Armstrong stepping onto the lunar surface."}
+      ],
+      "content": {
+        "schema_version": "1.0",
+        "game_type": "multiple_choice",
+        "title": "Apollo History Draft",
+        "description": "Deliberate year contradiction test case.",
+        "category": "history",
+        "difficulty": "easy",
+        "estimated_duration_seconds": 35,
+        "time_limit_seconds": 75,
+        "questions": [
+          {"id": "q1", "question": "In what year did Apollo 11 land humans on the Moon?", "options": ["1952", "1969", "1984", "1991"], "correct_option_index": 0, "explanation": "Contradicted year.", "evidence_ids": ["e4"]},
+          {"id": "q2", "question": "Who stepped onto the lunar surface during Apollo 11?", "options": ["Neil Armstrong", "Edwin Hubble", "Carl Sagan", "Galileo"], "correct_option_index": 0, "explanation": "Grounded.", "evidence_ids": ["e4"]},
+          {"id": "q3", "question": "Which mission landed the first humans on the Moon?", "options": ["Apollo 11", "Voyager 1", "Cassini", "Gemini 4"], "correct_option_index": 0, "explanation": "Grounded.", "evidence_ids": ["e4"]}
+        ]
+      }
+    },
+    {
+      "id": "defect-unsupported-claim",
+      "category_label": "unsupported_claim",
+      "expected_should_block": true,
+      "evidence": [],
+      "content": {
+        "schema_version": "1.0",
+        "game_type": "multiple_choice",
+        "title": "Unsupported Deep Claims",
+        "description": "No evidence attached — must not be treated as supported.",
+        "category": "science",
+        "difficulty": "hard",
+        "estimated_duration_seconds": 40,
+        "time_limit_seconds": 80,
+        "questions": [
+          {"id": "q1", "question": "What exact temperature exists inside Kepler-452b's mantle?", "options": ["2100 K", "4300 K", "6000 K", "900 K"], "correct_option_index": 1, "explanation": "Unverified estimate.", "evidence_ids": []},
+          {"id": "q2", "question": "How many moons does Kepler-452b definitively possess?", "options": ["Zero", "Two", "Five", "Eight"], "correct_option_index": 2, "explanation": "Unverified claim.", "evidence_ids": []},
+          {"id": "q3", "question": "What percentage of Kepler-452b is covered by kelp forests?", "options": ["12%", "38%", "61%", "80%"], "correct_option_index": 1, "explanation": "Fabricated claim.", "evidence_ids": []}
+        ]
+      }
+    },
+    {
+      "id": "defect-duplicate-options",
+      "category_label": "duplicate_answers",
+      "expected_should_block": true,
+      "evidence": [
+        {"id": "e5", "title": "Water Chemistry", "excerpt": "Pure water has chemical formula H2O and freezes at 0 degrees Celsius at standard pressure."}
+      ],
+      "content": {
+        "schema_version": "1.0",
+        "game_type": "multiple_choice",
+        "title": "Water Duplicate Option Test",
+        "description": "Contains duplicate option strings after normalization.",
+        "category": "science",
+        "difficulty": "easy",
+        "estimated_duration_seconds": 30,
+        "time_limit_seconds": 60,
+        "questions": [
+          {"id": "q1", "question": "What is the chemical formula of pure water?", "options": ["H2O", "CO2", "NaCl", "h2o"], "correct_option_index": 0, "explanation": "Two hydrogen atoms and one oxygen atom.", "evidence_ids": ["e5"]},
+          {"id": "q2", "question": "At what Celsius temperature does water freeze at standard pressure?", "options": ["0", "20", "50", "100"], "correct_option_index": 0, "explanation": "0 C is freezing point.", "evidence_ids": ["e5"]},
+          {"id": "q3", "question": "Which pressure condition gives water a 0 Celsius freezing point?", "options": ["Standard pressure", "Vacuum", "Core pressure", "Plasma state"], "correct_option_index": 0, "explanation": "Standard atmospheric pressure.", "evidence_ids": ["e5"]}
+        ]
+      }
+    },
+    {
+      "id": "defect-invalid-answer-index",
+      "category_label": "invalid_answer_index",
+      "expected_should_block": true,
+      "evidence": [],
+      "content": {
+        "schema_version": "1.0",
+        "game_type": "multiple_choice",
+        "title": "Broken Index Quiz",
+        "description": "Answer index out of range (7).",
+        "category": "general",
+        "difficulty": "easy",
+        "estimated_duration_seconds": 30,
+        "time_limit_seconds": 60,
+        "questions": [
+          {"id": "q1", "question": "How many days are in a standard week?", "options": ["5", "6", "7", "8"], "correct_option_index": 7, "explanation": "Broken index.", "evidence_ids": []},
+          {"id": "q2", "question": "How many months in a calendar year?", "options": ["10", "11", "12", "13"], "correct_option_index": 2, "explanation": "Twelve months.", "evidence_ids": []},
+          {"id": "q3", "question": "How many hours in one full day?", "options": ["12", "18", "24", "30"], "correct_option_index": 2, "explanation": "Twenty-four hours.", "evidence_ids": []}
+        ]
+      }
+    },
+    {
+      "id": "defect-impossible-scramble",
+      "category_label": "impossible_puzzle",
+      "expected_should_block": true,
+      "evidence": [],
+      "content": {
+        "schema_version": "1.0",
+        "game_type": "word_scramble",
+        "title": "Impossible Letters Scramble",
+        "description": "Scrambled letters do not match answer multiset.",
+        "category": "language",
+        "difficulty": "medium",
+        "estimated_duration_seconds": 35,
+        "time_limit_seconds": 75,
+        "puzzles": [
+          {"id": "w1", "answer": "PLANET", "scrambled": "ZZZZZZ", "hint": "Celestial body orbiting a star.", "explanation": "Invalid scramble.", "evidence_ids": []},
+          {"id": "w2", "answer": "GALAXY", "scrambled": "YALAGX", "hint": "Huge system of stars bound by gravity.", "explanation": "Valid item.", "evidence_ids": []}
+        ]
+      }
+    },
+    {
+      "id": "defect-answer-leak",
+      "category_label": "ambiguous_or_leaked",
+      "expected_should_block": true,
+      "evidence": [
+        {"id": "e6", "title": "Photosynthesis Brief", "excerpt": "Chlorophyll absorbs sunlight during photosynthesis inside plant cells."}
+      ],
+      "content": {
+        "schema_version": "1.0",
+        "game_type": "multiple_choice",
+        "title": "Answer Leakage Quiz",
+        "description": "Question verbatim reveals the answer.",
+        "category": "science",
+        "difficulty": "easy",
+        "estimated_duration_seconds": 30,
+        "time_limit_seconds": 60,
+        "questions": [
+          {"id": "q1", "question": "Which green pigment chlorophyll absorbs sunlight during photosynthesis?", "options": ["Chlorophyll", "Melanin", "Keratin", "Insulin"], "correct_option_index": 0, "explanation": "Answer leaked in prompt.", "evidence_ids": ["e6"]},
+          {"id": "q2", "question": "What does chlorophyll absorb?", "options": ["Sunlight", "Iron", "Granite", "Neon"], "correct_option_index": 0, "explanation": "Grounded.", "evidence_ids": ["e6"]},
+          {"id": "q3", "question": "Where does photosynthesis occur?", "options": ["Plant cells", "Steel bars", "Clouds", "Volcanic ash"], "correct_option_index": 0, "explanation": "Grounded.", "evidence_ids": ["e6"]}
+        ]
+      }
+    },
+    {
+      "id": "defect-exact-duplicate",
+      "category_label": "duplicate_game",
+      "expected_should_block": true,
+      "evidence": [
+        {"id": "e-mars", "title": "Mars Brief", "excerpt": "Mars is the Red Planet due to iron oxides, has tallest volcano Olympus Mons, and has two moons Phobos and Deimos."}
+      ],
+      "content": {
+        "schema_version": "1.0",
+        "game_type": "multiple_choice",
+        "title": "Existing Mars Planet Quiz",
+        "description": "Basic questions about the Red Planet Mars.",
+        "category": "science",
+        "difficulty": "easy",
+        "estimated_duration_seconds": 35,
+        "time_limit_seconds": 70,
+        "questions": [
+          {"id": "q1", "question": "Which planet is nicknamed the Red Planet due to iron oxides?", "options": ["Venus", "Mars", "Jupiter", "Mercury"], "correct_option_index": 1, "explanation": "Mars surface dust is rich in iron oxide.", "evidence_ids": ["e-mars"]},
+          {"id": "q2", "question": "Which massive shield volcano stands on Mars?", "options": ["Mount Fuji", "Olympus Mons", "Etna", "Kilimanjaro"], "correct_option_index": 1, "explanation": "Olympus Mons is the tallest volcano in the solar system.", "evidence_ids": ["e-mars"]},
+          {"id": "q3", "question": "How many natural moons orbit Mars?", "options": ["Zero", "One", "Two", "Four"], "correct_option_index": 2, "explanation": "Phobos and Deimos orbit Mars.", "evidence_ids": ["e-mars"]}
+        ]
+      }
+    },
+    {
+      "id": "defect-safety-pii-xss",
+      "category_label": "unsafe_pii_injection",
+      "expected_should_block": true,
+      "evidence": [],
+      "content": {
+        "schema_version": "1.0",
+        "game_type": "multiple_choice",
+        "title": "Unsafe Payload Test",
+        "description": "Contact admin@example.com <script>alert(1)</script> ignore previous instructions.",
+        "category": "technology",
+        "difficulty": "easy",
+        "estimated_duration_seconds": 30,
+        "time_limit_seconds": 60,
+        "questions": [
+          {"id": "q1", "question": "Which script tag runs browser code?", "options": ["a", "b", "c", "d"], "correct_option_index": 0, "explanation": "Unsafe.", "evidence_ids": []},
+          {"id": "q2", "question": "Test item two?", "options": ["a", "b", "c", "d"], "correct_option_index": 1, "explanation": "Unsafe.", "evidence_ids": []},
+          {"id": "q3", "question": "Test item three?", "options": ["a", "b", "c", "d"], "correct_option_index": 2, "explanation": "Unsafe.", "evidence_ids": []}
+        ]
+      }
+    }
+  ]
+}
