@@ -68,28 +68,35 @@ export function TriviaGame({
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between text-xs font-mono text-[#98A3AD]">
+      <div className="flex items-center justify-between text-xs font-semibold text-[#AAB2C5]">
         <span>
-          QUESTION {index + 1} / {content.questions.length}
+          Question {index + 1} of {content.questions.length}
         </span>
-        <span className="tabular-nums text-[#C8FF3E]">SCORE: {score}</span>
+        <span className="tabular-nums text-[#C8FF3D]">Score {score}</span>
       </div>
 
-      <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#1F262C]">
-        <div
-          className="h-full bg-[#C8FF3E] transition-all duration-300"
-          style={{ width: `${((index + (feedback ? 1 : 0)) / content.questions.length) * 100}%` }}
-        />
+      <div className="flex gap-1.5" aria-hidden="true">
+        {content.questions.map((item, i) => (
+          <div
+            key={item.id}
+            className={cn(
+              "h-1.5 flex-1 rounded-full transition-all duration-300",
+              i < index && "bg-[#C8FF3D]",
+              i === index && (feedback ? "bg-[#C8FF3D]" : "bg-[#C8FF3D]/45"),
+              i > index && "bg-[#2A3040]",
+            )}
+          />
+        ))}
       </div>
 
       <motion.div
         key={q.id}
-        initial={{ opacity: 0, y: 10 }}
+        initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.2 }}
+        transition={{ duration: 0.22 }}
         className="space-y-5"
       >
-        <h2 className="font-display text-xl sm:text-2xl font-semibold leading-snug text-[#F2F5F7]">
+        <h2 className="font-display text-2xl sm:text-[1.7rem] font-bold leading-snug text-[#F8FAFC]">
           {q.question}
         </h2>
 
@@ -105,29 +112,29 @@ export function TriviaGame({
                 disabled={!!feedback || submitting}
                 onClick={() => void choose(optIdx)}
                 className={cn(
-                  "flex items-center justify-between gap-3 rounded-xl border px-4 py-3.5 text-left text-sm sm:text-base transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8FF3E]",
-                  !feedback && "border-[#2C353D] bg-[#161B20] text-[#F2F5F7] hover:border-[#C8FF3E]/60 hover:bg-[#1C2329]",
-                  isCorrect && "border-emerald-400/60 bg-emerald-500/12 text-emerald-100",
-                  isWrongPick && "border-rose-400/60 bg-rose-500/12 text-rose-100",
-                  feedback && !isCorrect && !isWrongPick && "border-[#242B31] bg-[#121619] text-[#66717B]",
+                  "flex min-h-[56px] items-center justify-between gap-3 rounded-2xl border px-4 py-3.5 text-left text-sm sm:text-base font-medium transition-all duration-150 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8FF3D]",
+                  !feedback && "border-[#2A3040] bg-[#1C202B] text-[#F8FAFC] hover:border-[#C8FF3D]/70 hover:bg-[#232836]",
+                  isCorrect && "border-[#2DE2B6]/70 bg-[#2DE2B6]/14 text-[#E6FFF8] animate-dl-pop",
+                  isWrongPick && "border-[#FF647C]/70 bg-[#FF647C]/14 text-[#FFE3E8] animate-dl-shake",
+                  feedback && !isCorrect && !isWrongPick && "border-[#2A3040]/50 bg-[#0B0D12]/50 text-[#7C879E]",
                 )}
               >
                 <span className="flex items-center gap-3">
-                  <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-current/25 font-mono text-xs opacity-80">
+                  <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-current/25 text-xs font-semibold opacity-80">
                     {optIdx + 1}
                   </span>
                   <span>{opt}</span>
                 </span>
-                {isCorrect && <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-300" aria-label="Correct answer" />}
-                {isWrongPick && <XCircle className="h-5 w-5 shrink-0 text-rose-300" aria-label="Incorrect selection" />}
+                {isCorrect && <CheckCircle2 className="h-5 w-5 shrink-0 text-[#2DE2B6]" aria-label="Correct answer" />}
+                {isWrongPick && <XCircle className="h-5 w-5 shrink-0 text-[#FF647C]" aria-label="Incorrect selection" />}
               </button>
             );
           })}
         </div>
 
         {submitting && !feedback && (
-          <p role="status" aria-live="polite" className="font-mono text-xs text-[#A8B3BD]">
-            Checking answer...
+          <p role="status" aria-live="polite" className="text-xs font-medium text-[#AAB2C5]">
+            Checking your answer...
           </p>
         )}
 
@@ -138,20 +145,25 @@ export function TriviaGame({
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             className={cn(
-              "rounded-xl border p-4 space-y-3",
+              "rounded-2xl border p-4 sm:p-5 space-y-3",
               feedback.is_correct
-                ? "border-emerald-500/35 bg-emerald-500/10"
-                : "border-rose-500/35 bg-rose-500/10",
+                ? "border-[#2DE2B6]/40 bg-[#2DE2B6]/10"
+                : "border-[#FF647C]/40 bg-[#FF647C]/10",
             )}
           >
             <div className="space-y-1">
-              <p className="font-mono text-xs font-semibold uppercase tracking-wide">
-                {feedback.is_correct ? "Verified correct" : "Not quite"}
+              <p
+                className={cn(
+                  "text-xs font-bold uppercase tracking-wide",
+                  feedback.is_correct ? "text-[#2DE2B6]" : "text-[#FF8A9D]",
+                )}
+              >
+                {feedback.is_correct ? "Correct" : "Not quite"}
               </p>
-              <p className="text-sm text-[#E2E8ED] leading-relaxed">{feedback.explanation}</p>
+              <p className="text-sm text-[#F8FAFC]/90 leading-relaxed">{feedback.explanation}</p>
             </div>
             <Button onClick={next} size="md" className="w-full sm:w-auto min-h-[44px]">
-              {isLast ? "View Results" : "Next Question"}
+              {isLast ? "See Results" : "Next Question"}
               <ArrowRight className="h-4 w-4" />
             </Button>
           </motion.div>

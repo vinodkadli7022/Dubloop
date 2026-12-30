@@ -3,14 +3,13 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useParams, useSearchParams } from "next/navigation";
-import { ArrowLeft, Clock, ExternalLink, ShieldCheck } from "lucide-react";
-import { PlayNavbar } from "@/components/navigation/PlayNavbar";
+import { ArrowLeft, ChevronDown, Clock, ExternalLink } from "lucide-react";
 import { GameRenderer } from "@/components/games/GameRenderer";
 import { ResultScreen } from "@/components/games/ResultScreen";
 import { Timer } from "@/components/games/Timer";
 import { ColdStartNotice } from "@/components/ui/ColdStartNotice";
-import { Badge, Card, ErrorBanner, Skeleton } from "@/components/ui/primitives";
-import { GAME_TYPE_LABELS } from "@/config/env";
+import { Card, ErrorBanner, Skeleton } from "@/components/ui/primitives";
+import { getFormatTheme } from "@/config/env";
 import { gamesService } from "@/services/games";
 import { eventsService } from "@/services/events";
 import type {
@@ -19,14 +18,9 @@ import type {
   GameDetail,
   StartSessionResponse,
 } from "@/types/api";
-import { formatDuration } from "@/utils/cn";
-import {
-  formatQualityLabel,
-  formatSourcePublisher,
-  getProvenanceDisplay,
-  isValidExternalUrl,
-  QUALITY_SCORE_TOOLTIP,
-} from "@/utils/labels";
+import { getDisplayTitle } from "@/utils/artwork";
+import { cn, formatDuration } from "@/utils/cn";
+import { formatSourcePublisher, isValidExternalUrl } from "@/utils/labels";
 
 export default function PlayGamePage() {
   const params = useParams<{ gameId: string }>();
@@ -39,6 +33,7 @@ export default function PlayGamePage() {
   const [session, setSession] = useState<StartSessionResponse | null>(null);
   const [result, setResult] = useState<CompleteSessionResponse | null>(null);
   const [nextGame, setNextGame] = useState<GameCard | null>(null);
+  const [showSources, setShowSources] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const startedAtRef = useRef<number>(Date.now());
@@ -49,6 +44,7 @@ export default function PlayGamePage() {
       setLoading(true);
       setError(null);
       setResult(null);
+      setShowSources(false);
       finishingRef.current = false;
       try {
         const [d, s] = await Promise.all([
@@ -71,7 +67,6 @@ export default function PlayGamePage() {
     void initSession(false);
   }, [initSession]);
 
-  // Pre-select the next eligible game so "Next Game" flows straight into play without bouncing to /play.
   useEffect(() => {
     let active = true;
     gamesService
@@ -119,71 +114,75 @@ export default function PlayGamePage() {
       }).toString()}`
     : null;
 
-  const prov = detail ? getProvenanceDisplay(detail) : null;
+  const theme = getFormatTheme(detail?.game_type || session?.content.game_type || "multiple_choice");
+  const displayTitle = detail ? getDisplayTitle(detail.title) : "Loading game...";
 
   return (
-    <div className="min-h-screen bg-[#0B0D0E] pb-24 md:pb-12">
-      <PlayNavbar />
-
-      <main className="mx-auto max-w-3xl px-4 sm:px-6 py-6 space-y-6">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+    <div className="min-h-screen bg-[#0B0D12] pb-12">
+      {/* Immersive minimal top bar */}
+      <header className="sticky top-0 z-40 border-b border-[#2A3040]/80 bg-[#0B0D12]/92 backdrop-blur-md">
+        <div className="mx-auto flex h-16 max-w-3xl items-center justify-between gap-3 px-4 sm:px-6">
           <Link
             href="/play"
-            className="inline-flex min-h-[40px] items-center gap-1.5 text-sm text-[#A8B3BD] hover:text-[#F2F5F7]"
+            className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-xl border border-[#2A3040] bg-[#151923] px-3 text-xs font-semibold text-[#AAB2C5] hover:border-[#374056] hover:text-[#F8FAFC] transition-colors"
+            aria-label="Exit game and return to feed"
           >
             <ArrowLeft className="h-4 w-4" />
-            Back to Feed
+            <span className="hidden sm:inline">Exit</span>
           </Link>
 
-          {session && !result && (
-            <Timer
-              totalSeconds={session.content.time_limit_seconds || Math.max(60, (session.content.estimated_duration_seconds || 45) * 2)}
-              running={!result}
-              label="limit"
-              onExpire={() => void handleFinish()}
-            />
-          )}
-        </div>
+          <div className="min-w-0 flex-1 text-center">
+            <p className="text-[11px] font-semibold tracking-wide" style={{ color: theme.accent }}>
+              {theme.label}
+            </p>
+            <p className="font-display text-sm font-bold text-[#F8FAFC] truncate">
+              {displayTitle}
+            </p>
+          </div>
 
+          <div className="shrink-0">
+            {session && !result ? (
+              <Timer
+                totalSeconds={
+                  session.content.time_limit_seconds ||
+                  Math.max(60, (session.content.estimated_duration_seconds || 45) * 2)
+                }
+                running={!result}
+                label="limit"
+                onExpire={() => void handleFinish()}
+              />
+            ) : (
+              <span className="inline-block w-14" aria-hidden="true" />
+            )}
+          </div>
+        </div>
+      </header>
+
+      <main className="mx-auto max-w-3xl px-4 sm:px-6 pt-6 sm:pt-8 space-y-6">
         <ColdStartNotice active={loading} />
-        {loading && <Skeleton className="h-96 w-full rounded-2xl" />}
+        {loading && <Skeleton className="h-[420px] w-full rounded-3xl" />}
 
         {error && <ErrorBanner message={error} onRetry={() => void initSession(false)} />}
 
         {!loading && !error && detail && (
           <>
-            <header className="space-y-2.5">
-              <div className="flex flex-wrap items-center gap-2">
-                <Badge tone="lime">{GAME_TYPE_LABELS[detail.game_type] || detail.game_type}</Badge>
-                <Badge tone="neutral">{detail.category}</Badge>
-                <Badge tone="neutral">{detail.difficulty}</Badge>
-                {prov && (
-                  <Badge tone={prov.tone}>
-                    <span title={prov.title}>{prov.label}</span>
-                  </Badge>
-                )}
-                {detail.quality_score !== null && (
-                  <span title={QUALITY_SCORE_TOOLTIP}>
-                    <Badge tone="emerald">
-                      <ShieldCheck className="h-3 w-3" />
-                      {formatQualityLabel(detail.quality_score)}
-                    </Badge>
-                  </span>
-                )}
+            {!result && (
+              <div className="flex flex-wrap items-center justify-center gap-2 text-xs text-[#7C879E]">
+                <span className="capitalize">{detail.category}</span>
+                <span>·</span>
+                <span className="capitalize">{detail.difficulty}</span>
+                <span>·</span>
+                <span className="inline-flex items-center gap-1">
+                  <Clock className="h-3.5 w-3.5" />
+                  Est. {formatDuration(detail.estimated_duration_seconds)}
+                </span>
               </div>
-              <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight">
-                {detail.title}
-              </h1>
-              <p className="inline-flex items-center gap-1.5 font-mono text-xs text-[#A8B3BD]">
-                <Clock className="h-3.5 w-3.5" />
-                Est. play time: {formatDuration(detail.estimated_duration_seconds)}
-                {session?.content.time_limit_seconds
-                  ? ` · Absolute limit: ${session.content.time_limit_seconds}s`
-                  : ""}
-              </p>
-            </header>
+            )}
 
-            <Card className="p-5 sm:p-7">
+            <div
+              className="rounded-3xl border bg-[#151923] p-5 sm:p-8 transition-all"
+              style={{ borderColor: result ? "#2A3040" : theme.border }}
+            >
               {result ? (
                 <ResultScreen
                   result={result}
@@ -191,7 +190,7 @@ export default function PlayGamePage() {
                   gameVersionId={detail.version_id}
                   impressionId={impressionId}
                   nextGameHref={nextGameHref}
-                  nextGameTitle={nextGame?.title}
+                  nextGameTitle={nextGame ? getDisplayTitle(nextGame.title) : null}
                   evidence={detail.evidence_summary}
                   onReplay={() => void initSession(true)}
                 />
@@ -206,37 +205,46 @@ export default function PlayGamePage() {
                   />
                 )
               )}
-            </Card>
+            </div>
 
-            {/* Evidence transparency strip */}
             {detail.evidence_summary?.length > 0 && !result && (
-              <Card className="p-4 space-y-2.5">
-                <p className="font-mono text-[11px] uppercase tracking-wider text-[#8A96A1]">
-                  Verified Source References
-                </p>
-                <ul className="space-y-2">
-                  {detail.evidence_summary.map((ev) => (
-                    <li
-                      key={ev.id}
-                      className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#A8B3BD]"
-                    >
-                      <span className="font-medium text-[#E2E8ED]">
-                        {formatSourcePublisher(ev.source_name)} — {ev.title}
-                      </span>
-                      {isValidExternalUrl(ev.source_url) && (
-                        <a
-                          href={ev.source_url}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex items-center gap-1 font-mono text-[#5EEAD4] hover:underline"
-                        >
-                          Open source
-                          <ExternalLink className="h-3 w-3" />
-                        </a>
-                      )}
-                    </li>
-                  ))}
-                </ul>
+              <Card className="p-4">
+                <button
+                  type="button"
+                  onClick={() => setShowSources((v) => !v)}
+                  aria-expanded={showSources}
+                  className="flex w-full items-center justify-between text-xs font-medium text-[#AAB2C5] hover:text-[#F8FAFC]"
+                >
+                  <span>Source references ({detail.evidence_summary.length})</span>
+                  <ChevronDown
+                    className={cn("h-4 w-4 transition-transform duration-150", showSources && "rotate-180")}
+                  />
+                </button>
+                {showSources && (
+                  <ul className="mt-3 space-y-2 border-t border-[#2A3040] pt-3 animate-dl-fade-up">
+                    {detail.evidence_summary.map((ev) => (
+                      <li
+                        key={ev.id}
+                        className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#AAB2C5]"
+                      >
+                        <span className="font-medium text-[#F8FAFC]">
+                          {formatSourcePublisher(ev.source_name)} — {ev.title}
+                        </span>
+                        {isValidExternalUrl(ev.source_url) && (
+                          <a
+                            href={ev.source_url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1 text-[#2DE2B6] hover:underline"
+                          >
+                            Source
+                            <ExternalLink className="h-3 w-3" />
+                          </a>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </Card>
             )}
           </>

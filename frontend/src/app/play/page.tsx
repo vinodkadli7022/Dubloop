@@ -1,20 +1,24 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
-import { ChevronDown, ChevronUp, RefreshCw } from "lucide-react";
+import { ChevronLeft, ChevronRight, Clock, Play, RefreshCw } from "lucide-react";
 import { PlayNavbar } from "@/components/navigation/PlayNavbar";
 import { GameCard } from "@/components/games/GameCard";
+import { CategoryArt } from "@/components/ui/CategoryArt";
 import { ColdStartNotice } from "@/components/ui/ColdStartNotice";
 import { Button, EmptyState, ErrorBanner, Skeleton } from "@/components/ui/primitives";
+import { GAME_FORMAT_THEMES, getFormatTheme } from "@/config/env";
 import { gamesService } from "@/services/games";
-import { cn } from "@/utils/cn";
+import { getDisplayTitle } from "@/utils/artwork";
+import { cn, formatDuration } from "@/utils/cn";
 
-const CATEGORIES = ["all", "science", "technology", "space", "nature", "history", "sports", "geography", "language"];
+const CATEGORIES = ["all", "science", "technology", "space", "nature", "history", "sports", "geography", "language", "culture"];
 
 export default function PlayFeedPage() {
   const [category, setCategory] = useState("all");
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [featuredIndex, setFeaturedIndex] = useState(0);
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
 
   const { data: games, isLoading, isError, error, refetch } = useQuery({
@@ -22,35 +26,36 @@ export default function PlayFeedPage() {
     queryFn: () =>
       gamesService.getFeed({
         category: category === "all" ? undefined : category,
-        limit: 20,
+        limit: 24,
       }),
   });
 
   const list = games || [];
+  const featured = list[featuredIndex] ?? list[0] ?? null;
 
   const go = useCallback(
     (delta: number) => {
-      setActiveIndex((prev) => Math.max(0, Math.min(list.length - 1, prev + delta)));
+      if (list.length === 0) return;
+      setFeaturedIndex((prev) => (prev + delta + list.length) % list.length);
     },
     [list.length],
   );
 
   useEffect(() => {
-    setActiveIndex(0);
+    setFeaturedIndex(0);
   }, [category]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
       if (target && ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName)) return;
-      if (e.key === "ArrowDown" || e.key.toLowerCase() === "j") go(1);
-      if (e.key === "ArrowUp" || e.key.toLowerCase() === "k") go(-1);
+      if (e.key === "ArrowRight" || e.key.toLowerCase() === "j") go(1);
+      if (e.key === "ArrowLeft" || e.key.toLowerCase() === "k") go(-1);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [go]);
 
-  // Deliberate horizontal swipe only so normal vertical page scrolling never conflicts.
   const handleTouchStart = (e: React.TouchEvent) => {
     const t = e.touches[0];
     if (t) touchStartRef.current = { x: t.clientX, y: t.clientY };
@@ -69,25 +74,29 @@ export default function PlayFeedPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0B0D0E] pb-24 md:pb-12">
+    <div className="min-h-screen bg-[#0B0D12] pb-24 md:pb-14">
       <PlayNavbar />
 
-      <main className="mx-auto max-w-4xl px-4 sm:px-6 py-6 space-y-6">
+      <main className="mx-auto max-w-7xl px-4 sm:px-6 py-6 space-y-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight">Game Feed</h1>
-            <p className="text-sm text-[#A8B3BD]">
-              Quick games based on topics you care about. Swipe horizontally or use ↑/↓ keys.
-            </p>
+            <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#F8FAFC]">
+              Play
+            </h1>
+            <p className="text-sm text-[#AAB2C5]">Quick games based on topics you care about.</p>
           </div>
-          <Button size="sm" variant="secondary" className="min-h-[40px]" onClick={() => void refetch()}>
+          <Button size="sm" variant="secondary" onClick={() => void refetch()}>
             <RefreshCw className="h-3.5 w-3.5" />
             Refresh
           </Button>
         </div>
 
         {/* Category rail */}
-        <div className="flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Filter feed by category">
+        <div
+          className="no-scrollbar flex gap-2 overflow-x-auto pb-1"
+          role="group"
+          aria-label="Filter feed by category"
+        >
           {CATEGORIES.map((cat) => (
             <button
               key={cat}
@@ -95,10 +104,10 @@ export default function PlayFeedPage() {
               aria-pressed={category === cat}
               onClick={() => setCategory(cat)}
               className={cn(
-                "shrink-0 min-h-[38px] rounded-full border px-4 py-1.5 text-xs font-medium capitalize transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8FF3E]",
+                "shrink-0 min-h-[40px] rounded-full border px-4 py-1.5 text-xs font-semibold capitalize transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8FF3D]",
                 category === cat
-                  ? "border-[#C8FF3E] bg-[#C8FF3E] text-[#0B0D0E]"
-                  : "border-[#2C353D] bg-[#121619] text-[#A8B3BD] hover:text-[#F2F5F7]",
+                  ? "border-[#C8FF3D] bg-[#C8FF3D] text-[#0B0D12]"
+                  : "border-[#2A3040] bg-[#151923] text-[#AAB2C5] hover:border-[#374056] hover:text-[#F8FAFC]",
               )}
             >
               {cat}
@@ -109,8 +118,13 @@ export default function PlayFeedPage() {
         <ColdStartNotice active={isLoading} />
 
         {isLoading && (
-          <div className="max-w-xl mx-auto space-y-4">
-            <Skeleton className="h-[420px] w-full rounded-2xl" />
+          <div className="space-y-6">
+            <Skeleton className="h-72 sm:h-80 w-full rounded-2xl" />
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {[1, 2, 3].map((i) => (
+                <Skeleton key={i} className="h-72 rounded-2xl" />
+              ))}
+            </div>
           </div>
         )}
 
@@ -124,7 +138,7 @@ export default function PlayFeedPage() {
         {!isLoading && !isError && list.length === 0 && (
           <EmptyState
             title="No games in this category yet"
-            description="Try switching back to All categories or explore Discover for more games."
+            description="Try another topic or explore Discover for the full catalogue."
             action={
               category !== "all" ? (
                 <Button size="sm" variant="secondary" onClick={() => setCategory("all")}>
@@ -135,80 +149,138 @@ export default function PlayFeedPage() {
           />
         )}
 
-        {!isLoading && !isError && list.length > 0 && (
-          <div className="space-y-6">
-            <div
-              className="relative flex flex-col items-center gap-4"
+        {!isLoading && !isError && featured && (
+          <>
+            {/* Featured Hero Spotlight */}
+            <section
               onTouchStart={handleTouchStart}
               onTouchEnd={handleTouchEnd}
+              className="relative overflow-hidden rounded-3xl border border-[#2A3040] bg-[#151923]"
             >
-              {list[activeIndex] && (
-                <GameCard
-                  key={`${list[activeIndex].id}-${list[activeIndex].impression_id}`}
-                  game={list[activeIndex]}
-                  categoryFilter={category}
-                  onSkip={() => go(1)}
-                />
-              )}
-
-              <div className="flex items-center gap-4">
-                <Button
-                  size="sm"
-                  variant="secondary"
-                  className="min-h-[44px] sm:min-h-[36px]"
-                  disabled={activeIndex === 0}
-                  onClick={() => go(-1)}
-                >
-                  <ChevronUp className="h-4 w-4" />
-                  Previous
-                </Button>
-                <span className="font-mono text-xs text-[#A8B3BD] tabular-nums">
-                  {activeIndex + 1} / {list.length}
-                </span>
-                <Button
-                  size="sm"
-                  variant="secondary"
-                  className="min-h-[44px] sm:min-h-[36px]"
-                  disabled={activeIndex >= list.length - 1}
-                  onClick={() => go(1)}
-                >
-                  Next
-                  <ChevronDown className="h-4 w-4" />
-                </Button>
-              </div>
-            </div>
-
-            {list.length > 1 && (
-              <section className="pt-6 border-t border-[#1D2328] space-y-4">
-                <h2 className="font-mono text-xs uppercase tracking-[0.16em] text-[#8A96A1]">
-                  Up Next
-                </h2>
-                <div className="grid gap-3 sm:grid-cols-2">
-                  {list.slice(0, 8).map((g, idx) => (
-                    <button
-                      type="button"
-                      key={g.id}
-                      onClick={() => setActiveIndex(idx)}
-                      className={cn(
-                        "w-full text-left rounded-xl border p-3.5 transition-colors min-h-[64px]",
-                        idx === activeIndex
-                          ? "border-[#C8FF3E]/50 bg-[#C8FF3E]/8"
-                          : "border-[#242B31] bg-[#121619] hover:border-[#323C45]",
-                      )}
-                    >
-                      <div className="flex items-center justify-between gap-2 text-[11px] font-mono text-[#8A96A1]">
-                        <span className="uppercase">{g.category}</span>
-                        <span>{g.difficulty}</span>
-                      </div>
-                      <p className="mt-1 font-display text-sm font-semibold text-[#F2F5F7] truncate">
-                        {g.title}
-                      </p>
-                    </button>
-                  ))}
+              <div className="grid lg:grid-cols-12">
+                <div className="relative lg:col-span-7">
+                  <CategoryArt
+                    category={featured.category}
+                    title={featured.title}
+                    priority
+                    className="aspect-[16/9] lg:aspect-auto lg:h-full lg:min-h-[320px] rounded-none"
+                  />
+                  <span
+                    className="absolute top-4 left-4 rounded-lg border px-3 py-1 text-xs font-semibold backdrop-blur-sm"
+                    style={{
+                      backgroundColor: "rgba(11, 13, 18, 0.78)",
+                      borderColor: getFormatTheme(featured.game_type).border,
+                      color: getFormatTheme(featured.game_type).accent,
+                    }}
+                  >
+                    Featured · {getFormatTheme(featured.game_type).label}
+                  </span>
                 </div>
-              </section>
-            )}
-          </div>
+
+                <div className="flex flex-col justify-between gap-5 p-6 sm:p-8 lg:col-span-5">
+                  <div className="space-y-3">
+                    <div className="flex items-center gap-2 text-xs font-medium capitalize text-[#AAB2C5]">
+                      <span>{featured.category}</span>
+                      <span>·</span>
+                      <span>{featured.difficulty}</span>
+                      <span>·</span>
+                      <span className="inline-flex items-center gap-1">
+                        <Clock className="h-3.5 w-3.5" />
+                        {formatDuration(featured.estimated_duration_seconds)}
+                      </span>
+                    </div>
+                    <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#F8FAFC] leading-tight">
+                      {getDisplayTitle(featured.title)}
+                    </h2>
+                    <p className="text-sm sm:text-base text-[#AAB2C5] leading-relaxed">
+                      {featured.description}
+                    </p>
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+                    <Link
+                      href={`/play/${featured.id}?${new URLSearchParams({
+                        ...(featured.impression_id ? { imp: featured.impression_id } : {}),
+                        ...(category !== "all" ? { cat: category } : {}),
+                      }).toString()}`}
+                    >
+                      <Button size="lg" className="min-h-[48px] px-7">
+                        <Play className="h-4 w-4 fill-current" />
+                        Play Now
+                      </Button>
+                    </Link>
+
+                    {list.length > 1 && (
+                      <div className="flex items-center gap-2">
+                        <Button
+                          size="icon"
+                          variant="secondary"
+                          aria-label="Previous featured game"
+                          onClick={() => go(-1)}
+                        >
+                          <ChevronLeft className="h-4 w-4" />
+                        </Button>
+                        <span className="text-xs font-medium text-[#AAB2C5] tabular-nums min-w-[38px] text-center">
+                          {featuredIndex + 1} / {list.length}
+                        </span>
+                        <Button
+                          size="icon"
+                          variant="secondary"
+                          aria-label="Next featured game"
+                          onClick={() => go(1)}
+                        >
+                          <ChevronRight className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* Full Catalogue Grid */}
+            <section className="space-y-4">
+              <div className="flex items-end justify-between gap-4">
+                <h2 className="font-display text-xl sm:text-2xl font-bold text-[#F8FAFC]">
+                  Picked for you
+                </h2>
+                <Link href="/discover" className="text-xs font-semibold text-[#C8FF3D] hover:underline">
+                  Filter catalogue
+                </Link>
+              </div>
+              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 items-stretch">
+                {list.map((g) => (
+                  <GameCard
+                    key={`${g.id}-${g.impression_id}`}
+                    game={g}
+                    categoryFilter={category}
+                    compact
+                  />
+                ))}
+              </div>
+            </section>
+
+            {/* Format Collections Strip */}
+            <section className="pt-4 border-t border-[#2A3040]/60 space-y-4">
+              <h2 className="font-display text-xl font-bold text-[#F8FAFC]">
+                Explore by format
+              </h2>
+              <div className="grid gap-3 grid-cols-2 lg:grid-cols-4">
+                {Object.values(GAME_FORMAT_THEMES).map((fmt) => (
+                  <Link
+                    key={fmt.id}
+                    href={`/discover?type=${fmt.id}`}
+                    className="rounded-xl border border-[#2A3040] bg-[#151923] p-4 transition-colors hover:border-[#374056]"
+                  >
+                    <p className="font-display font-bold text-base" style={{ color: fmt.accent }}>
+                      {fmt.label}
+                    </p>
+                    <p className="mt-1 text-xs text-[#AAB2C5]">{fmt.tagline}</p>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          </>
         )}
       </main>
     </div>

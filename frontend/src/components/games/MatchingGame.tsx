@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { motion } from "framer-motion";
 import { ArrowRight, CheckCircle2, Link2, XCircle } from "lucide-react";
 import { Button } from "@/components/ui/primitives";
 import type { PlayerMatchingContent, SubmitAnswerResponse } from "@/types/api";
@@ -18,6 +19,7 @@ export function MatchingGame({
   const [selectedLeft, setSelectedLeft] = useState<string | null>(null);
   const [resolved, setResolved] = useState<Record<string, SubmitAnswerResponse>>({});
   const [usedRight, setUsedRight] = useState<Set<string>>(new Set());
+  const [lastFeedback, setLastFeedback] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
   const solvedCount = Object.keys(resolved).length;
@@ -32,6 +34,9 @@ export function MatchingGame({
       setResolved((prev) => ({ ...prev, [selectedLeft]: res }));
       if (res.is_correct) {
         setUsedRight((prev) => new Set(prev).add(rightText));
+        setLastFeedback("Match verified.");
+      } else {
+        setLastFeedback("Not a match — try the next pair.");
       }
       setSelectedLeft(null);
     } finally {
@@ -41,21 +46,40 @@ export function MatchingGame({
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between text-xs font-mono text-[#98A3AD]">
+      <div className="flex items-center justify-between text-xs font-semibold text-[#AAB2C5]">
         <span>
-          MATCHED {solvedCount} / {content.left_items.length}
+          Matched {solvedCount} of {content.left_items.length}
         </span>
-        <span className="tabular-nums text-[#C8FF3E]">SCORE: {score}</span>
+        <span className="tabular-nums text-[#FFB454]">Score {score}</span>
       </div>
 
-      <p className="text-sm text-[#98A3AD] flex items-center gap-2">
-        <Link2 className="h-4 w-4 text-[#C8FF3E]" />
-        Select a term on the left, then click its matching definition on the right.
+      <div className="flex gap-1.5" aria-hidden="true">
+        {content.left_items.map((item) => {
+          const r = resolved[item.id];
+          return (
+            <div
+              key={item.id}
+              className={cn(
+                "h-1.5 flex-1 rounded-full transition-all duration-300",
+                !r && "bg-[#2A3040]",
+                r?.is_correct && "bg-[#2DE2B6]",
+                r && !r.is_correct && "bg-[#FF647C]",
+              )}
+            />
+          );
+        })}
+      </div>
+
+      <p className="text-sm text-[#AAB2C5] flex items-center gap-2">
+        <Link2 className="h-4 w-4 shrink-0 text-[#FFB454]" />
+        <span>
+          {selectedLeft ? "Now tap its matching definition." : "Tap a term, then tap its matching definition."}
+        </span>
       </p>
 
       <div className="grid gap-4 md:grid-cols-2">
         <div className="space-y-2.5">
-          <p className="font-mono text-[11px] uppercase tracking-widest text-[#66717B]">Terms</p>
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#7C879E]">Terms</p>
           {content.left_items.map((item) => {
             const res = resolved[item.id];
             const active = selectedLeft === item.id;
@@ -65,25 +89,25 @@ export function MatchingGame({
                 type="button"
                 aria-pressed={active}
                 disabled={!!res || submitting}
-                onClick={() => setSelectedLeft(item.id)}
+                onClick={() => setSelectedLeft(active ? null : item.id)}
                 className={cn(
-                  "flex min-h-[48px] w-full items-center justify-between gap-2 rounded-xl border px-4 py-3 text-left text-sm font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8FF3E]",
-                  !res && !active && "border-[#2C353D] bg-[#161B20] text-[#F2F5F7] hover:border-[#C8FF3E]/50",
-                  active && "border-[#C8FF3E] bg-[#C8FF3E]/12 text-[#C8FF3E]",
-                  res?.is_correct && "border-emerald-500/40 bg-emerald-500/10 text-emerald-200",
-                  res && !res.is_correct && "border-rose-500/40 bg-rose-500/10 text-rose-200",
+                  "flex min-h-[54px] w-full items-center justify-between gap-2 rounded-2xl border px-4 py-3 text-left text-sm font-semibold transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFB454]",
+                  !res && !active && "border-[#2A3040] bg-[#1C202B] text-[#F8FAFC] hover:border-[#FFB454]/60",
+                  active && "border-[#FFB454] bg-[#FFB454]/15 text-[#FFB454] scale-[1.01]",
+                  res?.is_correct && "border-[#2DE2B6]/50 bg-[#2DE2B6]/12 text-[#E6FFF8] animate-dl-pop",
+                  res && !res.is_correct && "border-[#FF647C]/50 bg-[#FF647C]/12 text-[#FFE3E8] animate-dl-shake",
                 )}
               >
                 <span>{item.text}</span>
-                {res?.is_correct && <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-300" />}
-                {res && !res.is_correct && <XCircle className="h-4 w-4 shrink-0 text-rose-300" />}
+                {res?.is_correct && <CheckCircle2 className="h-4 w-4 shrink-0 text-[#2DE2B6]" aria-label="Matched correctly" />}
+                {res && !res.is_correct && <XCircle className="h-4 w-4 shrink-0 text-[#FF647C]" aria-label="Incorrect match" />}
               </button>
             );
           })}
         </div>
 
         <div className="space-y-2.5">
-          <p className="font-mono text-[11px] uppercase tracking-widest text-[#66717B]">Definitions</p>
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#7C879E]">Definitions</p>
           {content.right_items.map((item) => {
             const taken = usedRight.has(item.text);
             return (
@@ -93,10 +117,10 @@ export function MatchingGame({
                 disabled={!selectedLeft || taken || submitting}
                 onClick={() => void tryMatch(item.text)}
                 className={cn(
-                  "w-full rounded-xl border px-4 py-3 text-left text-sm transition-all",
-                  taken && "border-emerald-500/25 bg-emerald-500/5 text-[#66717B] line-through",
-                  !taken && selectedLeft && "border-[#3D4954] bg-[#181D22] text-[#F2F5F7] hover:border-[#C8FF3E]",
-                  !taken && !selectedLeft && "border-[#242B31] bg-[#121619] text-[#98A3AD]",
+                  "min-h-[54px] w-full rounded-2xl border px-4 py-3 text-left text-sm transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFB454]",
+                  taken && "border-[#2DE2B6]/25 bg-[#2DE2B6]/6 text-[#7C879E] line-through",
+                  !taken && selectedLeft && "border-[#374056] bg-[#1C202B] text-[#F8FAFC] hover:border-[#FFB454] hover:bg-[#232836]",
+                  !taken && !selectedLeft && "border-[#2A3040]/60 bg-[#0B0D12]/50 text-[#AAB2C5]",
                 )}
               >
                 {item.text}
@@ -106,23 +130,31 @@ export function MatchingGame({
         </div>
       </div>
 
+      {lastFeedback && !allDone && (
+        <p role="status" aria-live="polite" className="text-xs font-medium text-[#AAB2C5]">
+          {lastFeedback}
+        </p>
+      )}
+
       {allDone && (
-        <div
+        <motion.div
           role="status"
           aria-live="polite"
-          className="rounded-xl border border-[#C8FF3E]/30 bg-[#C8FF3E]/8 p-4 flex flex-wrap items-center justify-between gap-3"
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="rounded-2xl border border-[#FFB454]/40 bg-[#FFB454]/10 p-5 flex flex-wrap items-center justify-between gap-3"
         >
           <div>
-            <p className="font-display font-semibold text-[#F2F5F7]">All pairs evaluated</p>
-            <p className="text-xs text-[#A8B3BD]">
+            <p className="font-display text-lg font-bold text-[#F8FAFC]">All pairs complete</p>
+            <p className="text-sm text-[#AAB2C5]">
               You matched {score} of {content.left_items.length} accurately.
             </p>
           </div>
           <Button onClick={onFinish} className="min-h-[44px]">
-            View Results
+            See Results
             <ArrowRight className="h-4 w-4" />
           </Button>
-        </div>
+        </motion.div>
       )}
     </div>
   );

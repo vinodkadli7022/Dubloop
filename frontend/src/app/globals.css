@@ -1,34 +1,91 @@
 @import "tailwindcss";
 
 :root {
-  --bg-base: #0b0d0e;
-  --bg-panel: #121619;
-  --bg-elevated: #181d22;
-  --border-subtle: #242b31;
-  --border-strong: #323c45;
-  --text-primary: #f2f5f7;
-  --text-secondary: #98a3ad;
-  --text-muted: #66717b;
-  --accent-lime: #c8ff3e;
-  --accent-lime-hover: #d5ff66;
-  --accent-cyan: #5eead4;
-  --accent-amber: #fbbf24;
-  --accent-rose: #f87171;
-  --accent-emerald: #34d399;
+  /* Core DubLoop Consumer Design System */
+  --bg-primary: #0b0d12;
+  --bg-secondary: #151923;
+  --bg-elevated: #1c202b;
+  --border-default: #2a3040;
+  --border-strong: #374056;
+
+  --text-primary: #f8fafc;
+  --text-secondary: #aab2c5;
+  --text-muted: #7c879e;
+
+  --brand-lime: #c8ff3d;
+  --brand-lime-hover: #d7ff6b;
+  --accent-violet: #8975ff;
+  --accent-word: #be93fd;
+  --accent-success: #2de2b6;
+  --accent-warning: #ffb454;
+  --accent-error: #ff647c;
+
+  /* Backward-compatible aliases used by Studio & Engine dashboards */
+  --bg-base: var(--bg-primary);
+  --bg-panel: var(--bg-secondary);
+  --border-subtle: var(--border-default);
+  --accent-lime: var(--brand-lime);
+  --accent-lime-hover: var(--brand-lime-hover);
+  --accent-cyan: var(--accent-success);
+  --accent-amber: var(--accent-warning);
+  --accent-rose: var(--accent-error);
+  --accent-emerald: var(--accent-success);
 }
 
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 }
 
 html,
 body {
-  background-color: var(--bg-base);
+  background-color: var(--bg-primary);
   color: var(--text-primary);
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Tactile micro-interactions */
+@keyframes dl-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(3px); }
+}
+
+@keyframes dl-pop {
+  0% { transform: scale(0.96); opacity: 0.85; }
+  60% { transform: scale(1.03); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes dl-fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-dl-shake {
+  animation: dl-shake 280ms ease-out;
+}
+
+.animate-dl-pop {
+  animation: dl-pop 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-dl-fade-up {
+  animation: dl-fade-up 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Hide scrollbars on horizontal rails while keeping scroll functional */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -42,30 +99,21 @@ body {
   }
 }
 
-/* Subtle custom scrollbars */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #0b0d0e;
+  background: var(--bg-primary);
 }
 ::-webkit-scrollbar-thumb {
-  background: #242b31;
+  background: var(--border-default);
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #35404a;
+  background: var(--border-strong);
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
-}
-
-.feed-snap {
-  scroll-snap-type: y mandatory;
-}
-.feed-snap-item {
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
 }

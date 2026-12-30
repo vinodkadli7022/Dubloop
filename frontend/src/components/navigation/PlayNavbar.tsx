@@ -2,15 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Compass, FlaskConical, LayoutDashboard, Play, Trophy, User } from "lucide-react";
+import { Compass, FlaskConical, Play, Trophy, User } from "lucide-react";
 import { DubLoopLogo } from "@/components/ui/BrandMark";
 import { useSessionStore } from "@/stores/session-store";
 import { cn } from "@/utils/cn";
 
-const NAV_ITEMS = [
-  { href: "/play", label: "Feed", icon: Play },
+const PRIMARY_NAV = [
+  { href: "/play", label: "Play", icon: Play },
   { href: "/discover", label: "Discover", icon: Compass },
-  { href: "/engine", label: "AI Engine", icon: FlaskConical },
   { href: "/leaderboard", label: "Leaderboard", icon: Trophy },
   { href: "/profile", label: "Profile", icon: User },
 ];
@@ -21,22 +20,22 @@ export function PlayNavbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-[#242B31]/90 bg-[#0B0D0E]/90 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+      <header className="sticky top-0 z-40 border-b border-[#2A3040]/80 bg-[#0B0D12]/90 backdrop-blur-md">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
           <DubLoopLogo href="/" subtitle="PLAY" />
 
           <nav className="hidden md:flex items-center gap-1" aria-label="Main navigation">
-            {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
+            {PRIMARY_NAV.map(({ href, label, icon: Icon }) => {
               const active = pathname === href || pathname.startsWith(`${href}/`);
               return (
                 <Link
                   key={href}
                   href={href}
                   className={cn(
-                    "inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors",
+                    "inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-medium transition-colors duration-150",
                     active
-                      ? "bg-[#181D22] text-[#C8FF3E]"
-                      : "text-[#98A3AD] hover:text-[#F2F5F7] hover:bg-[#14191D]",
+                      ? "bg-[#1C202B] text-[#C8FF3D]"
+                      : "text-[#AAB2C5] hover:text-[#F8FAFC] hover:bg-[#151923]",
                   )}
                 >
                   <Icon className="h-4 w-4" />
@@ -48,23 +47,29 @@ export function PlayNavbar() {
 
           <div className="flex items-center gap-2.5">
             <Link
-              href="/studio"
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-[#2C353D] bg-[#121619] px-3 py-1.5 text-xs font-medium text-[#F2F5F7] hover:border-[#C8FF3E]/50 hover:text-[#C8FF3E] transition-colors"
+              href="/engine"
+              className={cn(
+                "inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium transition-colors duration-150",
+                pathname.startsWith("/engine")
+                  ? "border-[#8975FF]/60 bg-[#8975FF]/15 text-[#C4B5FD]"
+                  : "border-[#2A3040] bg-[#151923] text-[#AAB2C5] hover:border-[#8975FF]/50 hover:text-[#F8FAFC]",
+              )}
             >
-              <LayoutDashboard className="h-3.5 w-3.5" />
-              Studio
+              <FlaskConical className="h-3.5 w-3.5 text-[#8975FF]" />
+              <span className="hidden sm:inline">AI Engine</span>
+              <span className="sm:hidden">Engine</span>
             </Link>
             {user ? (
               <Link
                 href="/profile"
-                className="rounded-lg bg-[#181D22] border border-[#2C353D] px-3 py-1.5 text-xs font-medium text-[#F2F5F7] hover:border-[#C8FF3E]/40 max-w-[140px] truncate"
+                className="inline-flex min-h-[38px] items-center rounded-xl border border-[#2A3040] bg-[#1C202B] px-3 py-1.5 text-xs font-semibold text-[#F8FAFC] hover:border-[#C8FF3D]/45 max-w-[140px] truncate"
               >
                 {user.display_name}
               </Link>
             ) : (
               <Link
                 href="/auth/login"
-                className="rounded-lg bg-[#C8FF3E] px-3.5 py-1.5 text-xs font-semibold text-[#0B0D0E] hover:bg-[#D5FF66] transition-colors"
+                className="inline-flex min-h-[38px] items-center rounded-xl bg-[#C8FF3D] px-3.5 py-1.5 text-xs font-semibold text-[#0B0D12] hover:bg-[#D7FF6B] transition-colors"
               >
                 Sign in
               </Link>
@@ -73,37 +78,27 @@ export function PlayNavbar() {
         </div>
       </header>
 
-      {/* Mobile bottom tab bar lives outside header so backdrop-filter never traps fixed positioning */}
+      {/* Mobile bottom tab bar sits outside <header> so backdrop-filter never traps fixed positioning */}
       <nav
-        className="fixed inset-x-0 bottom-0 z-40 flex md:hidden items-center justify-around border-t border-[#242B31] bg-[#0B0D0E]/95 backdrop-blur-md px-1 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))]"
+        className="fixed inset-x-0 bottom-0 z-40 flex md:hidden items-center justify-around border-t border-[#2A3040] bg-[#0B0D12]/95 backdrop-blur-md px-1 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))]"
         aria-label="Mobile navigation"
       >
-        {NAV_ITEMS.filter((item) => item.href !== "/leaderboard").map(({ href, label, icon: Icon }) => {
+        {PRIMARY_NAV.map(({ href, label, icon: Icon }) => {
           const active = pathname === href || pathname.startsWith(`${href}/`);
           return (
             <Link
               key={href}
               href={href}
               className={cn(
-                "flex min-h-[44px] min-w-[56px] flex-col items-center justify-center gap-1 rounded-lg px-2 py-1 text-[11px] font-medium",
-                active ? "text-[#C8FF3E]" : "text-[#A8B3BD]",
+                "flex min-h-[44px] min-w-[64px] flex-col items-center justify-center gap-1 rounded-xl px-2 py-1 text-[11px] font-medium transition-colors",
+                active ? "text-[#C8FF3D]" : "text-[#AAB2C5]",
               )}
             >
               <Icon className="h-4 w-4" />
-              {label === "AI Engine" ? "Engine" : label}
+              {label}
             </Link>
           );
         })}
-        <Link
-          href="/studio"
-          className={cn(
-            "flex min-h-[44px] min-w-[56px] flex-col items-center justify-center gap-1 rounded-lg px-2 py-1 text-[11px] font-medium",
-            pathname.startsWith("/studio") ? "text-[#C8FF3E]" : "text-[#A8B3BD]",
-          )}
-        >
-          <LayoutDashboard className="h-4 w-4" />
-          Studio
-        </Link>
       </nav>
     </>
   );

@@ -42,9 +42,9 @@ describe("DubLoop Game Renderers", () => {
     );
 
     fireEvent.click(screen.getByText("Infrared"));
-    await waitFor(() => expect(screen.getByText(/Verified correct/i)).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText(/^Correct$/i)).toBeInTheDocument());
     expect(onSubmit).toHaveBeenCalledWith("q1", 1);
-    fireEvent.click(screen.getByRole("button", { name: /View Results/i }));
+    fireEvent.click(screen.getByRole("button", { name: /See Results/i }));
     expect(onFinish).toHaveBeenCalledTimes(1);
   });
 
@@ -77,10 +77,10 @@ describe("DubLoop Game Renderers", () => {
       />,
     );
 
-    fireEvent.change(screen.getByPlaceholderText(/unscrambled word/i), {
+    fireEvent.change(screen.getByLabelText(/Or type your answer/i), {
       target: { value: "  orbit! " },
     });
-    fireEvent.click(screen.getByRole("button", { name: /Check Answer/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Check Word/i }));
     await waitFor(() => expect(onSubmit).toHaveBeenCalledWith("w1", "ORBIT"));
   });
 
@@ -113,7 +113,43 @@ describe("DubLoop Game Renderers", () => {
       />,
     );
 
-    fireEvent.click(screen.getByRole("button", { name: "True" }));
+    fireEvent.click(screen.getByRole("button", { name: /^True/i }));
     await waitFor(() => expect(screen.getByText(/Answer is False/i)).toBeInTheDocument());
+  });
+
+  it("supports tapping letter tiles in WordPuzzle", async () => {
+    const onSubmit = vi.fn().mockResolvedValue({
+      item_id: "w1",
+      is_correct: true,
+      correct_answer: "CAT",
+      explanation: "A feline.",
+      current_score: 1,
+      answered_count: 1,
+      total_questions: 1,
+    });
+
+    render(
+      <WordPuzzle
+        content={{
+          schema_version: "1.0",
+          game_type: "word_scramble",
+          title: "Tile Test",
+          description: "",
+          category: "language",
+          difficulty: "easy",
+          estimated_duration_seconds: 25,
+          time_limit_seconds: 60,
+          puzzles: [{ id: "w1", scrambled: "TAC", hint: "Purrs", letter_count: 3 }],
+        }}
+        onSubmitAnswer={onSubmit}
+        onFinish={vi.fn()}
+      />,
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "Letter C" }));
+    fireEvent.click(screen.getByRole("button", { name: "Letter A" }));
+    fireEvent.click(screen.getByRole("button", { name: "Letter T" }));
+    fireEvent.click(screen.getByRole("button", { name: /Check Word/i }));
+    await waitFor(() => expect(onSubmit).toHaveBeenCalledWith("w1", "CAT"));
   });
 });

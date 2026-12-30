@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
-import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import { AppProviders } from "@/app/providers";
 import { SITE_URL } from "@/config/env";
 import "./globals.css";
@@ -11,10 +11,10 @@ const inter = Inter({
   display: "swap",
 });
 
-const plusJakarta = Plus_Jakarta_Sans({
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
-  variable: "--font-plus-jakarta",
+  weight: ["500", "600", "700"],
+  variable: "--font-space-grotesk",
   display: "swap",
 });
 
@@ -28,24 +28,24 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "DubLoop — From Trending Topics to Playable Games",
+    default: "DubLoop — Curiosity Meets Play",
     template: "%s · DubLoop",
   },
   description:
-    "Discover what people care about, generate interactive experiences, verify their quality, and improve content through player feedback. An independent engineering prototype.",
+    "Discover quick games inspired by the world around you. Play trivia, true or false, word sprints, and concept match — powered by an inspectable closed-loop AI engine.",
   openGraph: {
     type: "website",
     siteName: "DubLoop",
-    title: "DubLoop — From Trending Topics to Playable Games",
+    title: "DubLoop — Curiosity Meets Play",
     description:
-      "Every session makes the next game better. Evidence-grounded AI games evaluated before publication and improved through player feedback.",
+      "Discover quick, verified games inspired by trending topics across science, tech, history, sports, and culture.",
     url: "/",
   },
   twitter: {
     card: "summary_large_image",
-    title: "DubLoop — From Trending Topics to Playable Games",
+    title: "DubLoop — Curiosity Meets Play",
     description:
-      "Discover emerging topics, play verified mini-games, and inspect the closed-loop AI engine powering them.",
+      "Discover quick games inspired by the world around you — built on an inspectable AI engine.",
   },
 };
 
@@ -53,9 +53,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${plusJakarta.variable} ${jetbrainsMono.variable} dark`}
+      className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} dark`}
     >
-      <body className="min-h-screen bg-[#0B0D0E] text-[#F2F5F7] font-sans antialiased">
+      <body className="min-h-screen bg-[#0B0D12] text-[#F8FAFC] font-sans antialiased">
         <AppProviders>{children}</AppProviders>
         <Analytics />
       </body>

@@ -8,7 +8,9 @@ import { PlayNavbar } from "@/components/navigation/PlayNavbar";
 import { GameCard } from "@/components/games/GameCard";
 import { ColdStartNotice } from "@/components/ui/ColdStartNotice";
 import { Button, EmptyState, ErrorBanner, Skeleton } from "@/components/ui/primitives";
+import { GAME_FORMAT_THEMES } from "@/config/env";
 import { gamesService } from "@/services/games";
+import { cn } from "@/utils/cn";
 
 function DiscoverContent() {
   const router = useRouter();
@@ -22,7 +24,6 @@ function DiscoverContent() {
   const [sort, setSort] = useState(searchParams.get("sort") || "newest");
   const [page, setPage] = useState(Number(searchParams.get("page") || "1") || 1);
 
-  // Sync filters to URL so navigating back from a game preserves state.
   useEffect(() => {
     const qs = new URLSearchParams();
     if (search.trim()) qs.set("q", search.trim());
@@ -66,117 +67,117 @@ function DiscoverContent() {
   };
 
   const selectCls =
-    "min-h-[42px] w-full rounded-lg border border-[#2C353D] bg-[#121619] px-3 py-2 text-sm text-[#F2F5F7] whitespace-nowrap focus:border-[#C8FF3E] focus:outline-none";
+    "min-h-[42px] w-full rounded-xl border border-[#2A3040] bg-[#151923] px-3 py-2 text-sm text-[#F8FAFC] whitespace-nowrap focus:border-[#C8FF3D] focus:outline-none";
 
   return (
-    <main className="mx-auto max-w-6xl px-4 sm:px-6 py-8 space-y-6">
+    <main className="mx-auto max-w-7xl px-4 sm:px-6 py-8 space-y-6">
       <header className="flex flex-wrap items-end justify-between gap-3">
-        <div className="space-y-1.5">
-          <h1 className="font-display text-3xl font-bold tracking-tight">Discover Games</h1>
-          <p className="text-sm text-[#A8B3BD]">
-            Browse verified, published games across all categories and formats.
+        <div className="space-y-1">
+          <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#F8FAFC]">
+            Discover
+          </h1>
+          <p className="text-sm text-[#AAB2C5]">
+            Explore quick games by topic, format, or difficulty.
           </p>
         </div>
         {data && !isLoading && (
-          <p className="font-mono text-xs text-[#A8B3BD] tabular-nums">
-            {data.meta.total} game{data.meta.total === 1 ? "" : "s"} found
+          <p className="text-xs font-medium text-[#AAB2C5] tabular-nums">
+            {data.meta.total} game{data.meta.total === 1 ? "" : "s"}
           </p>
         )}
       </header>
 
-      <div className="space-y-3">
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-12">
-          <div className="relative sm:col-span-2 lg:col-span-4">
-            <label htmlFor="discover-search" className="sr-only">
-              Search games by title or topic
-            </label>
-            <Search
-              className="pointer-events-none h-4 w-4 text-[#8A96A1] absolute left-3.5 top-1/2 -translate-y-1/2"
-              aria-hidden="true"
-            />
-            <input
-              id="discover-search"
-              type="search"
-              value={search}
-              onChange={(e) => {
-                setSearch(e.target.value);
-                setPage(1);
-              }}
-              placeholder="Search titles or topics..."
-              className="min-h-[42px] w-full rounded-lg border border-[#2C353D] bg-[#121619] pl-10 pr-3 py-2 text-sm text-[#F2F5F7] placeholder:text-[#8A96A1] focus:border-[#C8FF3E] focus:outline-none"
-            />
-          </div>
-          <div className="lg:col-span-2">
-            <label htmlFor="discover-category" className="sr-only">Category</label>
-            <select
-              id="discover-category"
-              value={category}
-              onChange={(e) => { setCategory(e.target.value); setPage(1); }}
-              className={selectCls}
-            >
-              <option value="all">All categories</option>
-              {["science", "technology", "space", "nature", "history", "sports", "geography", "language"].map((c) => (
-                <option key={c} value={c}>{c.charAt(0).toUpperCase() + c.slice(1)}</option>
-              ))}
-            </select>
-          </div>
-          <div className="lg:col-span-2">
-            <label htmlFor="discover-format" className="sr-only">Game format</label>
-            <select
-              id="discover-format"
-              value={gameType}
-              onChange={(e) => { setGameType(e.target.value); setPage(1); }}
-              className={selectCls}
-            >
-              <option value="all">All formats</option>
-              <option value="multiple_choice">Trivia</option>
-              <option value="true_false">True / False</option>
-              <option value="word_scramble">Word Sprint</option>
-              <option value="matching">Concept Match</option>
-            </select>
-          </div>
-          <div className="lg:col-span-2">
-            <label htmlFor="discover-difficulty" className="sr-only">Difficulty</label>
-            <select
-              id="discover-difficulty"
-              value={difficulty}
-              onChange={(e) => { setDifficulty(e.target.value); setPage(1); }}
-              className={selectCls}
-            >
-              <option value="all">Any level</option>
-              <option value="easy">Easy</option>
-              <option value="medium">Medium</option>
-              <option value="hard">Hard</option>
-            </select>
-          </div>
-          <div className="lg:col-span-2">
-            <label htmlFor="discover-sort" className="sr-only">Sort order</label>
-            <select
-              id="discover-sort"
-              value={sort}
-              onChange={(e) => { setSort(e.target.value); setPage(1); }}
-              className={selectCls}
-            >
-              <option value="newest">Newest</option>
-              <option value="quality">Highest Quality</option>
-              <option value="duration">Shortest</option>
-            </select>
-          </div>
-        </div>
-
-        {hasFilters && (
-          <div className="flex justify-end">
+      {/* Format collection quick pills */}
+      <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Game format collections">
+        <button
+          type="button"
+          onClick={() => { setGameType("all"); setPage(1); }}
+          className={cn(
+            "shrink-0 min-h-[38px] rounded-full border px-4 text-xs font-semibold transition-colors",
+            gameType === "all"
+              ? "border-[#C8FF3D] bg-[#C8FF3D] text-[#0B0D12]"
+              : "border-[#2A3040] bg-[#151923] text-[#AAB2C5] hover:text-[#F8FAFC]",
+          )}
+        >
+          All Formats
+        </button>
+        {Object.values(GAME_FORMAT_THEMES).map((fmt) => {
+          const active = gameType === fmt.id;
+          return (
             <button
+              key={fmt.id}
               type="button"
-              onClick={clearAll}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#A8B3BD] hover:text-[#C8FF3E]"
+              onClick={() => { setGameType(fmt.id); setPage(1); }}
+              className="shrink-0 min-h-[38px] rounded-full border px-4 text-xs font-semibold transition-colors"
+              style={
+                active
+                  ? { backgroundColor: fmt.accent, borderColor: fmt.accent, color: "#0B0D12" }
+                  : { backgroundColor: "#151923", borderColor: "#2A3040", color: fmt.accent }
+              }
             >
-              <RotateCcw className="h-3.5 w-3.5" />
-              Clear all filters
+              {fmt.label}
             </button>
-          </div>
-        )}
+          );
+        })}
       </div>
+
+      {/* Search & secondary filters */}
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-12">
+        <div className="relative sm:col-span-2 lg:col-span-5">
+          <label htmlFor="discover-search" className="sr-only">Search games by title or topic</label>
+          <Search
+            className="pointer-events-none h-4 w-4 text-[#7C879E] absolute left-3.5 top-1/2 -translate-y-1/2"
+            aria-hidden="true"
+          />
+          <input
+            id="discover-search"
+            type="search"
+            value={search}
+            onChange={(e) => { setSearch(e.target.value); setPage(1); }}
+            placeholder="Search titles or topics..."
+            className="min-h-[42px] w-full rounded-xl border border-[#2A3040] bg-[#151923] pl-10 pr-3 py-2 text-sm text-[#F8FAFC] placeholder:text-[#7C879E] focus:border-[#C8FF3D] focus:outline-none"
+          />
+        </div>
+        <div className="lg:col-span-3">
+          <label htmlFor="discover-category" className="sr-only">Category</label>
+          <select id="discover-category" value={category} onChange={(e) => { setCategory(e.target.value); setPage(1); }} className={selectCls}>
+            <option value="all">All categories</option>
+            {["science", "technology", "space", "nature", "history", "sports", "geography", "language", "culture"].map((c) => (
+              <option key={c} value={c}>{c.charAt(0).toUpperCase() + c.slice(1)}</option>
+            ))}
+          </select>
+        </div>
+        <div className="lg:col-span-2">
+          <label htmlFor="discover-difficulty" className="sr-only">Difficulty</label>
+          <select id="discover-difficulty" value={difficulty} onChange={(e) => { setDifficulty(e.target.value); setPage(1); }} className={selectCls}>
+            <option value="all">Any level</option>
+            <option value="easy">Easy</option>
+            <option value="medium">Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+        </div>
+        <div className="lg:col-span-2">
+          <label htmlFor="discover-sort" className="sr-only">Sort order</label>
+          <select id="discover-sort" value={sort} onChange={(e) => { setSort(e.target.value); setPage(1); }} className={selectCls}>
+            <option value="newest">Newest</option>
+            <option value="quality">Top Rated</option>
+            <option value="duration">Shortest</option>
+          </select>
+        </div>
+      </div>
+
+      {hasFilters && (
+        <div className="flex justify-end">
+          <button
+            type="button"
+            onClick={clearAll}
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#AAB2C5] hover:text-[#C8FF3D]"
+          >
+            <RotateCcw className="h-3.5 w-3.5" />
+            Clear all filters
+          </button>
+        </div>
+      )}
 
       <ColdStartNotice active={isLoading} />
 
@@ -216,13 +217,13 @@ function DiscoverContent() {
           </div>
           {data.meta.total_pages > 1 && (
             <div className="flex items-center justify-center gap-4 pt-4">
-              <Button size="sm" variant="secondary" className="min-h-[40px]" disabled={page <= 1} onClick={() => setPage((p) => p - 1)}>
+              <Button size="sm" variant="secondary" disabled={page <= 1} onClick={() => setPage((p) => p - 1)}>
                 Previous
               </Button>
-              <span className="font-mono text-xs text-[#A8B3BD] tabular-nums">
+              <span className="text-xs font-medium text-[#AAB2C5] tabular-nums">
                 Page {data.meta.page} / {data.meta.total_pages}
               </span>
-              <Button size="sm" variant="secondary" className="min-h-[40px]" disabled={page >= data.meta.total_pages} onClick={() => setPage((p) => p + 1)}>
+              <Button size="sm" variant="secondary" disabled={page >= data.meta.total_pages} onClick={() => setPage((p) => p + 1)}>
                 Next
               </Button>
             </div>
@@ -235,9 +236,9 @@ function DiscoverContent() {
 
 export default function DiscoverPage() {
   return (
-    <div className="min-h-screen bg-[#0B0D0E] pb-24 md:pb-12">
+    <div className="min-h-screen bg-[#0B0D12] pb-24 md:pb-14">
       <PlayNavbar />
-      <Suspense fallback={<main className="mx-auto max-w-6xl px-4 sm:px-6 py-8"><Skeleton className="h-96 rounded-2xl" /></main>}>
+      <Suspense fallback={<main className="mx-auto max-w-7xl px-4 sm:px-6 py-8"><Skeleton className="h-96 rounded-2xl" /></main>}>
         <DiscoverContent />
       </Suspense>
     </div>
