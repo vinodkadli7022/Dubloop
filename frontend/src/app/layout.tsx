@@ -33,19 +33,39 @@ export const metadata: Metadata = {
   },
   description:
     "Discover quick games inspired by the world around you. Play trivia, true or false, word sprints, and concept match — powered by an inspectable closed-loop AI engine.",
+  alternates: {
+    canonical: SITE_URL,
+  },
   openGraph: {
     type: "website",
     siteName: "DubLoop",
     title: "DubLoop — Curiosity Meets Play",
     description:
       "Discover quick, verified games inspired by trending topics across science, tech, history, sports, and culture.",
-    url: "/",
+    url: SITE_URL,
+    images: [
+      {
+        url: `${SITE_URL}/og-image.jpg`,
+        width: 1200,
+        height: 630,
+        alt: "DubLoop — Curiosity Meets Play",
+        type: "image/jpeg",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "DubLoop — Curiosity Meets Play",
     description:
       "Discover quick games inspired by the world around you — built on an inspectable AI engine.",
+    images: [
+      {
+        url: `${SITE_URL}/og-image.jpg`,
+        width: 1200,
+        height: 630,
+        alt: "DubLoop — Curiosity Meets Play",
+      },
+    ],
   },
 };
 
